@@ -344,6 +344,27 @@
         if (SKW.Tree && SKW.Tree.highlightFlow) SKW.Tree.highlightFlow(fid);
         if (SKW.app.toast) SKW.app.toast('已回到 Flow 流程区域');
       };
+      // 顶栏严格互斥：同一时间只允许一个 nav-tab 处于 active（Home / Create 二选一）
+      const syncNavActive = () => {
+        const createOn = (SKW.Pockets && SKW.Pockets.viewMode)
+          ? SKW.Pockets.viewMode() === 'create'
+          : document.body.classList.contains('create-mode');
+        create.classList.toggle('active', createOn);
+        home.classList.toggle('active', !createOn);
+        tool.classList.remove('active');
+        if (createOn) {
+          menu.hidden = true;
+          home.classList.remove('expanded');
+          home.setAttribute('aria-expanded', 'false');
+        }
+      };
+      document.addEventListener('click', e => {
+        const tab = e.target && e.target.closest && e.target.closest('.nav-tab');
+        if (!tab) return;
+        setTimeout(syncNavActive, 0);
+        setTimeout(syncNavActive, 280);
+      }, true);
+      syncNavActive();
       home.addEventListener('click', e => {
         e.stopPropagation();
         setToolMenu(false);
@@ -819,8 +840,8 @@
     toast(msg, ms) {
       var el = document.getElementById('toast');
       if (!el) return;
-      if (SKW.I18n && SKW.I18n.t) msg = SKW.I18n.t(msg);
-      el.textContent = msg;
+      if (SKW.I18n && SKW.I18n.setText) SKW.I18n.setText(el, msg);
+      else el.textContent = msg;
       el.hidden = false;
       el.classList.remove('show');
       void el.offsetWidth;

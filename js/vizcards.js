@@ -15,6 +15,7 @@
 (function () {
   'use strict';
   const SKW = window.SKW = window.SKW || {};
+  const T = s => (SKW.I18n && SKW.I18n.t) ? SKW.I18n.t(s) : s;
   const U = SKW.U || {
     uid: p => (p || 'id') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
     esc: s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])),
@@ -221,8 +222,8 @@
       }
       ctx.save(); ctx.strokeStyle = th.text2; ctx.globalAlpha = 0.35; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.moveTo(x0, baseY + 0.5); ctx.lineTo(x1, baseY + 0.5); ctx.stroke(); ctx.restore();
-      ctx.font = FONT_B; ctx.textAlign = 'left'; ctx.fillStyle = th.text2; ctx.fillText('冒泡排序（升序）', x0, 18);
-      ctx.font = FONT_S; ctx.fillStyle = th.muted; ctx.textAlign = 'right'; ctx.fillText(done ? '完成' : ('第 ' + passNo + ' 轮'), x1, 18);
+      ctx.font = FONT_B; ctx.textAlign = 'left'; ctx.fillStyle = th.text2; ctx.fillText(T('冒泡排序（升序）'), x0, 18);
+      ctx.font = FONT_S; ctx.fillStyle = th.muted; ctx.textAlign = 'right'; ctx.fillText(T(done ? '完成' : ('第 ' + passNo + ' 轮')), x1, 18);
     }
     function resetState(notifyParent) {
       if (timer) { clearTimeout(timer); timer = null; }
@@ -345,7 +346,7 @@
       for (let j = 0; j < N; j++) ball(hidX, hidY(j), stage >= 1 ? hidR[j] : 7, fwd.hid[j], stage >= 1);
       ball(outX, h / 2, stage >= 2 ? outR : 7, fwd.y, stage >= 2);
       ctx.font = FONT_S; ctx.textAlign = 'center'; ctx.fillStyle = th.muted;
-      ctx.fillText('输入', inX, 13); ctx.fillText('隐藏层 tanh', hidX, 13); ctx.fillText('输出 tanh', outX, 13);
+      ctx.fillText(T('输入'), inX, 13); ctx.fillText(T('隐藏层 tanh'), hidX, 13); ctx.fillText(T('输出 tanh'), outX, 13);
       ctx.fillStyle = th.text2;
       ctx.fillText('x₁ = ' + p.x1.toFixed(2), inX, inY[0] - inR[0] - 5);
       ctx.fillText('x₂ = ' + p.x2.toFixed(2), inX, inY[1] - inR[1] - 5);
@@ -355,8 +356,8 @@
       }
       ctx.fillStyle = stage >= 2 ? th.text2 : th.muted;
       ctx.fillText('y = ' + (stage >= 2 ? fwd.y.toFixed(3) : '?'), outX, h / 2 - (stage >= 2 ? outR : 7) - 5);
-      ctx.fillStyle = th.muted; ctx.textAlign = 'right'; ctx.fillText('第 ' + stage + ' / 2 层', w - 10, h - 8);
-      if (w >= 360) { ctx.textAlign = 'left'; ctx.fillText('橙=正 蓝=负 · 圆点∝|a| · 连线粗细∝|w|', 10, h - 8); }
+      ctx.fillStyle = th.muted; ctx.textAlign = 'right'; ctx.fillText(T('第 ' + stage + ' / 2 层'), w - 10, h - 8);
+      if (w >= 360) { ctx.textAlign = 'left'; ctx.fillText(T('橙=正 蓝=负 · 圆点∝|a| · 连线粗细∝|w|'), 10, h - 8); }
     }
     function tick() {
       timer = null;
@@ -479,9 +480,9 @@
       ctx.strokeStyle = th.bg; ctx.lineWidth = 1.2; ctx.stroke();
       const rNow = Math.sqrt(s.x * s.x + s.y * s.y);
       ctx.font = FONT_S; ctx.textAlign = 'left'; ctx.fillStyle = th.text2;
-      ctx.fillText('r = ' + rNow.toFixed(3) + '  t = ' + s.t.toFixed(2) + '  步数 ' + stepsCount, 10, 17);
+      ctx.fillText(T('r = ' + rNow.toFixed(3) + '  t = ' + s.t.toFixed(2) + '  步数 ' + stepsCount), 10, 17);
       ctx.textAlign = 'right'; ctx.fillStyle = th.muted;
-      if (w >= 330) ctx.fillText('虚线 = 解析椭圆', w - 10, 17);
+      if (w >= 330) ctx.fillText(T('虚线 = 解析椭圆'), w - 10, 17);
       ctx.textAlign = 'left';
       ctx.fillText(w >= 360 ? ('M = ' + M.toFixed(2) + ' · v/v_circ = ' + ratio.toFixed(2) + ' · dt = ' + p.dt.toFixed(3) + ' · r₀ = 1')
         : ('M=' + M.toFixed(2) + ' v/vc=' + ratio.toFixed(2) + ' dt=' + p.dt.toFixed(3)), 10, h - 8);

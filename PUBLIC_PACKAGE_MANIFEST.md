@@ -1,8 +1,8 @@
 # SpatialX v1.0 公开包目录清单
 
-- 导出时间：2026-12-25T14:33:19.510Z
+- 导出时间：2026-12-25T16:03:33.999Z
 - 文件总数：125（含本清单 PUBLIC_PACKAGE_MANIFEST.md 与 EXPORT_REPORT.md；下表与明细列出其余 123 个公开文件）
-- 总大小：3.26 MB（3415493 bytes）
+- 总大小：3.30 MB（3460789 bytes）
 - 说明：本清单由 `export_public.js` 自动生成，列出公开包内全部文件与大小。
 
 ## 按顶层目录统计
@@ -11,10 +11,10 @@
 |---|---:|---:|
 | (root) | 10 | 219.6 KB |
 | assets/ | 6 | 224.2 KB |
-| css/ | 10 | 152.5 KB |
+| css/ | 10 | 152.7 KB |
 | data/ | 1 | 19.6 KB |
 | docs/ | 4 | 263.7 KB |
-| js/ | 28 | 991.1 KB |
+| js/ | 28 | 1.01 MB |
 | vendor/ | 64 | 1.43 MB |
 
 ## 文件清单
@@ -28,7 +28,7 @@
 | assets/mesh_fine.svg | 3.9 KB (3973 B) |
 | assets/stress_field.svg | 77.1 KB (78940 B) |
 | CREDITS_REFERENCES.md | 2.3 KB (2357 B) |
-| css/canvasshow.css | 11.0 KB (11263 B) |
+| css/canvasshow.css | 11.3 KB (11520 B) |
 | css/history.css | 4.9 KB (5068 B) |
 | css/nodestyle.css | 6.3 KB (6471 B) |
 | css/pockets.css | 8.3 KB (8468 B) |
@@ -44,10 +44,10 @@
 | docs/screenshots/spatialx_03_dark_theme.png | 53.1 KB (54347 B) |
 | docs/screenshots/spatialx_04_black_theme.png | 50.5 KB (51689 B) |
 | FEATURES_COMPARE.md | 3.5 KB (3584 B) |
-| index.html | 56.9 KB (58309 B) |
+| index.html | 56.9 KB (58313 B) |
 | js/blockdrag.js | 8.3 KB (8499 B) |
 | js/canvas.js | 40.9 KB (41920 B) |
-| js/canvasshow.js | 23.6 KB (24180 B) |
+| js/canvasshow.js | 23.6 KB (24162 B) |
 | js/codelang.js | 12.0 KB (12293 B) |
 | js/document.js | 130.1 KB (133273 B) |
 | js/embed.js | 19.1 KB (19598 B) |
@@ -55,8 +55,8 @@
 | js/flows.js | 17.7 KB (18123 B) |
 | js/graphview.js | 23.3 KB (23817 B) |
 | js/history.js | 23.6 KB (24205 B) |
-| js/i18n.js | 62.0 KB (63490 B) |
-| js/main.js | 36.7 KB (37621 B) |
+| js/i18n.js | 104.9 KB (107458 B) |
+| js/main.js | 37.6 KB (38545 B) |
 | js/mathclip.js | 42.0 KB (42990 B) |
 | js/nodemedia.js | 42.1 KB (43135 B) |
 | js/nodestyle.js | 43.8 KB (44881 B) |
@@ -70,8 +70,8 @@
 | js/theme.js | 8.1 KB (8312 B) |
 | js/tree.js | 30.1 KB (30786 B) |
 | js/util.js | 1.7 KB (1702 B) |
-| js/vizcards.js | 34.3 KB (35161 B) |
-| js/widgets.js | 21.9 KB (22390 B) |
+| js/vizcards.js | 34.4 KB (35251 B) |
+| js/widgets.js | 21.9 KB (22461 B) |
 | js/workspaces.js | 17.8 KB (18197 B) |
 | LICENSE | 1.0 KB (1072 B) |
 | package.json | 423 B (423 B) |

@@ -1,6 +1,7 @@
 (function () {
   const SKW = window.SKW = window.SKW || {};
-  const U = SKW.U;
+    const T = s => (SKW.I18n && SKW.I18n.t) ? SKW.I18n.t(s) : s;
+    const U = SKW.U;
 
   const BEAM_DEFS = [
     { key: 'q', label: '均布载荷 q', unit: 'kN/m', min: 1, max: 40, step: 0.5, dec: 1 },
@@ -427,7 +428,7 @@
 
       ctx.fillStyle = th.muted; ctx.font = '12px "Segoe UI", Arial, sans-serif'; ctx.textAlign = 'left';
       ctx.fillText('W = 100 mm   d = ' + p.d + ' mm   d/W = ' + (p.d / 100).toFixed(2), x0, 16);
-      ctx.fillText('n × ' + ny + ' 网格', x0, y0 + ph + 18);
+      ctx.fillText(T('n × ' + ny + ' 网格'), x0, y0 + ph + 18);
       ctx.textAlign = 'right';
       ctx.fillText('σ₀ = ' + p.sigma + ' MPa →', x0 + pw, y0 + ph + 18);
     }

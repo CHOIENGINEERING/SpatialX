@@ -137,7 +137,7 @@
         '</div>' +
         '<div class="cs-pane" data-cs-pane="preset" hidden>' +
           '<div class="cs-sec">' +
-            '<div class="cs-sec-title">风格预设 <span class="cs-hint">上面图案 / 下面名字 · 点卡片套用到选中方块</span></div>' +
+            '<div class="cs-sec-title" data-tip="上面图案 / 下面名字 · 点卡片套用到选中方块">风格预设</div>' +
             '<div class="cs-grid" id="cs-builtin-list"></div>' +
           '</div>' +
           '<div class="cs-tip">普通配色预设（白底工程风 / 深色极简 / 纯黑霓虹 / 手绘便签 / 论文插图风）套用后仍可继续改颜色、边框、大小、内边距；标「特效」的皮肤接管配色，只可调尺寸 / 大小 / 圆角，点「切回原版 / 自定义」解锁。</div>' +

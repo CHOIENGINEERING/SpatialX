@@ -72,6 +72,10 @@ html[data-theme="dark"] .cs-lockbar, html[data-theme="black"] .cs-lockbar {
 .cs-sec { padding: 9px 0 8px; border-bottom: 1px dashed var(--border); }
 .cs-sec:last-of-type { border-bottom: none; }
 .cs-sec-title { font-size: 11px; font-weight: 650; color: var(--text-2); letter-spacing: .02em; margin-bottom: 7px; }
+/* 仅在悬停标题时显示说明 tooltip（平时不占版面） */
+.cs-sec-title[data-tip] { cursor: default; }
+.cs-sec-title[data-tip]::after { left: 0; transform: translateY(-2px); }
+.cs-sec-title[data-tip]:hover::after { transform: translateY(0); }
 .cs-hint { font-weight: 400; color: var(--faint); font-size: 10.5px; margin-left: 4px; }
 
 .cs-colorrow { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 5px 0; color: var(--text-2); font-size: 11.5px; }
