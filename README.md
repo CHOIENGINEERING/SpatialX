@@ -64,7 +64,6 @@ node server.js
 ```
 
 浏览器打开：**http://localhost:8000**
-
 更多说明（换端口、Windows 双击、重置演示、依赖重装）见 `START.md`。
 
 ---
