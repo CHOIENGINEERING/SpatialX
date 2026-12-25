@@ -1,0 +1,161 @@
+/* SpatialX · richblocks.css — 标题块 / 引用块：干净展示态 + 双击富文本编辑 + 专属控件行
+ * 只影响 .block-heading / .block-quote 与其浮动工具栏专属行（.rb-row）；白/黑/深色主题走变量。
+ */
+
+/* ---------------- heading ---------------- */
+.block-heading { padding: 2px 4px; background: transparent; border-color: transparent; }
+.block-heading:hover, .block-heading.selected { background: transparent; border-color: transparent; }
+.block-heading > .block-menu-wrap .block-menu-btn { opacity: 0; }
+.block-heading:hover > .block-menu-wrap .block-menu-btn { opacity: .28; }
+.block-heading > .block-menu-wrap .block-menu-btn:hover,
+.block-heading > .block-menu-wrap .block-menu-btn[aria-expanded="true"],
+.block-heading > .block-menu-wrap:focus-within .block-menu-btn { opacity: 1; }
+
+.rb-heading-host { position: relative; }
+.hd-wrap { padding: 8px 4px 2px; color: var(--text, #111827); }
+.hd-wrap > p {
+  margin: 0; min-height: 1.2em; white-space: pre-wrap; overflow-wrap: break-word;
+}
+.hd-wrap.heading-1 { font-size: 28px; font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+.hd-wrap.heading-2 { font-size: 22px; font-weight: 650; line-height: 1.35; }
+.hd-wrap.heading-3 { font-size: 18px; font-weight: 650; line-height: 1.4; }
+.hd-wrap.heading-4 { font-size: 15.5px; font-weight: 650; line-height: 1.5; padding-top: 6px; }
+
+.hd-wrap p[data-hd-num]:not([data-hd-num=""])::before {
+  content: attr(data-hd-num) " ";
+  color: var(--accent, #2563EB);
+  font-variant-numeric: tabular-nums;
+  font-weight: inherit;
+}
+
+.hd-wrap.is-editing, .hd-wrap.rt-editor { outline: 1px dashed rgba(37, 99, 235, .4); outline-offset: 2px; border-radius: 4px; }
+.hd-wrap .math-inline .katex { font-size: 1em; }
+
+.rb-edit-hint {
+  position: absolute; top: 8px; right: 32px; width: 22px; height: 22px;
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; border: 1px solid transparent; border-radius: 6px;
+  background: transparent; color: var(--muted, #6B7280);
+  opacity: 0; cursor: pointer; transition: opacity .12s, background .12s;
+}
+.rb-edit-hint svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.rb-heading-host:hover .rb-edit-hint { opacity: .55; }
+.rb-edit-hint:hover { opacity: 1 !important; background: var(--t-hover, #F1F5F9); color: var(--text); }
+.block-heading:has(.is-editing) .rb-edit-hint { display: none; }
+
+/* ---------------- quote ---------------- */
+.block-quote { padding: 2px 4px; background: transparent; border-color: transparent; }
+.block-quote:hover, .block-quote.selected { background: transparent; border-color: transparent; }
+.block-quote > .block-menu-wrap .block-menu-btn { opacity: 0; }
+.block-quote:hover > .block-menu-wrap .block-menu-btn { opacity: .28; }
+.block-quote > .block-menu-wrap .block-menu-btn:hover,
+.block-quote > .block-menu-wrap .block-menu-btn[aria-expanded="true"],
+.block-quote > .block-menu-wrap:focus-within .block-menu-btn { opacity: 1; }
+
+.rb-quote-host { position: relative; }
+.rb-quote-host.q-normal { --q-accent: #CBD5E1; --q-bg: #FAFBFC; --q-fg: #4B5563; }
+.rb-quote-host.q-info { --q-accent: #3B82F6; --q-bg: rgba(59, 130, 246, .09); --q-fg: var(--text-2, #374151); }
+.rb-quote-host.q-warning { --q-accent: #F59E0B; --q-bg: rgba(245, 158, 11, .12); --q-fg: var(--text-2, #374151); }
+.rb-quote-host.q-success { --q-accent: #16A34A; --q-bg: rgba(22, 163, 74, .09); --q-fg: var(--text-2, #374151); }
+.rb-quote-host.q-error { --q-accent: #DC2626; --q-bg: rgba(220, 38, 38, .08); --q-fg: var(--text-2, #374151); }
+
+.block-quote .rb-quote-host .q-display {
+  position: relative;
+  margin: 4px 0; padding: 10px 14px 10px 16px;
+  border-left: 3px solid var(--q-accent, #CBD5E1);
+  background: var(--q-bg, #FAFBFC);
+  color: var(--q-fg, #4B5563);
+  font-size: 13.5px; line-height: 1.75;
+  border-radius: 0 8px 8px 0;
+  white-space: normal;
+}
+.block-quote .rb-quote-host .q-display > p { margin: 0 0 .45em; min-height: 1.4em; white-space: pre-wrap; overflow-wrap: break-word; }
+.block-quote .rb-quote-host .q-display > p:last-child { margin-bottom: 0; }
+.block-quote .rb-quote-host .q-display ul,
+.block-quote .rb-quote-host .q-display ol { margin: 2px 0; padding-left: 22px; }
+.block-quote .rb-quote-host .q-display li { margin: 0; min-height: 1.4em; white-space: pre-wrap; overflow-wrap: break-word; }
+.block-quote .rb-quote-host .q-display.rt-editor { outline: 1px dashed rgba(37, 99, 235, .38); outline-offset: 2px; }
+.block-quote .rb-quote-host .q-display a { color: var(--accent, #2563EB); text-decoration: underline; }
+.block-quote .rb-quote-host .q-display .math-inline .katex { font-size: 1em; }
+
+/* 双引号样式 */
+.rb-quote-host.qs-double .q-display::before { content: "\201C"; color: var(--q-accent); font-weight: 700; font-size: 1.3em; line-height: 1; margin-right: 1px; }
+.rb-quote-host.qs-double .q-display::after { content: "\201D"; color: var(--q-accent); font-weight: 700; font-size: 1.3em; line-height: 1; margin-left: 1px; }
+
+/* 大引号样式 */
+.rb-quote-host.qs-big .q-display { padding-left: 50px; }
+.rb-quote-host.qs-big .q-display::before {
+  content: "\201C"; position: absolute; left: 10px; top: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 46px; line-height: 1; color: var(--q-accent); opacity: .85;
+}
+
+/* 来源行（收起不占位：无内容时不渲染） */
+.quote-source {
+  display: flex; justify-content: flex-end; align-items: baseline; flex-wrap: wrap;
+  gap: 6px; margin: 2px 4px 0; font-size: 12px; color: var(--muted, #6B7280);
+}
+.quote-source .qs-author { color: var(--text-2, #374151); }
+.quote-source a {
+  color: var(--accent, #2563EB); text-decoration: none;
+  max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; vertical-align: bottom;
+}
+.quote-source a:hover { text-decoration: underline; }
+
+/* 折叠长引用 */
+.rb-quote-host.is-folded .q-display {
+  max-height: 5.9em; overflow: hidden;
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+}
+.quote-fold-btn {
+  display: inline-block; margin: 4px 4px 0; padding: 2px 8px;
+  font: inherit; font-size: 11.5px; color: var(--accent, #2563EB);
+  background: transparent; border: none; border-radius: 6px; cursor: pointer;
+}
+.quote-fold-btn:hover { background: var(--accent-soft, #EFF4FF); }
+
+/* ---------------- floating bar 专属控件行 ---------------- */
+.rb-row {
+  flex-wrap: wrap;
+  padding-bottom: 3px; margin-bottom: 1px;
+  border-bottom: 1px dashed var(--border, #E5E7EB);
+}
+.rb-row-label {
+  font-size: 11px; font-weight: 600; letter-spacing: .03em;
+  color: var(--faint, #9CA3AF); padding: 0 4px 0 2px; white-space: nowrap;
+}
+.rb-text-btn { width: auto; padding: 0 8px; font-size: 12px; white-space: nowrap; }
+.rb-text-wide { width: auto; padding: 0 9px; font-size: 12px; white-space: nowrap; }
+.rb-sel { max-width: 118px; }
+.rb-done-btn { color: var(--accent, #2563EB); font-weight: 600; }
+.rb-u { text-decoration: underline; }
+.rb-pop { min-width: 258px; }
+.rb-src-row { gap: 8px; justify-content: flex-start; }
+.rb-input {
+  width: 168px; height: 24px; padding: 0 6px;
+  font: inherit; font-size: 12px;
+  background: var(--t-field, #ffffff); color: var(--text, #111827);
+  border: 1px solid var(--border, #E5E7EB); border-radius: 6px; outline: none;
+}
+.rb-input:focus { border-color: var(--accent, #2563EB); }
+
+/* ---------------- dark / black theme ---------------- */
+html[data-theme="dark"] .rb-quote-host.q-normal,
+html[data-theme="black"] .rb-quote-host.q-normal { --q-accent: #4b5563; --q-bg: var(--t-card-2); --q-fg: #b7c0cd; }
+html[data-theme="dark"] .rb-quote-host.q-info,
+html[data-theme="black"] .rb-quote-host.q-info { --q-accent: #60a5fa; --q-bg: rgba(59, 130, 246, .15); --q-fg: #cbd5e1; }
+html[data-theme="dark"] .rb-quote-host.q-warning,
+html[data-theme="black"] .rb-quote-host.q-warning { --q-accent: #fbbf24; --q-bg: rgba(245, 158, 11, .15); --q-fg: #d6d3c9; }
+html[data-theme="dark"] .rb-quote-host.q-success,
+html[data-theme="black"] .rb-quote-host.q-success { --q-accent: #34d399; --q-bg: rgba(22, 163, 74, .15); --q-fg: #c8d6cc; }
+html[data-theme="dark"] .rb-quote-host.q-error,
+html[data-theme="black"] .rb-quote-host.q-error { --q-accent: #f87171; --q-bg: rgba(220, 38, 38, .15); --q-fg: #dcc9c9; }
+html[data-theme="dark"] .hd-wrap,
+html[data-theme="black"] .hd-wrap { color: var(--text); }
+html[data-theme="dark"] .quote-source,
+html[data-theme="black"] .quote-source { color: var(--muted); }
+html[data-theme="dark"] .rub-input,
+html[data-theme="black"] .rb-input { background: var(--t-field); color: var(--text); border-color: var(--border); }
+html[data-theme="dark"] .rb-edit-hint:hover,
+html[data-theme="black"] .rb-edit-hint:hover { background: var(--t-hover); color: var(--text); }

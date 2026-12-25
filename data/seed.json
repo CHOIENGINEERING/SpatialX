@@ -1,0 +1,762 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "g_mech",
+      "name": "示例 · 交互文档"
+    },
+    {
+      "id": "g_fea",
+      "name": "示例 · 教学模型"
+    },
+    {
+      "id": "g_proj",
+      "name": "示例 · 演示项目"
+    },
+    {
+      "id": "g_zone_a",
+      "kind": "zone",
+      "shape": "zone",
+      "name": "演示分区 A · 文档演示（分区示例）",
+      "x": 20,
+      "y": 800,
+      "w": 1790,
+      "h": 470
+    },
+    {
+      "id": "g_lane_b",
+      "kind": "lane",
+      "shape": "lane",
+      "name": "演示分区 B · 流程演示（泳道示例）",
+      "x": 20,
+      "y": 1310,
+      "w": 1790,
+      "h": 470
+    }
+  ],
+  "nodes": [
+    {
+      "id": "demo_beam",
+      "title": "示例：简支梁挠度计算器",
+      "map": {
+        "x": 90,
+        "y": 170,
+        "groupId": "g_mech"
+      },
+      "sources": [
+        "欧拉-伯努利梁理论（公开教材公式）",
+        "演示用虚构算例"
+      ],
+      "status": "demo_ready",
+      "doc_blocks": [
+        {
+          "id": "b_beam_p1",
+          "type": "paragraph",
+          "text": "这是一条完全虚构的功能演示笔记：拖动 q、L、E、I 四个滑块，即可看到简支梁挠曲线与跨中最大挠度实时变化。下面的公式、代码与表格都只用于展示交互块和公式块写法，不对应任何真实工程。"
+        },
+        {
+          "id": "b_beam_h1",
+          "type": "heading",
+          "level": 3,
+          "text": "演示公式"
+        },
+        {
+          "id": "b_beam_f1",
+          "type": "formula",
+          "latex": "w_{\\max} = \\dfrac{5\\,q\\,L^{4}}{384\\,E\\,I}"
+        },
+        {
+          "id": "b_beam_f2",
+          "type": "formula",
+          "latex": "w(x) = \\dfrac{q\\,x\\,(L^{3} - 2Lx^{2} + x^{3})}{24\\,E\\,I}, \\qquad 0 \\le x \\le L"
+        },
+        {
+          "id": "b_beam_w1",
+          "type": "widget",
+          "kind": "beam_deflection",
+          "title": "交互演示：拖动参数查看挠曲线变化",
+          "note": "虚构演示参数 · 欧拉-伯努利理论 · 小变形假设",
+          "params": {
+            "q": 8,
+            "L": 5,
+            "E": 200,
+            "I": 9000
+          }
+        },
+        {
+          "id": "b_beam_h2",
+          "type": "heading",
+          "level": 3,
+          "text": "示例代码"
+        },
+        {
+          "id": "b_beam_c1",
+          "type": "code",
+          "language": "python",
+          "collapsed": false,
+          "code": "def demo_deflection(q_kN_m, L_m, E_GPa, I_cm4):\n    \"\"\"演示用：简支梁跨中最大挠度（mm）。\"\"\"\n    q = q_kN_m * 1e3            # N/m\n    E = E_GPa * 1e9             # Pa\n    I = I_cm4 * 1e-8            # m^4\n    return 5 * q * L_m**4 / (384 * E * I) * 1e3\n\nprint(round(demo_deflection(8, 5, 200, 9000), 2))  # 演示算例"
+        },
+        {
+          "id": "b_beam_h3",
+          "type": "heading",
+          "level": 3,
+          "text": "演示示意图与动画"
+        },
+        {
+          "id": "b_beam_img1",
+          "type": "media",
+          "mediaType": "image",
+          "src": "assets/beam_deflection.svg",
+          "caption": "内置示意图：简支梁与挠曲线（演示资产）",
+          "width": 470
+        },
+        {
+          "id": "b_beam_gif1",
+          "type": "media",
+          "mediaType": "image",
+          "src": "assets/beam_anim.gif",
+          "caption": "本地 GIF 资产：演示加载动画",
+          "width": 470
+        },
+        {
+          "id": "b_beam_h4",
+          "type": "heading",
+          "level": 3,
+          "text": "虚构算例表"
+        },
+        {
+          "id": "b_beam_t1",
+          "type": "table",
+          "headers": [
+            "演示工况",
+            "q (kN/m)",
+            "L (m)",
+            "w_max (mm)"
+          ],
+          "rows": [
+            [
+              "演示工况 1",
+              "8",
+              "3.5",
+              "0.93"
+            ],
+            [
+              "演示工况 2",
+              "12",
+              "4.5",
+              "3.81"
+            ],
+            [
+              "演示工况 3",
+              "16",
+              "5.0",
+              "7.75"
+            ]
+          ]
+        },
+        {
+          "id": "b_beam_q1",
+          "type": "quote",
+          "text": "演示提示：本页公式、数值与表格均为虚构算例，仅用于展示交互滑块、公式块与表格排版，可自由修改或删除。"
+        }
+      ]
+    },
+    {
+      "id": "demo_stress",
+      "title": "示例：圆孔应力集中模型",
+      "map": {
+        "x": 640,
+        "y": 300,
+        "groupId": "g_fea"
+      },
+      "sources": [
+        "Kirsch (1898) 圆孔应力解（公开文献）",
+        "Howland (1930) 近似公式（教学演示）"
+      ],
+      "status": "demo_ready",
+      "doc_blocks": [
+        {
+          "id": "b_fea_p1",
+          "type": "paragraph",
+          "text": "这是一条完全虚构的教学演示笔记：带中心圆孔的板受单轴拉伸时，孔边峰值应力随孔径与网格疏密变化。云图采用 Kirsch 解析场着色，Kt 读数采用 Howland 近似，仅用于展示交互块效果，并非真实有限元求解器。"
+        },
+        {
+          "id": "b_fea_h1",
+          "type": "heading",
+          "level": 3,
+          "text": "演示公式"
+        },
+        {
+          "id": "b_fea_f1",
+          "type": "formula",
+          "latex": "K_t \\approx 3 - 3.13\\,\\frac{d}{W} + 3.66\\left(\\frac{d}{W}\\right)^{2} - 1.53\\left(\\frac{d}{W}\\right)^{3}"
+        },
+        {
+          "id": "b_fea_f2",
+          "type": "formula",
+          "latex": "\\sigma_{\\max} = K_t\\,\\sigma_0, \\qquad \\sigma_{\\theta\\theta}(a,\\,90^\\circ) = 3\\sigma_0"
+        },
+        {
+          "id": "b_fea_w1",
+          "type": "widget",
+          "kind": "stress_concentration",
+          "title": "交互演示：网格 / 孔径 / 载荷滑块",
+          "note": "Kirsch 解析场用于云图着色 · Howland 近似用于 Kt 读数 · 误差为教学用收敛模型",
+          "params": {
+            "n": 12,
+            "d": 30,
+            "sigma": 100,
+            "showMesh": true
+          }
+        },
+        {
+          "id": "b_fea_h2",
+          "type": "heading",
+          "level": 3,
+          "text": "示例代码"
+        },
+        {
+          "id": "b_fea_c1",
+          "type": "code",
+          "language": "python",
+          "collapsed": false,
+          "code": "def demo_kt(d_over_w):\n    \"\"\"演示用：Howland 近似应力集中系数。\"\"\"\n    r = d_over_w\n    return 3 - 3.13 * r + 3.66 * r**2 - 1.53 * r**3\n\nfor n in (6, 12, 24, 48):\n    print(n, round(demo_kt(0.3), 3), round(30 / n, 1), '%')"
+        },
+        {
+          "id": "b_fea_h3",
+          "type": "heading",
+          "level": 3,
+          "text": "演示对比：粗网格 vs 加密网格"
+        },
+        {
+          "id": "b_fea_cmp1",
+          "type": "compare",
+          "left": {
+            "src": "assets/mesh_coarse.svg",
+            "caption": "演示粗网格：孔边峰值被平均（教学示意）"
+          },
+          "right": {
+            "src": "assets/mesh_fine.svg",
+            "caption": "演示加密网格：孔边梯度被分辨（教学示意）"
+          }
+        },
+        {
+          "id": "b_fea_h4",
+          "type": "heading",
+          "level": 3,
+          "text": "演示应力场"
+        },
+        {
+          "id": "b_fea_img1",
+          "type": "media",
+          "mediaType": "image",
+          "src": "assets/stress_field.svg",
+          "caption": "Kirsch 解析场着色演示图（教学示例）",
+          "width": 470
+        },
+        {
+          "id": "b_fea_q1",
+          "type": "quote",
+          "text": "演示说明：网格离散误差为内置教学模型，仅用于展示对比效果，不代表真实有限元计算精度。"
+        }
+      ]
+    },
+    {
+      "id": "demo_project",
+      "title": "演示：虚构整理计划（Demo）",
+      "status": "project",
+      "map": {
+        "x": 90,
+        "y": 470,
+        "groupId": "g_proj"
+      },
+      "sources": [
+        "演示用虚构数据"
+      ],
+      "doc_blocks": [
+        {
+          "id": "b_proj_h1",
+          "type": "heading",
+          "level": 3,
+          "text": "演示目标"
+        },
+        {
+          "id": "b_proj_p1",
+          "type": "paragraph",
+          "text": "这是一条完全虚构的演示项目笔记，用来展示项目类节点、里程碑表格与引用的排版方式，不对应任何真实项目、计划或工作内容。"
+        },
+        {
+          "id": "b_proj_h2",
+          "type": "heading",
+          "level": 3,
+          "text": "虚构里程碑"
+        },
+        {
+          "id": "b_proj_t1",
+          "type": "table",
+          "headers": [
+            "阶段",
+            "虚构交付物",
+            "状态"
+          ],
+          "rows": [
+            [
+              "D1 示例笔记",
+              "交互文档示例",
+              "已完成（演示）"
+            ],
+            [
+              "D2 示例流程",
+              "两条演示路线",
+              "已完成（演示）"
+            ],
+            [
+              "D3 演示导出",
+              "干净演示包",
+              "进行中（演示）"
+            ],
+            [
+              "D4 虚构收尾",
+              "清理演示数据",
+              "待开始（演示）"
+            ]
+          ]
+        },
+        {
+          "id": "b_proj_h3",
+          "type": "heading",
+          "level": 3,
+          "text": "演示提示"
+        },
+        {
+          "id": "b_proj_q1",
+          "type": "quote",
+          "text": "本页所有名称、阶段与结论均为虚构演示内容，可自由修改或删除。"
+        }
+      ]
+    },
+    {
+      "id": "da_start",
+      "title": "新建一条示例笔记",
+      "summary": "在演示目录里新建笔记节点",
+      "map": {
+        "x": 60,
+        "y": 900,
+        "flowType": "start",
+        "shape": "capsule"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "da_model",
+      "title": "填入虚构演示内容",
+      "summary": "标题、段落与引用均可自由修改",
+      "map": {
+        "x": 420,
+        "y": 896,
+        "flowType": "process"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "da_decision",
+      "title": "需要公式块吗？",
+      "summary": "演示判断节点形状",
+      "map": {
+        "x": 800,
+        "y": 880,
+        "flowType": "decision",
+        "shape": "diamond"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "da_pass",
+      "title": "添加公式与交互块",
+      "summary": "演示公式块与滑块联动",
+      "map": {
+        "x": 1180,
+        "y": 820,
+        "flowType": "process"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "da_resize",
+      "title": "改为纯文本示例",
+      "summary": "演示另一条分支",
+      "map": {
+        "x": 1180,
+        "y": 990,
+        "flowType": "process"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "da_end",
+      "title": "保存到演示文件树",
+      "summary": "演示结束节点",
+      "map": {
+        "x": 1560,
+        "y": 896,
+        "flowType": "end",
+        "shape": "capsule"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "da_note",
+      "title": "所有内容均为虚构演示",
+      "summary": "演示注释节点",
+      "map": {
+        "x": 800,
+        "y": 1120,
+        "flowType": "note",
+        "shape": "note"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "db_start",
+      "title": "新建 Flow 标签页",
+      "summary": "演示流程图入口",
+      "map": {
+        "x": 60,
+        "y": 1400,
+        "flowType": "start",
+        "shape": "capsule"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "db_mesh",
+      "title": "拖入过程节点",
+      "summary": "演示节点形状与配色",
+      "map": {
+        "x": 420,
+        "y": 1396,
+        "flowType": "process",
+        "shape": "round"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "db_decision",
+      "title": "需要分支判断吗？",
+      "summary": "演示判断节点",
+      "map": {
+        "x": 800,
+        "y": 1380,
+        "flowType": "decision",
+        "shape": "diamond"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "db_refine",
+      "title": "补一个判断节点",
+      "summary": "演示分支连线",
+      "map": {
+        "x": 1180,
+        "y": 1490,
+        "flowType": "subprocess",
+        "shape": "document"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "db_end",
+      "title": "打开聚类知识图谱",
+      "summary": "演示流程结束",
+      "map": {
+        "x": 1560,
+        "y": 1396,
+        "flowType": "end",
+        "shape": "capsule"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "db_note",
+      "title": "分组只是演示配色",
+      "summary": "演示注释",
+      "map": {
+        "x": 800,
+        "y": 1610,
+        "flowType": "note",
+        "shape": "note"
+      },
+      "doc_blocks": [],
+      "sources": []
+    }
+  ],
+  "links": [
+    {
+      "id": "l_beam_fea",
+      "from": "demo_beam",
+      "to": "demo_stress",
+      "label": "示例链接：文档 → 模型"
+    },
+    {
+      "id": "da_1",
+      "from": "da_start",
+      "to": "da_model",
+      "label": "",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "da_2",
+      "from": "da_model",
+      "to": "da_decision",
+      "label": "",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "da_3",
+      "from": "da_decision",
+      "to": "da_pass",
+      "label": "是",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "da_4",
+      "from": "da_pass",
+      "to": "da_end",
+      "label": "",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "da_5",
+      "from": "da_decision",
+      "to": "da_resize",
+      "label": "否",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "da_6",
+      "from": "da_resize",
+      "to": "da_model",
+      "label": "修改",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "da_7",
+      "from": "da_decision",
+      "to": "da_note",
+      "label": "",
+      "kind": "assoc",
+      "route": "curve",
+      "arrow": "end"
+    },
+    {
+      "id": "db_1",
+      "from": "db_start",
+      "to": "db_mesh",
+      "label": "",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "db_2",
+      "from": "db_mesh",
+      "to": "db_decision",
+      "label": "",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "db_3",
+      "from": "db_decision",
+      "to": "db_end",
+      "label": "是",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "db_4",
+      "from": "db_decision",
+      "to": "db_refine",
+      "label": "否",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "db_5",
+      "from": "db_refine",
+      "to": "db_mesh",
+      "label": "补节点",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "db_6",
+      "from": "db_decision",
+      "to": "db_note",
+      "label": "",
+      "kind": "assoc",
+      "route": "curve",
+      "arrow": "end"
+    }
+  ],
+  "assets": {},
+  "vault": {
+    "version": 1,
+    "expanded": {
+      "fld_notes": true,
+      "fld_notes_mech": true,
+      "fld_projects": true,
+      "fld_flows": true
+    },
+    "items": [
+      {
+        "id": "fld_notes",
+        "kind": "folder",
+        "name": "示例笔记",
+        "parentId": null
+      },
+      {
+        "id": "fld_notes_mech",
+        "kind": "folder",
+        "name": "交互演示",
+        "parentId": "fld_notes"
+      },
+      {
+        "id": "it_beam",
+        "kind": "note",
+        "name": "示例：简支梁挠度计算器",
+        "parentId": "fld_notes_mech",
+        "nodeId": "demo_beam"
+      },
+      {
+        "id": "it_stress",
+        "kind": "note",
+        "name": "示例：圆孔应力集中模型",
+        "parentId": "fld_notes",
+        "nodeId": "demo_stress"
+      },
+      {
+        "id": "fld_projects",
+        "kind": "folder",
+        "name": "演示项目",
+        "parentId": null
+      },
+      {
+        "id": "it_proj",
+        "kind": "project",
+        "name": "演示：虚构整理计划（Demo）",
+        "parentId": "fld_projects",
+        "nodeId": "demo_project"
+      },
+      {
+        "id": "fld_flows",
+        "kind": "folder",
+        "name": "示例流程",
+        "parentId": null
+      },
+      {
+        "id": "it_flow_main",
+        "kind": "flow",
+        "name": "演示：知识库整理主流程",
+        "parentId": "fld_flows",
+        "nodeIds": [
+          "demo_beam",
+          "demo_stress",
+          "demo_project"
+        ],
+        "linkIds": [
+          "l_beam_fea"
+        ],
+        "summary": "虚构演示主流程：在画布中查看示例文档、教学模型与演示项目节点，并体验一条示例连线。",
+        "mode": "map"
+      },
+      {
+        "id": "flow_scheme_a",
+        "kind": "flow",
+        "parentId": "fld_flows",
+        "name": "演示路线 A（文档演示）",
+        "mode": "flow",
+        "topicId": "topic_demo_a",
+        "topicName": "文档演示路线",
+        "schemeLabel": "A",
+        "nodeIds": [
+          "da_start",
+          "da_model",
+          "da_decision",
+          "da_pass",
+          "da_resize",
+          "da_end",
+          "da_note"
+        ],
+        "linkIds": [
+          "da_1",
+          "da_2",
+          "da_3",
+          "da_4",
+          "da_5",
+          "da_6",
+          "da_7"
+        ],
+        "summary": "虚构演示路线 A：新建示例笔记 → 填入虚构内容 → 判断是否需要公式块 → 分支处理 → 保存到演示文件树。"
+      },
+      {
+        "id": "flow_scheme_b",
+        "kind": "flow",
+        "parentId": "fld_flows",
+        "name": "演示路线 B（流程演示）",
+        "mode": "flow",
+        "topicId": "topic_demo_b",
+        "topicName": "流程演示路线",
+        "schemeLabel": "B",
+        "nodeIds": [
+          "db_start",
+          "db_mesh",
+          "db_decision",
+          "db_refine",
+          "db_end",
+          "db_note"
+        ],
+        "linkIds": [
+          "db_1",
+          "db_2",
+          "db_3",
+          "db_4",
+          "db_5",
+          "db_6"
+        ],
+        "summary": "虚构演示路线 B：新建 Flow 标签页 → 拖入过程节点 → 判断是否需要分支 → 补判断节点 → 打开聚类知识图谱。"
+      }
+    ]
+  },
+  "settings": {
+    "canvasMode": "flow"
+  }
+}

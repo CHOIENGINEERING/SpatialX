@@ -1,0 +1,17 @@
+{
+  "name": "spatialx",
+  "version": "1.0.0",
+  "description": "SpatialX v1.0 — 本地离线的空间知识工作台：无限画布/Flow + 类 Word 富媒体文档 + 参数滑块微仿真（无 API）",
+  "license": "MIT",
+  "private": false,
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@highlightjs/cdn-assets": "11.9.0",
+    "katex": "0.16.9"
+  }
+}

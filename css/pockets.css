@@ -1,0 +1,174 @@
+/* SpatialX · P5 Create 面板（紧凑 ribbon 工具栏）/ Pocket 弹出面板
+ * 只用主题 token（--bg/--panel/--border/--text/--muted/--accent…），浅色/深色/黑色自动跟随。 */
+
+/* ---------- Home | Create 视图切换 ---------- */
+/* Create / Tool 只占顶部条带：ribbon 在文档流里，画布整体下推、可视区收缩，不再盖住 Flow 节点 */
+#create-view { display: none; }
+body.create-mode #canvas-area,
+body.tool-mode #canvas-area { display: flex; flex-direction: column; }
+body.create-mode #create-view,
+body.tool-mode #tool-menu.tool-strip { display: block; order: -1; flex: 0 0 auto; }
+body.create-mode #create-view { padding: 0 0 10px; background: transparent; }
+body.create-mode #canvas-viewport,
+body.tool-mode #canvas-viewport {
+  display: block !important; position: relative; inset: auto;
+  flex: 1 1 auto; min-height: 0;
+}
+body.create-mode #graph-view,
+body.create-mode #ws-tabs,
+body.tool-mode #ws-tabs { display: none !important; }
+
+/* ---------- ribbon 工具栏（仿 Office/WPS 分组：图标上、标签下） ---------- */
+.create-ribbon {
+  max-width: 1040px; margin: 18px auto 0;
+  display: flex; align-items: stretch; flex-wrap: wrap;
+  padding: 8px 10px 6px;
+  background: var(--panel-2, var(--panel));
+  border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+}
+.cr-group {
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  gap: 4px; padding: 2px 12px 0;
+  border-right: 1px solid var(--border);
+}
+.cr-group:last-child { border-right: none; }
+.cr-items { display: flex; align-items: flex-start; gap: 4px; }
+.cr-group-name {
+  font-size: 10.5px; color: var(--muted); letter-spacing: .02em;
+  max-width: 220px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+.cr-item {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  min-width: 74px; padding: 9px 8px 7px;
+  border: 1px solid transparent; border-radius: 8px;
+  background: transparent; color: var(--text);
+  font-size: 11.5px; font-family: inherit; line-height: 1.1; cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s;
+}
+.cr-item:hover, .cr-item:focus-visible {
+  background: var(--accent-soft); border-color: var(--accent); color: var(--text); outline: none;
+}
+.cr-item:active { transform: translateY(1px); }
+.cr-item.open { background: var(--accent-soft); border-color: var(--accent); }
+.cr-ico { display: inline-flex; width: 24px; height: 24px; color: var(--accent); }
+.cr-ico svg { width: 24px; height: 24px; }
+.cr-lbl { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.cr-caret { font-size: 9px; color: var(--muted); }
+
+/* hover 才出现的功能说明（tooltip） */
+[data-tip] { position: relative; }
+[data-tip]::after {
+  content: attr(data-tip);
+  position: absolute; top: calc(100% + 8px); left: 50%;
+  transform: translateX(-50%) translateY(-2px);
+  width: max-content; max-width: 280px;
+  padding: 6px 9px; border-radius: 7px;
+  background: var(--text); color: var(--bg);
+  font-size: 11.5px; font-weight: 500; line-height: 1.45; letter-spacing: 0;
+  white-space: normal; text-align: left;
+  opacity: 0; pointer-events: none; visibility: hidden;
+  transition: opacity .12s ease .25s, transform .12s ease .25s;
+  z-index: 80;
+}
+[data-tip]:hover::after, [data-tip]:focus-visible::after {
+  opacity: 1; visibility: visible; transform: translateX(-50%) translateY(0);
+}
+.cr-item[data-tip]:hover::after { transition-delay: .3s; }
+/* 最左的 Pocket 按钮 tooltip 左对齐，避免被左侧边界裁切；弹出面板打开时收起 tooltip */
+.cr-pocket-wrap .cr-item::after { left: 0; transform: translateY(-2px); }
+.cr-pocket-wrap .cr-item:hover::after, .cr-pocket-wrap .cr-item:focus-visible::after { transform: translateY(0); }
+.cr-item.open::after { content: none !important; }
+
+/* 新建位置 select */
+.cr-target {
+  display: flex; align-items: center;
+  padding: 6px 6px 0;
+}
+.cr-target select {
+  height: 30px; min-width: 190px; max-width: 260px; padding: 0 8px;
+  border: 1px solid var(--border-strong); border-radius: 8px;
+  background: var(--bg); color: var(--text); font-size: 12.5px; font-family: inherit;
+}
+.cr-target select:hover { border-color: var(--accent); }
+.cr-group-target .cr-target::after { left: 0; transform: translateY(-2px); }
+.cr-group-target .cr-target:hover::after { transform: translateY(0); }
+
+/* ---------- Pocket 弹出面板（点 Pocket 按钮展开） ---------- */
+.cr-pocket-wrap { position: relative; }
+.pocket-pop {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 70;
+  width: min(520px, 86vw); max-height: min(60vh, 460px); overflow: auto;
+  padding: 12px 12px 10px;
+  background: var(--bg); border: 1px solid var(--border-strong); border-radius: 12px;
+  box-shadow: var(--shadow-md);
+  text-align: left;
+}
+.pocket-pop-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.pocket-pop-head .pocket-count { margin: 0; }
+
+/* ---------- Pocket 列表（仿 Obsidian Manage Vault） ---------- */
+.pocket-count { font-size: 11.5px; color: var(--muted); letter-spacing: .01em; }
+.pocket-list { display: flex; flex-direction: column; gap: 6px; }
+.pocket-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 11px 12px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--panel-2); cursor: pointer; transition: border-color .12s, background .12s;
+}
+.pocket-row:hover { border-color: var(--border-strong); background: var(--panel); }
+.pocket-row.active { border-color: var(--accent); background: var(--accent-soft); }
+.pocket-ico {
+  width: 34px; height: 34px; flex: 0 0 34px; border-radius: 9px;
+  display: flex; align-items: center; justify-content: center;
+  background: var(--panel); border: 1px solid var(--border); color: var(--accent);
+  font-size: 16px; font-weight: 700;
+}
+.pocket-row.active .pocket-ico { background: var(--bg); border-color: var(--accent); }
+.pocket-main { min-width: 0; flex: 1 1 auto; }
+.pocket-name { font-size: 13.5px; font-weight: 650; color: var(--text); display: flex; align-items: center; gap: 8px; }
+.pocket-name .pocket-nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pocket-badge {
+  font-size: 10.5px; font-weight: 600; color: var(--accent); border: 1px solid var(--accent);
+  border-radius: 999px; padding: 1px 8px; background: var(--bg); flex: 0 0 auto;
+}
+.pocket-sub {
+  margin-top: 3px; font-size: 11px; color: var(--muted);
+  display: flex; gap: 10px; flex-wrap: wrap; min-width: 0;
+}
+.pocket-sub span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.pocket-sub code { font-family: Consolas, "Cascadia Mono", monospace; font-size: 10.5px; color: var(--text-2); }
+.pocket-stat { font-size: 11px; color: var(--muted); white-space: nowrap; flex: 0 0 auto; }
+.pocket-more {
+  width: 28px; height: 28px; flex: 0 0 28px; border: 1px solid transparent; border-radius: 7px;
+  background: transparent; color: var(--muted); font-size: 16px; line-height: 1; cursor: pointer;
+}
+.pocket-more:hover { color: var(--text); background: var(--panel); border-color: var(--border); }
+.pocket-edit-input {
+  flex: 1 1 auto; min-width: 0; height: 26px; padding: 0 8px;
+  border: 1px solid var(--accent); border-radius: 6px; outline: none;
+  background: var(--bg); color: var(--text); font-size: 12.5px; font-family: inherit;
+}
+.pocket-edit-input.path { font-family: Consolas, "Cascadia Mono", monospace; font-size: 11.5px; }
+.pocket-empty { font-size: 12px; color: var(--muted); padding: 10px 4px; }
+
+/* Pocket ⋯ 菜单 */
+.pocket-menu {
+  position: fixed; z-index: 140; min-width: 186px;
+  display: flex; flex-direction: column; gap: 2px; padding: 6px;
+  background: var(--bg); border: 1px solid var(--border-strong); border-radius: 10px;
+  box-shadow: var(--shadow-md);
+}
+.pocket-menu button {
+  display: flex; align-items: center; gap: 8px; text-align: left;
+  height: 30px; padding: 0 10px; border: none; border-radius: 7px;
+  background: transparent; color: var(--text); font-size: 12.5px; cursor: pointer; white-space: nowrap;
+}
+.pocket-menu button:hover { background: var(--panel); }
+.pocket-menu button.danger { color: var(--danger); }
+.pocket-menu .pm-sep { height: 1px; background: var(--border); margin: 4px 2px; }
+
+@media (max-width: 980px) {
+  .pocket-stat { display: none; }
+}

@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpatialX</title>
+  <link rel="stylesheet" href="vendor/katex/katex.min.css">
+  <link rel="stylesheet" href="vendor/highlight/github.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/table.css">
+  <link rel="stylesheet" href="css/richtext.css">
+  <link rel="stylesheet" href="css/richblocks.css">
+  <link rel="stylesheet" href="css/nodestyle.css">
+  <link rel="stylesheet" href="css/canvasshow.css">
+  <link rel="stylesheet" href="css/history.css">
+  <link rel="stylesheet" href="css/pockets.css">
+  <link rel="stylesheet" href="css/polish.css">
+  <link rel="stylesheet" href="css/settings.css">
+</head>
+<body>
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-mark"></span>
+      <div class="brand-title">SpatialX</div>
+    </div>
+    <nav class="main-nav" id="main-nav" aria-label="主导航">
+      <button id="nav-home" class="nav-tab active" type="button" aria-haspopup="true" aria-expanded="false">Home</button>
+      <button id="nav-create" class="nav-tab" type="button">Create</button>
+      <button id="nav-tool" class="nav-tab" type="button" aria-haspopup="true" aria-expanded="false">Tool</button>
+      <div id="home-menu" class="home-menu" hidden>
+        <div class="home-ribbon" role="toolbar" aria-label="Home 工具栏">
+          <div class="home-group">
+            <div class="home-items">
+              <button id="btn-tree-toggle" class="home-item active" type="button" title="显示 / 隐藏左侧文件树" data-tip="显示 / 隐藏左侧文件树">
+                <span class="home-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="M12 9.5h6"/><path d="M12 13.5h4"/></svg></span>
+                <span class="home-lbl">文件树</span>
+              </button>
+              <button id="home-open-graph" class="home-item" type="button" title="全局聚类知识图谱" data-tip="全局聚类知识图谱：按文件夹 / 分组 / 主题自动聚类，整幅缩略视图">
+                <span class="home-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.2"/><circle cx="5.5" cy="6.5" r="1.9"/><circle cx="18.5" cy="6.5" r="1.9"/><circle cx="6.5" cy="18" r="1.9"/><circle cx="17.5" cy="18" r="1.9"/><path d="M6.9 8.1l3.2 2.4M17.1 8.1l-3.2 2.4M11.1 14.1l-2.9 2.1M12.9 14.1l2.9 2.1"/></svg></span>
+                <span class="home-lbl">全局图谱</span>
+              </button>
+              <button id="home-open-flow" class="home-item" type="button" title="回到 Flow 流程区域：切回流程图模式并聚焦当前 Flow 画布" data-tip="回到 Flow 流程区域：切回流程图模式并聚焦当前 Flow 画布">
+                <span class="home-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="5" rx="1.5"/><rect x="13" y="15" width="8" height="5" rx="1.5"/><path d="M7 9v4a2 2 0 0 0 2 2h4"/><path d="M11 13l2 2-2 2"/></svg></span>
+                <span class="home-lbl">流程图</span>
+              </button>
+            </div>
+            <div class="home-group-name">画布</div>
+          </div>
+          <div class="home-group">
+            <div class="home-items">
+              <button id="hist-open" class="home-item hist-open" type="button" title="历史与回收站：最近删除的块 / 节点 / 连线">
+                <span class="home-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4h4"/><path d="M12 8.2v4l2.6 1.7"/></svg></span>
+                <span class="home-lbl">历史<span id="hist-count" class="hist-count" hidden>0</span></span>
+              </button>
+            </div>
+            <div class="home-group-name">编辑</div>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div id="legacy-topbar-tools" class="legacy-topbar-tools" hidden>
+      <button id="btn-new-node" class="btn primary">＋ 新建节点</button>
+      <button id="btn-paste" class="btn">智能粘贴</button>
+      <button id="btn-group" class="btn">新建分组</button>
+      <button id="btn-import" class="btn">导入</button>
+      <button id="btn-export" class="btn">导出</button>
+      <button id="btn-reset" class="btn subtle">重置演示</button>
+      <button id="btn-mode-graph" class="btn" type="button" title="彩色聚类知识图谱">知识图谱</button>
+      <input type="file" id="file-import" accept=".json,application/json" hidden>
+    </div>
+    <div class="top-right">
+      <button id="btn-settings" class="settings-mini" type="button" title="设置（主题：浅色 / 深色 / 黑色）" aria-label="设置">⚙</button>
+      <span id="save-status" class="save-status">已保存</span>
+    </div>
+  </header>
+
+  <div id="top-dock" class="top-dock" hidden aria-label="顶部停靠工具区">
+    <div class="top-dock-head">
+      <div class="top-dock-tabs" id="top-dock-tabs"></div>
+    </div>
+    <div class="top-dock-body" id="top-dock-body"></div>
+    <div class="top-dock-actions">
+      <button id="top-dock-collapse" class="top-dock-btn" type="button" title="展开 / 收回顶部工具区" aria-label="展开或收回顶部工具区">⌃</button>
+      <button id="top-dock-close" class="top-dock-btn" type="button" title="关闭当前顶部工具" aria-label="关闭顶部工具">×</button>
+    </div>
+  </div>
+  <div id="top-dock-preview" class="top-dock-preview" hidden><span class="top-dock-preview-lbl">松开即可停靠到顶部（Home / Create 下方）</span></div>
+
+  <main id="workspace">
+    <aside id="file-tree" aria-label="知识库文件树">
+      <div id="tree-head">
+        <div class="tree-head-row">
+          <span class="tree-title">知识库</span>
+          <div class="tree-head-actions">
+            <button id="tree-new" type="button" title="新建文件 / Flow 画布 / 文件夹">＋</button>
+            <button id="tree-collapse" type="button" title="全部折叠">⌃</button>
+            <button id="tree-close" type="button" title="关闭文件树">×</button>
+          </div>
+        </div>
+        <div id="tree-count" class="tree-count"></div>
+      </div>
+      <div id="tree-scroll">
+        <ul id="tree-list" class="tree-list"></ul>
+      </div>
+      <div id="tree-root-drop" class="tree-root-drop">拖到此处移到根目录</div>
+    </aside>
+    <div id="tree-resizer" title="拖动调整文件树宽度"></div>
+
+    <section id="canvas-area">
+      <div id="ws-tabs" class="ws-tabs"></div>
+      <div id="ws-hist" class="ws-hist" role="toolbar" aria-label="撤销 · 重做">
+        <button id="hist-undo" class="ws-hist-btn" type="button" title="撤销（Ctrl+Z）" aria-label="撤销" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 5 11l4 4"/><path d="M5 11h9a5 5 0 0 1 5 5v1"/></svg>
+          <span>撤销</span>
+        </button>
+        <button id="hist-redo" class="ws-hist-btn" type="button" title="重做（Ctrl+Y / Ctrl+Shift+Z）" aria-label="重做" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 7 4 4-4 4"/><path d="M19 11h-9a5 5 0 0 0-5 5v1"/></svg>
+          <span>重做</span>
+        </button>
+        <button id="ws-hist-toggle" class="ws-hist-toggle" type="button" title="折叠撤销 / 重做" aria-label="折叠或展开撤销重做" aria-expanded="true">⌃</button>
+      </div>
+      <div id="canvas-viewport" tabindex="0">
+        <div id="canvas-grid"></div>
+        <div id="world">
+          <div id="groups-layer"></div>
+          <svg id="links-layer" xmlns="http://www.w3.org/2000/svg" width="8000" height="6000" aria-hidden="true"></svg>
+          <div id="nodes-layer"></div>
+        </div>
+        <div id="canvas-empty" hidden>
+          <div class="empty-title">画布为空</div>
+          <div class="empty-sub">点击顶栏「Create」新建文件 / 文件夹，或点击「＋ 新建节点」开始。</div>
+        </div>
+        <div id="canvas-hint">空白处拖动平移 · Shift+拖动框选 · 滚轮缩放 · 拖动节点移动 · 从节点右侧圆点拖到另一节点连线 · 点击连线改关系/标签</div>
+        <button id="flow-bar" class="flow-bar" type="button" hidden aria-expanded="false" aria-controls="flow-dock" title="展开 / 收起流程图插入面板">
+          <span class="flow-bar-ico">▤</span><span class="flow-bar-lbl">流程图插入</span><span class="flow-bar-caret">▾</span>
+        </button>
+        <span id="connect-hint" class="hint-pill connect-hint-float" hidden>连线模式：点击起点节点，再点击终点节点（Esc 取消）</span>
+        <div id="edge-bar" class="edge-bar" hidden>
+          <span class="edge-bar-title">连线</span>
+          <input id="edge-label-input" placeholder="标签（如 是 / 否 / 前置）" autocomplete="off">
+          <select id="edge-kind" aria-label="关系类型"></select>
+          <select id="edge-route" aria-label="线型"></select>
+          <select id="edge-arrow" aria-label="箭头"></select>
+          <span class="edge-bar-sep"></span>
+          <select id="edge-mode" class="edge-mode" aria-label="颜色跟随规则" title="颜色跟随规则：默认蓝 / 跟随源方块 / 跟随目标方块 / 自定义固定色"></select>
+          <label class="edge-lbl" title="自定义固定颜色">色 <input id="edge-color" type="color" value="#2563EB"></label>
+          <label class="edge-lbl" title="线条粗细">粗 <input id="edge-width" type="number" min="1" max="6" step="0.5" value="1.8"></label>
+          <select id="edge-dash" aria-label="虚线/实线" title="虚线/实线"><option value="solid">实线</option><option value="dashed">虚线</option><option value="dotted">点线</option></select>
+          <label class="edge-lbl" title="标签颜色">标签 <input id="edge-label-color" type="color" value="#2563EB"></label>
+          <span class="edge-bar-sep"></span>
+          <button id="edge-reverse" type="button" title="反转方向">⇄</button>
+          <button id="edge-delete" type="button" class="danger">删除</button>
+          <button id="edge-close" type="button" title="关闭">×</button>
+        </div>
+        <div id="compare-overlay" class="compare-overlay" hidden></div>
+        <div id="node-gallery" class="node-gallery" hidden></div>
+        <div id="node-menu" class="node-menu" hidden></div>
+        <div id="zoom-controls">
+          <button id="zoom-out" type="button" title="缩小">−</button>
+          <span id="zoom-label">100%</span>
+          <button id="zoom-in" type="button" title="放大">＋</button>
+          <button id="zoom-fit" type="button" title="适应窗口">适应</button>
+        </div>
+      </div>
+
+      <div id="graph-view" hidden aria-label="聚类知识图谱">
+        <div class="graph-toolbar">
+          <div class="graph-title"><span class="graph-dot"></span>聚类知识图谱</div>
+          <label class="graph-sel">聚类方式
+            <select id="graph-cluster-by" aria-label="聚类方式">
+              <option value="folder">按文件夹</option>
+              <option value="group">按画布分组</option>
+              <option value="topic">按主题</option>
+            </select>
+          </label>
+          <span id="graph-stats" class="graph-stats"></span>
+          <div class="graph-zoom">
+            <button id="graph-zoom-out" type="button" title="缩小">−</button>
+            <span id="graph-zoom-label">100%</span>
+            <button id="graph-zoom-in" type="button" title="放大">＋</button>
+            <button id="graph-fit" type="button" title="适应窗口">适应</button>
+          </div>
+          <button id="graph-exit-map" class="graph-exit-btn" type="button" title="关闭聚类图谱，返回画布">× 返回画布</button>
+        </div>
+        <div id="graph-legend" class="graph-legend"></div>
+        <svg id="graph-svg" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="聚类知识图谱画布"></svg>
+        <div id="graph-tip" class="graph-tip" hidden></div>
+        <div id="graph-hint" class="graph-hint">拖动空白平移 · 滚轮缩放 · 点节点打开右侧文档 · 点彩色圈 / 图例聚焦左侧文件树 · 点空白取消聚焦</div>
+      </div>
+
+      <!-- Tool 顶部条带：与 Create 同款 ribbon（蓝色线性图标在上、文字在下），开合时只占顶部条带、画布下推 -->
+      <div id="tool-menu" class="tool-menu tool-strip" hidden>
+        <div class="create-ribbon tool-ribbon" role="toolbar" aria-label="Tool 工具栏">
+          <div class="cr-group">
+            <div class="cr-items">
+              <button id="tool-canvas-show" class="cr-item" type="button"
+                      data-tip="画布展示 / 风格设定：我的自定义 + 风格预设">
+                <span class="cr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 1 0 0 18c1.15 0 2-.78 2-1.75 0-.46-.18-.87-.46-1.17a1.7 1.7 0 0 1-.44-1.17c0-.98.8-1.76 1.78-1.76H17a4 4 0 0 0 4-4c0-4.43-4.03-8.15-9-8.15z"/><circle cx="7.6" cy="11.6" r="1.05" fill="currentColor" stroke="none"/><circle cx="10.6" cy="8" r="1.05" fill="currentColor" stroke="none"/><circle cx="15.1" cy="8.7" r="1.05" fill="currentColor" stroke="none"/></svg></span>
+                <span class="cr-lbl">画布展示</span>
+              </button>
+            </div>
+            <div class="cr-group-name">展示</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Create 主标签面板：紧凑 ribbon 工具栏（Pocket | 新建文件夹 · 新建文件 · 新建节点 | 新建位置） -->
+      <div id="create-view" class="create-view" aria-label="Create 创建面板">
+        <div class="create-ribbon" role="toolbar" aria-label="Create 工具栏">
+          <div class="cr-group">
+            <div class="cr-items">
+              <div class="cr-pocket-wrap">
+                <button id="pocket-current" class="cr-item cr-item-pocket" type="button" aria-haspopup="true" aria-expanded="false"
+                        data-tip="Pocket（知识库）：切换 / 管理多个知识库。切换后左侧文件树与画布同步切换">
+                  <span class="cr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M3 12l9 5 9-5"/><path d="M3 16l9 5 9-5"/></svg></span>
+                  <span class="cr-lbl">Pocket <span class="cr-caret">▾</span></span>
+                </button>
+                <div id="pocket-pop" class="pocket-pop" hidden>
+                  <div class="pocket-pop-head">
+                    <span id="pocket-count" class="pocket-count"></span>
+                    <button id="pocket-new" class="btn primary" type="button" title="新建 Pocket（新的知识库）">＋ 新建 Pocket</button>
+                  </div>
+                  <div id="pocket-list" class="pocket-list"></div>
+                </div>
+              </div>
+            </div>
+            <div class="cr-group-name" id="pocket-group-name">知识库</div>
+          </div>
+
+          <div class="cr-group">
+            <div class="cr-items">
+              <button id="create-new-folder" class="cr-item" type="button"
+                      data-tip="新建文件夹：在「新建位置」文件夹里新建一个子文件夹（分支），带自己的一张 Flow 画布">
+                <span class="cr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="M12 11v4M10 13h4"/></svg></span>
+                <span class="cr-lbl">新建文件夹</span>
+              </button>
+              <button id="create-new-file" class="cr-item" type="button"
+                      data-tip="新建文件：在「新建位置」文件夹里新建一个文件（知识节点），并同步显示在左侧文件树">
+                <span class="cr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><path d="M9 12h6M9 16h6"/></svg></span>
+                <span class="cr-lbl">新建文件</span>
+              </button>
+              <button id="create-new-node" class="cr-item" type="button"
+                      data-tip="新建节点：在画布上新建一个空白节点，并在左侧文件树生成对应文件">
+                <span class="cr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span>
+                <span class="cr-lbl">新建节点</span>
+              </button>
+            </div>
+            <div class="cr-group-name">新建</div>
+          </div>
+
+          <div class="cr-group cr-group-flow">
+            <div class="cr-items">
+              <button id="btn-add-flow" class="cr-item cr-item-add" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="flow-drawer"
+                      data-tip="添加流程：向右侧当前打开的 Flow 插入开始 / 过程 / 判断等节点；面板可拖动、可缩放、可停靠，连续添加不关闭">
+                <span class="cr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="5" rx="1.4"/><rect x="13" y="15" width="8" height="5" rx="1.4"/><path d="M7 9v6.5a2 2 0 0 0 2 2h4"/></svg></span>
+                <span class="cr-lbl">添加流程</span>
+              </button>
+            </div>
+            <div class="cr-group-name">添加流程</div>
+          </div>
+
+          <div class="cr-group cr-group-add">
+            <div class="cr-items">
+              <button id="btn-add-block" class="cr-item cr-item-add" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="add-drawer"
+                      data-tip="添加块：向右侧当前打开的文档追加块；面板可拖动、可缩放、可停靠在 Create 下方，选中类型后保持常驻">
+                <span class="cr-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4.5" width="9" height="6" rx="1.5"/><rect x="3" y="13.5" width="9" height="6" rx="1.5"/><path d="M17.5 7v10M12.5 12h10"/></svg></span>
+                <span class="cr-lbl">添加块</span>
+              </button>
+            </div>
+            <div class="cr-group-name">添加块</div>
+          </div>
+
+          <div class="cr-group cr-group-target">
+            <div class="cr-target" data-tip="新建位置：新建文件 / 文件夹会放进这个文件夹；点左侧文件树里的文件夹会自动跟随它">
+              <select id="create-target-folder" aria-label="新建位置（目标文件夹）"></select>
+            </div>
+            <div class="cr-group-name">新建位置</div>
+          </div>
+        </div>
+
+        <!-- 添加块常驻浮动面板：可拖动 / 可缩放 / 可停靠到 Create 下方，× 才关闭 -->
+      </div>
+    </section>
+
+    <div id="panel-resizer" class="closed" title="拖动调整文档面板宽度"></div>
+
+    <aside id="doc-panel" class="closed">
+      <div id="flow-content" hidden></div>
+      <div id="doc-empty" class="doc-empty">
+        <div class="empty-title">文档面板</div>
+        <div>点击画布上的节点，在这里打开类 Word 富媒体文档。</div>
+        <ul>
+          <li>段落 / 标题 / 引用 / 表格</li>
+          <li>KaTeX 公式（本地渲染）</li>
+          <li>代码块（高亮 / 折叠）</li>
+          <li>图片 / GIF / 视频 / 并排对比（可拖拽调宽度）</li>
+          <li>交互滑块块：拖动参数实时更新曲线、云图与数值</li>
+        </ul>
+        <div class="doc-empty-tip">提示：复制节点后点击面板再按 Ctrl+V，可把整篇文档粘贴到另一个节点；在画布按 Ctrl+V 则生成节点副本。</div>
+      </div>
+      <div id="doc-content" hidden>
+        <div class="doc-head">
+          <div class="doc-head-top">
+            <div class="doc-head-actions">
+              <div id="doc-legacy-actions" hidden>
+                <button id="btn-copy-node" class="btn tiny" type="button">复制节点</button>
+                <button id="btn-paste-doc" class="btn tiny" type="button">粘贴到文档</button>
+                <button id="btn-delete-node" class="btn tiny danger" type="button">删除节点</button>
+              </div>
+              <button id="btn-doc-max" class="btn tiny subtle doc-max-btn" type="button" title="放大展开文档" aria-label="放大展开文档" aria-pressed="false">⤢</button>
+              <button id="btn-close-doc" class="btn tiny subtle" type="button" title="关闭文档">×</button>
+            </div>
+          </div>
+          <input id="doc-title" class="doc-title" placeholder="概念标题" autocomplete="off">
+          <div id="doc-summary" class="doc-summary" hidden>
+            <span id="doc-summary-text" class="doc-summary-text"></span>
+            <button id="doc-summary-refresh" class="doc-summary-refresh" type="button" title="重新从正文提取摘要" aria-label="刷新摘要">↻</button>
+          </div>
+          <div id="doc-meta" class="doc-meta" hidden></div>
+        </div>
+        <div class="doc-bar" id="doc-toolbar">
+          <span class="doc-bar-hint">粘贴 / 编辑即记录 · 本地离线</span>
+        </div>
+        <div id="doc-blocks" class="doc-blocks"></div>
+        <div id="doc-foot" class="doc-foot"></div>
+      </div>
+    </aside>
+    <button id="doc-edge-toggle" class="doc-edge-toggle" type="button" title="收起文档面板" aria-label="收起或展开文档面板" aria-expanded="true">›</button>
+  </main>
+
+        <div id="add-drawer" class="add-drawer" hidden role="dialog" aria-label="添加块面板">
+          <div class="add-drawer-head" id="add-drawer-head" title="按住此处拖动面板；拖到顶部停靠区可停靠为长条工具栏">
+            <span class="add-grip" id="add-drawer-grip" aria-hidden="true" title="按住拖动面板">⋮⋮</span>
+            <span class="add-drawer-title">添加块</span>
+            <input id="add-search" class="add-search" type="search" placeholder="搜索块类型…" autocomplete="off" spellcheck="false">
+            <button id="add-drawer-dock" class="add-head-btn" type="button" title="停靠在 Create 下方" aria-label="停靠在 Create 下方">⇤</button>
+            <button id="add-drawer-close" class="add-close" type="button" title="关闭" aria-label="关闭添加块面板">×</button>
+          </div>
+          <div id="add-drawer-target" class="add-drawer-target">请先在右侧打开一个节点/文档</div>
+          <div class="add-drawer-body" id="add-drawer-body">
+            <div class="add-cat">
+              <div class="add-cat-title">文本</div>
+              <div class="add-grid">
+                <button data-add="summary" data-kw="概括 摘要 简介 summary abstract 摘要块" type="button"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 5.5H6.5l5.8 6.5-5.8 6.5h12"/></svg></span><span class="ab-lbl">概括</span></button>
+                <button data-add="paragraph" data-kw="文本 段落 正文 paragraph text" type="button"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span class="ab-lbl">文本</span></button>
+                <button data-add="heading" data-kw="标题 heading title" type="button"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14M13 5v14M5 12h8"/></svg></span><span class="ab-lbl">标题</span></button>
+                <button data-add="quote" data-kw="引用 quote 摘录" type="button"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v14"/><path d="M9 8.5h11M9 12h9M9 15.5h6"/></svg></span><span class="ab-lbl">引用</span></button>
+              </div>
+            </div>
+            <div class="add-cat">
+              <div class="add-cat-title">公式与代码</div>
+              <div class="add-grid">
+                <button data-add="code" data-kw="代码 code python cpp rust javascript sql matlab" type="button"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 8L5 12l4.5 4M14.5 8L19 12l-4.5 4M13 6l-2 12"/></svg></span><span class="ab-lbl">代码</span></button>
+                <button data-add="formula" data-kw="公式 latex katex formula 数学" type="button"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5h15"/><path d="M9.5 6.5c0 6-1 9.5-2.8 11.5"/><path d="M16 6.5v9.2c0 1.1.5 1.8 1.6 1.8"/></svg></span><span class="ab-lbl">公式</span></button>
+              </div>
+            </div>
+            <div class="add-cat">
+              <div class="add-cat-title">媒体</div>
+              <div class="add-grid">
+                <button data-add="media" data-kw="图片 gif 图 image 照片" type="button"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.2"/><circle cx="8.3" cy="10" r="1.6"/><path d="M4 16.5l4.5-4 3.5 3 3-2 5 4"/></svg></span><span class="ab-lbl">图片/GIF</span></button>
+                <button data-add="video" data-kw="视频 video mp4" type="button"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M10.2 8.4L16 12l-5.8 3.6z" fill="currentColor" stroke="none"/></svg></span><span class="ab-lbl">视频</span></button>
+              </div>
+            </div>
+            <div class="add-cat">
+              <div class="add-cat-title">数据与交互</div>
+              <div class="add-grid">
+                <button data-add="table" data-kw="表格 table 表" type="button"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.2"/><path d="M3 10h18M9 5v14"/></svg></span><span class="ab-lbl">表格</span></button>
+                <button data-add="widget" data-kw="滑块块 滑块 参数 仿真 widget slider" type="button"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h3.2M11.8 8.5H20M4 15.5h8.3M16.7 15.5H20"/><circle cx="9.5" cy="8.5" r="2.3"/><circle cx="15" cy="15.5" r="2.3"/></svg></span><span class="ab-lbl">滑块块</span></button>
+                <button data-add="viz" data-kw="交互卡片 卡片 可视化 viz 动画" type="button" title="可交互微可视化卡片：排序 / 神经网络 / 轨道"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="4.5" width="13" height="13" rx="2.4"/><path d="M13.5 13.5l6.5 2.4-2.9 1.3-1.3 2.9z"/></svg></span><span class="ab-lbl">交互卡片</span></button>
+              </div>
+            </div>
+            <div class="add-cat">
+              <div class="add-cat-title">嵌入与图表</div>
+              <div class="add-grid">
+                <button data-add="flowembed" data-kw="流程图嵌入 流程 flow 嵌入" type="button" title="嵌入当前画布 Flow 或局部流程"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="8" height="5" rx="1.4"/><rect x="13" y="15" width="8" height="5" rx="1.4"/><path d="M7 9v6.5a2 2 0 0 0 2 2h4"/></svg></span><span class="ab-lbl">流程图嵌入</span></button>
+                <button data-add="minichart" data-kw="缩略图 图表 chart 聚类 minichart" type="button" title="聚类知识图谱缩略图 / 块类型构成图表"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v8h8"/></svg></span><span class="ab-lbl">缩略图</span></button>
+              </div>
+            </div>
+            <div class="add-empty" id="add-empty" hidden>没有匹配的块类型</div>
+          </div>
+          <div id="add-resize" class="add-resize" title="拖动缩放"></div>
+        </div>
+
+        <!-- 添加流程常驻浮动面板：样式/交互与添加块一致（可拖动 / 可缩放 / 顶部停靠 / × 关闭 / 连续添加） -->
+        <div id="flow-drawer" class="add-drawer flow-drawer" hidden role="dialog" aria-label="添加流程面板">
+          <div class="add-drawer-head" id="flow-drawer-head" title="按住此处拖动面板；拖到顶部停靠区可停靠为长条工具栏">
+            <span class="add-grip" aria-hidden="true" title="按住拖动面板">⋮⋮</span>
+            <span class="add-drawer-title">添加流程</span>
+            <button id="flow-drawer-dock" class="add-head-btn" type="button" title="停靠在 Create 下方" aria-label="停靠在 Create 下方">⇤</button>
+            <button id="flow-drawer-close" class="add-close" type="button" title="关闭" aria-label="关闭添加流程面板">×</button>
+          </div>
+          <div id="flow-drawer-target" class="add-drawer-target">请先在右侧打开一个 Flow（流程 / 文件）</div>
+          <div class="add-drawer-body" id="flow-drawer-body">
+            <div class="add-cat" data-dock-group="basic">
+              <div class="add-cat-title">基础控制</div>
+              <div class="add-grid" id="dock-grid"></div>
+            </div>
+            <div class="add-cat" data-dock-group="std">
+              <div class="add-cat-title">标准符号</div>
+              <div class="add-grid" id="dock-std-grid"></div>
+            </div>
+            <div class="add-cat" data-dock-group="ext">
+              <div class="add-cat-title">容器与扩展</div>
+              <div class="add-grid" id="dock-ext-grid"></div>
+              <div class="add-grid dock-subgrid" id="dock-note-grid"></div>
+            </div>
+            <div class="add-cat" data-dock-group="links">
+              <div class="add-cat-title">连线与布局</div>
+              <div class="add-grid" id="dock-actions">
+                <button id="btn-connect" type="button" data-flow-act="connect" title="连线：点起点节点再点终点节点；点已有连线可改折线 / 曲线、箭头、标签"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="2.2"/><circle cx="18" cy="7" r="2.2"/><path d="M8 15.5c3.2-.8 6.2-3.6 8-6.4"/><path d="M13.6 8.6l2.6-.9.2 2.7"/></svg></span><span class="ab-lbl">连线</span></button>
+                <button id="dock-layout" type="button" data-flow-act="layout" title="按流程方向左→右分层排版"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="6.5" height="5" rx="1.2"/><rect x="14.5" y="14.5" width="6.5" height="5" rx="1.2"/><path d="M9.5 7h3a2 2 0 0 1 2 2v5.5"/><path d="M12.2 12.3l2.3 2.4 2.3-2.4"/></svg></span><span class="ab-lbl">自动排版</span></button>
+                <button id="dock-fit" type="button" data-flow-act="fit" title="缩放到当前流程"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></span><span class="ab-lbl">适应流程</span></button>
+                <button id="dock-exit" type="button" data-flow-act="exit" title="切回自由知识地图"><span class="ab-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5"/><path d="M14 8l4 4-4 4M18 12H9"/></svg></span><span class="ab-lbl">退出流程图</span></button>
+              </div>
+              <div class="dock-edge-row" id="dock-edge-row">
+                <label class="dock-edge-field"><span>线型</span><select id="dock-edge-route" aria-label="连线线型"></select></label>
+                <label class="dock-edge-field"><span>箭头</span><select id="dock-edge-arrow" aria-label="连线箭头"></select></label>
+              </div>
+              <input id="dock-edge-label" class="dock-edge-label" placeholder="连线标签（作用于选中连线）" autocomplete="off">
+            </div>
+          </div>
+          <div id="flow-resize" class="add-resize" title="拖动缩放"></div>
+        </div>
+
+  <div id="paste-modal" class="modal-overlay" hidden>
+    <div class="modal-card">
+      <div class="modal-head">
+        <div>
+          <div class="modal-title">智能粘贴解析</div>
+          <div class="modal-sub">本地确定性解析 · 不调用 API · 自动识别标题 / 段落 / 公式 / 代码围栏 / 图片与 GIF / 视频链接 / 表格 / 引用</div>
+        </div>
+        <button id="paste-modal-close" class="btn tiny subtle" type="button">×</button>
+      </div>
+      <textarea id="paste-input" spellcheck="false" placeholder="在这里粘贴 Markdown 或富文本（Ctrl+V），然后点击「解析并创建节点」…"></textarea>
+      <div class="modal-mid">
+        <button id="paste-sample" class="btn tiny" type="button">填入示例</button>
+        <span class="modal-tip">解析结果会新建一个地图节点并自动打开文档面板</span>
+      </div>
+      <div class="modal-foot">
+        <span id="paste-error" class="err"></span>
+        <div class="modal-foot-actions">
+          <button id="paste-cancel" class="btn" type="button">取消</button>
+          <button id="paste-submit" class="btn primary" type="button">解析并创建节点</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="settings-overlay" hidden>
+    <div class="settings-dialog" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <aside class="settings-side">
+        <div class="settings-side-title" id="settings-title">设置</div>
+        <input id="settings-search" class="settings-search" type="search" placeholder="搜索设置…" autocomplete="off" aria-label="搜索设置">
+        <nav class="settings-nav" id="settings-nav" aria-label="设置分类">
+          <button type="button" class="settings-nav-item active" data-sec="general">
+            <span class="settings-nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span>通用
+          </button>
+          <button type="button" class="settings-nav-item" data-sec="appearance">
+            <span class="settings-nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" stroke="none"/></svg></span>外观
+          </button>
+          <button type="button" class="settings-nav-item" data-sec="interface">
+            <span class="settings-nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9 4v16"/><path d="M15 4v16"/></svg></span>界面
+          </button>
+          <button type="button" class="settings-nav-item" data-sec="editor">
+            <span class="settings-nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16"/><path d="M4 11h12"/><path d="M4 16h9"/><path d="M18 14l3 3-3 3"/></svg></span>编辑器 / 文档
+          </button>
+          <button type="button" class="settings-nav-item" data-sec="files">
+            <span class="settings-nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>文件与链接
+          </button>
+          <button type="button" class="settings-nav-item" data-sec="shortcuts">
+            <span class="settings-nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2.5"/><path d="M6 10h.01M9.5 10h.01M13 10h.01M16.5 10h.01M7 14h10"/></svg></span>快捷键
+          </button>
+          <button type="button" class="settings-nav-item" data-sec="about">
+            <span class="settings-nav-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><path d="M12 7.5h.01"/></svg></span>关于
+          </button>
+        </nav>
+      </aside>
+      <section class="settings-main">
+        <div class="settings-main-head">
+          <div class="settings-main-title" id="settings-sec-title">通用</div>
+          <button type="button" class="settings-close" id="settings-close" title="关闭" aria-label="关闭">×</button>
+        </div>
+        <div class="settings-content" id="settings-content">
+          <section class="settings-sec active" data-sec="general">
+            <div class="settings-sec-intro">语言、启动视图与保存行为</div>
+            <div class="set-row" data-search="语言 language 中文 english i18n">
+              <div class="set-label"><b>语言</b><span>界面语言（立即切换并持久化）</span></div>
+              <div class="set-ctrl"><div class="set-seg" id="set-lang-seg">
+                <button type="button" data-lang="zh">中文</button>
+                <button type="button" data-lang="en">English</button>
+              </div></div>
+            </div>
+            <div class="set-row" data-search="启动 默认 home create startup">
+              <div class="set-label"><b>启动默认打开</b><span>启动默认打开 Home / Create</span></div>
+              <div class="set-ctrl"><select id="set-start-view" class="set-select">
+                <option value="home">首页 Home</option>
+                <option value="create">创建面板 Create</option>
+              </select></div>
+            </div>
+            <div class="set-row" data-search="自动保存 autosave 保存">
+              <div class="set-label"><b>自动保存</b><span>编辑后自动保存到本地（关闭后需手动导出）</span></div>
+              <div class="set-ctrl"><input id="set-autosave" class="set-check" type="checkbox"></div>
+            </div>
+            <div class="set-row" data-search="重置 演示 数据 reset demo">
+              <div class="set-label"><b>重置演示数据</b><span>恢复内置演示内容，当前修改将被覆盖</span></div>
+              <div class="set-ctrl"><button type="button" class="set-btn danger" id="set-reset-demo">恢复演示</button></div>
+            </div>
+          </section>
+
+          <section class="settings-sec" data-sec="appearance">
+            <div class="settings-sec-intro">配色、画布背景与节点外观</div>
+            <div class="set-row" data-search="配色 主题 方案 theme system light dark black">
+              <div class="set-label"><b>基础配色方案</b><span>跟随系统时按系统明暗自动选白色或深色</span></div>
+              <div class="set-ctrl"><div class="set-seg" id="set-theme-mode-seg">
+                <button type="button" data-theme-mode="system">跟随系统</button>
+                <button type="button" data-theme-mode="light">白色</button>
+                <button type="button" data-theme-mode="dark">深色</button>
+                <button type="button" data-theme-mode="black">纯黑</button>
+              </div></div>
+            </div>
+            <div class="set-row" data-search="强调色 accent color">
+              <div class="set-label"><b>强调色</b><span>强调色用于选中态、按钮与高亮</span></div>
+              <div class="set-ctrl" id="set-accent-swatches">
+                <button type="button" class="set-swatch" data-accent="#2563EB" title="蓝" style="background:#2563EB"></button>
+                <button type="button" class="set-swatch" data-accent="#16A34A" title="绿" style="background:#16A34A"></button>
+                <button type="button" class="set-swatch" data-accent="#7C3AED" title="紫" style="background:#7C3AED"></button>
+                <button type="button" class="set-swatch" data-accent="#EA580C" title="琥珀" style="background:#EA580C"></button>
+                <button type="button" class="set-swatch" data-accent="#DB2777" title="粉" style="background:#DB2777"></button>
+                <button type="button" class="set-swatch" data-accent="#0D9488" title="青" style="background:#0D9488"></button>
+                <input type="color" id="set-accent-color" class="set-color" value="#2563EB" title="自定义" aria-label="自定义强调色">
+              </div>
+            </div>
+            <div class="set-row" data-search="画布 背景 点阵 网格 纯色 隐藏 canvas background">
+              <div class="set-label"><b>画布背景样式</b><span>点阵 / 网格 / 纯色 / 隐藏</span></div>
+              <div class="set-ctrl"><div class="set-seg" id="set-canvas-bg-seg">
+                <button type="button" data-canvas-bg="dots">点阵</button>
+                <button type="button" data-canvas-bg="grid">网格</button>
+                <button type="button" data-canvas-bg="solid">纯色</button>
+                <button type="button" data-canvas-bg="none">隐藏</button>
+              </div></div>
+            </div>
+            <div class="set-row" data-search="动画 过渡 animation transition motion">
+              <div class="set-label"><b>动画过渡开关</b><span>界面过渡与动画（关闭后即时切换）</span></div>
+              <div class="set-ctrl"><input id="set-anim" class="set-check" type="checkbox"></div>
+            </div>
+            <div class="set-row" data-search="节点 圆角 radius corner">
+              <div class="set-label"><b>节点圆角</b><span>调整节点卡片的圆角半径</span></div>
+              <div class="set-ctrl"><div class="set-seg" id="set-node-radius-seg">
+                <button type="button" data-node-radius="sharp">很小</button>
+                <button type="button" data-node-radius="default">标准</button>
+                <button type="button" data-node-radius="round">圆润</button>
+              </div></div>
+            </div>
+            <div class="set-row" data-search="节点 密度 density 紧凑">
+              <div class="set-label"><b>节点密度</b><span>舒适 / 紧凑</span></div>
+              <div class="set-ctrl"><select id="set-density" class="set-select">
+                <option value="comfortable">舒适</option>
+                <option value="compact">紧凑</option>
+              </select></div>
+            </div>
+          </section>
+
+          <section class="settings-sec" data-sec="interface">
+            <div class="settings-sec-intro">面板宽度与工具栏布局</div>
+            <div class="set-row" data-search="左侧 文件树 宽度 tree width">
+              <div class="set-label"><b>左侧文件树默认宽度</b><span>默认 256 px（范围 180 – 480）</span></div>
+              <div class="set-ctrl"><input id="set-tree-width" class="set-range" type="range" min="180" max="480" step="8" value="256"><span id="set-tree-width-val" class="set-val">256 px</span></div>
+            </div>
+            <div class="set-row" data-search="文件树 显示 隐藏 tree visible">
+              <div class="set-label"><b>左侧文件树默认显示</b><span>打开应用时显示左侧文件树</span></div>
+              <div class="set-ctrl"><input id="set-tree-visible" class="set-check" type="checkbox"></div>
+            </div>
+            <div class="set-row" data-search="右侧 文档 面板 宽度 doc panel width">
+              <div class="set-label"><b>右侧文档面板默认宽度</b><span>默认 460 px（范围 380 – 900）</span></div>
+              <div class="set-ctrl"><input id="set-doc-width" class="set-range" type="range" min="380" max="900" step="10" value="460"><span id="set-doc-width-val" class="set-val">460 px</span></div>
+            </div>
+            <div class="set-row" data-search="工具栏 密度 toolbar density 紧凑">
+              <div class="set-label"><b>工具栏显示密度</b><span>舒适 / 紧凑</span></div>
+              <div class="set-ctrl"><select id="set-toolbar-density" class="set-select">
+                <option value="comfortable">舒适</option>
+                <option value="compact">紧凑</option>
+              </select></div>
+            </div>
+          </section>
+
+          <section class="settings-sec" data-sec="editor">
+            <div class="settings-sec-intro">正文排版、代码块与公式显示</div>
+            <div class="set-row" data-search="字号 正文 font size editor">
+              <div class="set-label"><b>正文字号</b><span>文档正文基础字号</span></div>
+              <div class="set-ctrl"><input id="set-editor-font" class="set-range" type="range" min="12" max="20" step="1" value="14"><span id="set-editor-font-val" class="set-val">14 px</span></div>
+            </div>
+            <div class="set-row" data-search="行高 line height editor">
+              <div class="set-label"><b>行高</b><span>文档正文行高</span></div>
+              <div class="set-ctrl"><input id="set-editor-line" class="set-range" type="range" min="1.4" max="2.2" step="0.05" value="1.85"><span id="set-editor-line-val" class="set-val">1.85</span></div>
+            </div>
+            <div class="set-row" data-search="代码块 自动换行 code wrap">
+              <div class="set-label"><b>代码块自动换行</b><span>长代码行在代码块内自动折行</span></div>
+              <div class="set-ctrl"><input id="set-code-wrap" class="set-check" type="checkbox"></div>
+            </div>
+            <div class="set-row" data-search="公式 katex 大小 formula size">
+              <div class="set-label"><b>公式 KaTeX 显示大小</b><span>0.80× – 1.60×</span></div>
+              <div class="set-ctrl"><input id="set-formula-size" class="set-range" type="range" min="0.8" max="1.6" step="0.05" value="1"><span id="set-formula-size-val" class="set-val">1.00×</span></div>
+            </div>
+            <div class="set-row" data-search="公式 居中 formula center">
+              <div class="set-label"><b>公式居中显示</b><span>强制所有公式块居中对齐</span></div>
+              <div class="set-ctrl"><input id="set-formula-center" class="set-check" type="checkbox"></div>
+            </div>
+            <div class="set-row" data-search="自动摘要 summary auto">
+              <div class="set-label"><b>自动摘要开关</b><span>在文档标题下显示自动摘要栏</span></div>
+              <div class="set-ctrl"><input id="set-auto-summary" class="set-check" type="checkbox"></div>
+            </div>
+          </section>
+
+          <section class="settings-sec" data-sec="files">
+            <div class="settings-sec-intro">整包导入导出、Pocket 与备份</div>
+            <div class="set-row" data-search="导入 导出 json markdown zip 整包 export import">
+              <div class="set-label"><b>导入 / 导出整包</b><span>整包包含当前知识库状态与资产；ZIP 额外包含 Markdown 文档</span></div>
+              <div class="set-ctrl">
+                <button type="button" class="set-btn" id="set-export-json">导出 JSON 整包</button>
+                <button type="button" class="set-btn" id="set-export-md">导出 Markdown</button>
+                <button type="button" class="set-btn" id="set-export-zip">导出 ZIP 整包</button>
+                <button type="button" class="set-btn" id="set-import-btn">导入整包</button>
+                <input type="file" id="set-import-file" accept=".json,application/json" hidden>
+              </div>
+            </div>
+            <div class="set-row" data-search="pocket 管理 知识库 pocket">
+              <div class="set-label"><b>Pocket 管理</b><span>打开 Pocket 管理与切换入口</span></div>
+              <div class="set-ctrl"><button type="button" class="set-btn" id="set-open-pockets">Pocket 管理</button></div>
+            </div>
+            <div class="set-row" data-search="备份 恢复 backup restore">
+              <div class="set-label"><b>备份 / 恢复</b><span>备份包含全部设置项与当前工作台状态（JSON）</span></div>
+              <div class="set-ctrl">
+                <button type="button" class="set-btn" id="set-backup-btn">下载设置与数据备份</button>
+                <button type="button" class="set-btn" id="set-restore-btn">从备份恢复</button>
+                <input type="file" id="set-restore-file" accept=".json,application/json" hidden>
+              </div>
+            </div>
+          </section>
+
+          <section class="settings-sec" data-sec="shortcuts">
+            <div class="settings-sec-intro">常用快捷键</div>
+            <div class="kbd-list">
+              <div class="kbd-row"><span>撤销上一步编辑</span><span class="kbd-keys"><kbd>Ctrl</kbd><kbd>Z</kbd></span></div>
+              <div class="kbd-row"><span>重做</span><span class="kbd-keys"><kbd>Ctrl</kbd><kbd>Y</kbd><span>/</span><kbd>Ctrl</kbd><kbd>Shift</kbd><kbd>Z</kbd></span></div>
+              <div class="kbd-row"><span>删除选中节点 / 块</span><span class="kbd-keys"><kbd>Delete</kbd></span></div>
+              <div class="kbd-row"><span>多选节点</span><span class="kbd-keys"><kbd>Shift</kbd><kbd>点击</kbd></span></div>
+              <div class="kbd-row"><span>框选节点</span><span class="kbd-keys"><kbd>Shift</kbd><kbd>拖动</kbd></span></div>
+              <div class="kbd-row"><span>平移画布</span><span class="kbd-keys"><kbd>拖动空白处</kbd></span></div>
+              <div class="kbd-row"><span>缩放画布</span><span class="kbd-keys"><kbd>滚轮</kbd></span></div>
+              <div class="kbd-row"><span>取消连线 / 关闭面板</span><span class="kbd-keys"><kbd>Esc</kbd></span></div>
+              <div class="kbd-row"><span>粘贴节点或块</span><span class="kbd-keys"><kbd>Ctrl</kbd><kbd>V</kbd></span></div>
+              <div class="kbd-row"><span>固定 / 跟随文本工具栏</span><span class="kbd-keys"><kbd>⋯</kbd></span></div>
+            </div>
+          </section>
+
+          <section class="settings-sec" data-sec="about">
+            <div class="about-card">
+              <div class="about-mark" aria-hidden="true"></div>
+              <div>
+                <div class="about-name">SpatialX</div>
+                <div class="about-ver">版本 v1.0 · 本地离线 · 无 API · 无账号</div>
+              </div>
+            </div>
+            <div class="about-sec">
+              <b>版本</b>
+              <p>SpatialX v1.0 — 本地离线的空间知识工作台：无限画布 / Flow + 类 Word 富媒体文档 + 参数滑块微仿真。</p>
+            </div>
+            <div class="about-sec">
+              <b>开源许可</b>
+              <p>MIT License — 可自由使用、修改与分发，保留版权与许可声明。</p>
+            </div>
+            <div class="about-sec">
+              <b>本地离线无 API 说明</b>
+              <p>所有数据保存在本机浏览器 localStorage 与 data/state.json，不联网、不上传、不调用任何外部 API。所有文本解析、公式渲染、代码高亮与主题切换都在本机离线完成。</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div id="pocket-menu" class="pocket-menu" hidden>
+    <button type="button" data-pk-act="copyId">复制 ID</button>
+    <button type="button" data-pk-act="rename">重命名</button>
+    <button type="button" data-pk-act="path">移动 / 路径…</button>
+    <button type="button" data-pk-act="reveal">在资源管理器中显示</button>
+    <div class="pm-sep"></div>
+    <button type="button" data-pk-act="remove" class="danger">从列表移除</button>
+  </div>
+
+  <div id="tree-menu" class="tree-menu" hidden>
+    <button type="button" data-new="note"><span class="menu-ico note">▤</span>新建文件 File</button>
+    <button type="button" data-new="folder"><span class="menu-ico folder">▸</span>新建文件夹 Folder</button>
+  </div>
+
+  <div id="hist-drawer" class="hist-drawer" hidden>
+    <div class="hd-head">
+      <span class="hd-title">历史与回收站</span>
+      <span id="hist-stats" class="hd-stats"></span>
+      <button id="hist-close" type="button" class="hd-x" title="关闭">×</button>
+    </div>
+    <div id="hist-list" class="hd-list"></div>
+    <div class="hd-foot">
+      <span class="hd-tip">删除的块 / 节点 / 连线存在本 Flow 本地，刷新不丢、各 Flow 互不串</span>
+      <button id="hist-clear" class="btn tiny danger" type="button">清空历史</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="vendor/katex/katex.min.js"></script>
+  <script src="vendor/highlight/highlight.min.js"></script>
+  <script src="js/codelang.js"></script>
+  <script src="js/mathclip.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/parser.js"></script>
+  <script src="js/widgets.js"></script>
+  <script src="js/vizcards.js"></script>
+  <script src="js/embed.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/workspaces.js"></script>
+  <script src="js/flowmap.js"></script>
+  <script src="js/nodemedia.js"></script>
+  <script src="js/graphview.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/nodestyle.js"></script>
+  <script src="js/canvasshow.js"></script>
+  <script src="js/tableblock.js"></script>
+  <script src="js/richtext.js"></script>
+  <script src="js/richblocks.js"></script>
+  <script src="js/document.js"></script>
+  <script src="js/blockdrag.js"></script>
+  <script src="js/flows.js"></script>
+  <script src="js/tree.js"></script>
+  <script src="js/history.js"></script>
+  <script src="js/pockets.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

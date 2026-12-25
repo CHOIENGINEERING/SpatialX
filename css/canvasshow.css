@@ -1,0 +1,188 @@
+/* SpatialX · canvasshow.css — Tool → 画布展示 / 风格设定（我的自定义 + 风格预设 + 预设锁定） */
+
+/* Tool 条带：与 Create 同款 ribbon（覆盖 .home-menu 的竖排下拉样式），蓝色线性图标在上、文字在下 */
+.tool-menu.tool-strip {
+  position: static; top: auto; left: auto; min-width: 0; z-index: auto;
+  display: block; padding: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+.tool-menu.tool-strip[hidden] { display: none !important; }
+.tool-menu .tool-ribbon { margin-top: 18px; }
+
+/* 右侧抽屉：挂在 #canvas-area 内，不盖死主画布 */
+.cs-panel {
+  position: absolute; right: 0; top: 38px; bottom: 0; width: 344px; z-index: 43;
+  display: flex; flex-direction: column;
+  background: var(--t-card, #ffffff); color: var(--text);
+  border-left: 1px solid var(--border); box-shadow: var(--shadow-md);
+  font-size: 12px;
+}
+.cs-panel[hidden] { display: none !important; }
+.cs-panel.open { animation: cs-slide-in .18s cubic-bezier(.22, .61, .36, 1); }
+@keyframes cs-slide-in {
+  from { opacity: .55; transform: translateX(16px); }
+  to   { opacity: 1; transform: none; }
+}
+body.create-mode .cs-panel { display: none !important; }
+
+.cs-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 10px 12px 9px; border-bottom: 1px solid var(--border); flex: 0 0 auto;
+}
+.cs-head-txt { min-width: 0; }
+.cs-title { font-size: 13px; font-weight: 680; color: var(--text); }
+.cs-sub { margin-top: 2px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 268px; }
+
+.cs-state {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 12px; border-bottom: 1px solid var(--border); background: var(--panel); flex: 0 0 auto;
+}
+.cs-state-txt { min-width: 0; font-size: 11.5px; color: var(--text-2); line-height: 1.35; }
+.cs-panel.cs-locked .cs-state-txt { color: #B45309; font-weight: 600; }
+html[data-theme="dark"] .cs-panel.cs-locked .cs-state-txt,
+html[data-theme="black"] .cs-panel.cs-locked .cs-state-txt { color: #FBBF24; }
+
+.cs-btn {
+  height: 25px; padding: 0 9px; border-radius: 6px; border: 1px solid var(--border);
+  background: var(--panel); color: var(--text-2); font-size: 11.5px; cursor: pointer; white-space: nowrap; flex: none;
+}
+.cs-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.cs-btn:disabled { opacity: .45; cursor: default; }
+.cs-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cs-btn.primary:hover:not(:disabled) { background: var(--accent); color: #fff; opacity: .9; }
+
+.cs-seg { display: flex; gap: 4px; padding: 8px 12px 0; flex: 0 0 auto; }
+.cs-seg button {
+  flex: 1; height: 28px; border: 1px solid var(--border); border-radius: 8px; background: var(--panel);
+  color: var(--muted); font-size: 12px; cursor: pointer;
+}
+.cs-seg button.active { background: var(--t-card, #fff); color: var(--text); font-weight: 650; border-color: var(--accent); box-shadow: var(--shadow-sm); }
+
+.cs-body { flex: 1 1 auto; overflow-y: auto; overflow-x: hidden; padding: 10px 12px 18px; }
+.cs-pane[hidden] { display: none !important; }
+
+.cs-lockbar {
+  margin-bottom: 8px; padding: 7px 9px; border-radius: 8px; font-size: 11.5px; line-height: 1.4;
+  color: #92400E; background: #FEF3C7; border: 1px solid #FCD34D;
+}
+.cs-lockbar[hidden] { display: none !important; }
+html[data-theme="dark"] .cs-lockbar, html[data-theme="black"] .cs-lockbar {
+  color: #FDE68A; background: rgba(180, 83, 9, .22); border-color: rgba(251, 191, 36, .45);
+}
+
+.cs-sec { padding: 9px 0 8px; border-bottom: 1px dashed var(--border); }
+.cs-sec:last-of-type { border-bottom: none; }
+.cs-sec-title { font-size: 11px; font-weight: 650; color: var(--text-2); letter-spacing: .02em; margin-bottom: 7px; }
+.cs-hint { font-weight: 400; color: var(--faint); font-size: 10.5px; margin-left: 4px; }
+
+.cs-colorrow { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin: 5px 0; color: var(--text-2); font-size: 11.5px; }
+.cs-colorwrap { display: inline-flex; align-items: center; gap: 4px; }
+.cs-colorwrap input[type="color"] { width: 30px; height: 22px; padding: 0; border: 1px solid var(--border); border-radius: 5px; background: var(--panel); cursor: pointer; }
+.cs-panel .cs-hex {
+  width: 78px; height: 22px; border: 1px solid var(--border); border-radius: 5px;
+  background: var(--t-field, #FCFCFD); color: var(--text-2); font-size: 11px; padding: 0 5px; outline: none;
+  font-family: ui-monospace, Consolas, monospace;
+}
+.cs-panel .cs-hex:focus { border-color: var(--accent); }
+.cs-panel select {
+  height: 24px; border: 1px solid var(--border); border-radius: 6px; background: var(--t-field, #FCFCFD);
+  color: var(--text-2); font-size: 11.5px; padding: 0 4px; outline: none;
+}
+.cs-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-bottom: 4px; }
+.cs-grid2 label { display: flex; flex-direction: column; gap: 2px; font-size: 11px; color: var(--text-2); }
+.cs-grid2 label input[type="range"] { width: 100%; accent-color: var(--accent); }
+.cs-grid2 label input[type="number"] {
+  width: 100%; height: 22px; border: 1px solid var(--border); border-radius: 5px;
+  background: var(--t-field, #FCFCFD); color: var(--text-2); font-size: 11px; padding: 0 5px; outline: none;
+}
+.cs-grid2 label output { font-size: 10.5px; color: var(--faint); }
+
+.cs-save-row { display: flex; gap: 6px; }
+.cs-panel .cs-save-row input {
+  flex: 1 1 auto; min-width: 0; height: 26px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--t-field, #FCFCFD); color: var(--text); font-size: 12px; padding: 0 8px; outline: none;
+}
+.cs-panel .cs-save-row input:focus { border-color: var(--accent); }
+.cs-save-row .cs-btn { height: 26px; }
+
+/* 预设卡片：上面图案（预览），下面名字 */
+.cs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cs-card {
+  position: relative; display: flex; flex-direction: column; gap: 5px; padding: 6px 6px 7px;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--panel); cursor: pointer;
+  transition: border-color .12s, box-shadow .12s, transform .1s;
+}
+.cs-card:hover { border-color: var(--accent); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+.cs-card.active { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.cs-card.special .cs-card-name::after { content: '特效'; margin-left: 4px; font-size: 9.5px; padding: 0 4px; border-radius: 999px; background: #FDE68A; color: #92400E; vertical-align: 1px; }
+html[data-theme="dark"] .cs-card.special .cs-card-name::after,
+html[data-theme="black"] .cs-card.special .cs-card-name::after { background: rgba(251, 191, 36, .25); color: #FDE68A; }
+.cs-thumb {
+  position: relative; height: 58px; border-radius: 8px; display: flex; align-items: center; justify-content: center;
+  background: #F1F5F9; overflow: hidden;
+}
+html[data-theme="dark"] .cs-thumb, html[data-theme="black"] .cs-thumb { background: var(--t-hover, #1f232b); }
+.cs-mini {
+  position: relative; width: 76%; height: 36px; overflow: hidden; box-sizing: border-box;
+  display: flex; align-items: center; justify-content: center;
+}
+.cs-mini-head { position: absolute; left: 0; right: 0; top: 0; height: 30%; }
+.cs-mini-txt { position: relative; z-index: 1; font-size: 10.5px; font-weight: 600; white-space: nowrap; }
+.cs-badge {
+  position: absolute; left: 4px; top: 4px; z-index: 2; font-size: 9px; line-height: 14px; padding: 0 5px;
+  border-radius: 999px; background: rgba(17, 24, 39, .78); color: #FDE68A; letter-spacing: .02em;
+}
+.cs-card-name { font-size: 11px; color: var(--text-2); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cs-acts { position: absolute; right: 3px; top: 3px; z-index: 3; display: inline-flex; gap: 2px; opacity: 0; transition: opacity .12s; }
+.cs-card:hover .cs-acts, .cs-card.active .cs-acts { opacity: 1; }
+.cs-mini-btn {
+  width: 18px; height: 18px; padding: 0; border: 1px solid var(--border); border-radius: 5px;
+  background: var(--t-card, #fff); color: var(--muted); font-size: 10.5px; line-height: 1; cursor: pointer;
+}
+.cs-mini-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.cs-panel .cs-rename-input {
+  width: 100%; height: 22px; border: 1px solid var(--accent); border-radius: 5px; box-sizing: border-box;
+  background: var(--t-field, #fff); color: var(--text); font-size: 11px; padding: 0 5px; outline: none;
+}
+.cs-empty {
+  grid-column: 1 / -1; padding: 9px 10px; border: 1px dashed var(--border); border-radius: 8px;
+  color: var(--muted); font-size: 11px; text-align: center; line-height: 1.5;
+}
+.cs-tip { margin-top: 10px; font-size: 11px; color: var(--muted); line-height: 1.55; padding: 8px 9px; border-radius: 8px; background: var(--panel); border: 1px solid var(--border); }
+
+/* 锁定时颜色类控件置灰 */
+.cs-panel.cs-locked [data-cs-color], .cs-panel.cs-locked [data-cs-hex], .cs-panel.cs-locked [data-cs-select],
+.cs-panel.cs-locked [data-cs-range="borderW"], .cs-panel.cs-locked #cs-preset-name { opacity: .45; cursor: not-allowed; }
+
+/* 右键 / ⋯ 菜单 */
+.cs-ctx {
+  position: fixed; z-index: 95; min-width: 178px; padding: 6px; border-radius: 10px;
+  background: var(--t-card, #fff); border: 1px solid var(--border); box-shadow: var(--shadow-md);
+  display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--text);
+}
+.cs-ctx[hidden] { display: none !important; }
+.cs-ctx-title { font-size: 10.5px; color: var(--muted); padding: 3px 7px 5px; border-bottom: 1px solid var(--border); margin-bottom: 3px; }
+.cs-ctx button {
+  text-align: left; height: 26px; padding: 0 8px; border: none; border-radius: 6px;
+  background: transparent; color: var(--text-2); font-size: 12px; cursor: pointer;
+}
+.cs-ctx button:hover { background: var(--accent-soft); color: var(--accent); }
+.cs-ctx button.danger { color: var(--danger); }
+.cs-ctx button.danger:hover { background: rgba(220, 38, 38, .08); color: var(--danger); }
+
+/* 左侧方块样式面板：特效皮肤锁定提示条 */
+.ns-lock {
+  margin-bottom: 8px; padding: 7px 9px; border-radius: 8px; font-size: 11.5px; line-height: 1.4;
+  color: #92400E; background: #FEF3C7; border: 1px solid #FCD34D;
+  display: flex; flex-direction: column; gap: 6px;
+}
+.ns-lock[hidden] { display: none !important; }
+.ns-lock-txt { font-weight: 600; }
+.ns-lock .ns-btn { align-self: flex-start; }
+html[data-theme="dark"] .ns-lock, html[data-theme="black"] .ns-lock {
+  color: #FDE68A; background: rgba(180, 83, 9, .22); border-color: rgba(251, 191, 36, .45);
+}
+.ns-panel.ns-locked [data-ns-color], .ns-panel.ns-locked [data-ns-hex], .ns-panel.ns-locked [data-ns-swatch],
+.ns-panel.ns-locked [data-ns-select], .ns-panel.ns-locked [data-ns-check], .ns-panel.ns-locked [data-ns-range="borderW"] {
+  opacity: .4; cursor: not-allowed; pointer-events: none; filter: grayscale(1);
+}
+.ns-panel.ns-locked .ns-seg button, .ns-panel.ns-locked #ns-all-same, .ns-panel.ns-locked #ns-text-auto, .ns-panel.ns-locked #ns-text-reset { opacity: .5; }

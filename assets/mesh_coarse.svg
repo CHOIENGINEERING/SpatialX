@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380" font-family="Segoe UI, Arial, sans-serif">
+<rect width="640" height="380" fill="#ffffff"/>
+<defs>
+  <radialGradient id="halo" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" stop-color="#e03131" stop-opacity="0.42"/>
+    <stop offset="45%" stop-color="#f4d03f" stop-opacity="0.30"/>
+    <stop offset="100%" stop-color="#3b5bdb" stop-opacity="0.10"/>
+  </radialGradient>
+  <clipPath id="plateclip"><rect x="130.0" y="60" width="380" height="230"/></clipPath>
+</defs>
+<g clip-path="url(#plateclip)">
+  <rect x="130.0" y="60" width="380" height="230" fill="url(#halo)"/>
+  <g stroke="#1e293b" stroke-width="0.7" opacity="0.75"><line x1="130.0" y1="60.0" x2="130.0" y2="290.0"/><line x1="177.5" y1="60.0" x2="177.5" y2="290.0"/><line x1="225.0" y1="60.0" x2="225.0" y2="290.0"/><line x1="272.5" y1="60.0" x2="272.5" y2="290.0"/><line x1="320.0" y1="60.0" x2="320.0" y2="290.0"/><line x1="367.5" y1="60.0" x2="367.5" y2="290.0"/><line x1="415.0" y1="60.0" x2="415.0" y2="290.0"/><line x1="462.5" y1="60.0" x2="462.5" y2="290.0"/><line x1="510.0" y1="60.0" x2="510.0" y2="290.0"/><line x1="130.0" y1="60.0" x2="510.0" y2="60.0"/><line x1="130.0" y1="106.0" x2="510.0" y2="106.0"/><line x1="130.0" y1="152.0" x2="510.0" y2="152.0"/><line x1="130.0" y1="198.0" x2="510.0" y2="198.0"/><line x1="130.0" y1="244.0" x2="510.0" y2="244.0"/><line x1="130.0" y1="290.0" x2="510.0" y2="290.0"/></g>
+  <circle cx="320.0" cy="175.0" r="57.0" fill="#ffffff"/>
+</g>
+<circle cx="320.0" cy="175.0" r="57.0" fill="#ffffff" stroke="#1e293b" stroke-width="1.2"/>
+<rect x="130.0" y="60" width="380" height="230" fill="none" stroke="#475569" stroke-width="1.3"/>
+<text x="130.0" y="32" font-size="14" fill="#1f2937">粗网格 n = 8：孔边应力梯度被抹平</text>
+<text x="130.0" y="322" font-size="12" fill="#6b7280">W = 100 mm · d/W = 0.30 · mesh 8 × 5 · 孔边峰值应力区（红）</text>
+<text x="522.0" y="169.0" font-size="12" fill="#6b7280">σ₀ →</text>
+</svg>
