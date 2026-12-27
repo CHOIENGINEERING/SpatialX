@@ -16,35 +16,6 @@ v1.0 · Free & Open Source (MIT) · Offline · Zero Built-in API
 
 ## Preview
 
-<p align="center">
-  <img width="1908" height="1064" alt="SpatialX preview" src="https://github.com/user-attachments/assets/f5e33906-3aa3-4cff-89fc-8fde7a28e5e0" />
-</p>
-
-<p align="center">
-  <i>Infinite canvas · Flow diagrams · Word-like docs · KaTeX math · Parameter sliders · Function graphs · 2D/3D knowledge graph · Local-first PWA</i>
-</p>
-
-<p align="center">
-  <kbd>Infinite Canvas</kbd>
-  &nbsp;
-  <kbd>Flow Diagrams</kbd>
-  &nbsp;
-  <kbd>Word-like Docs</kbd>
-  &nbsp;
-  <kbd>KaTeX Math</kbd>
-  &nbsp;
-  <kbd>Parameter Sliders</kbd>
-  &nbsp;
-  <kbd>Function Graphs</kbd>
-  &nbsp;
-  <kbd>2D / 3D Graph</kbd>
-  &nbsp;
-  <kbd>Offline PWA</kbd>
-</p>
-
----
-## Preview
-
 <img width="1908" height="1064" alt="SpatialX preview" src="https://github.com/user-attachments/assets/f5e33906-3aa3-4cff-89fc-8fde7a28e5e0" />
 
 *2D / 3D clustered knowledge graph: topics grouped automatically; click a node to jump back to its document.*
