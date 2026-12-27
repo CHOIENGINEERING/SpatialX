@@ -16,6 +16,10 @@
 
 *2D / 3D clustered knowledge graph: topics grouped automatically; click a node to jump back to its document.*
 
+<img width="1906" height="1068" alt="image" src="https://github.com/user-attachments/assets/e814e0b1-6bfe-4dc6-97cc-4fa5765b9dbe" />
+
+*SpatialX in English: rich notes + KaTeX formulas + formula library + quick pie menu. Local-first, offline, no cloud API.*
+
 ---
 
 ## Download SpatialX v1.0.0
