@@ -1,0 +1,55 @@
+/* Internal wiki links [[name]] — yellow clickable links in documents.
+   The old right-panel 「反向链接」 block was removed; these rules only style the link itself.
+   Works in light / dark / black themes. */
+
+.wikilink,
+.skw-wlink {
+  display: inline;
+  padding: 0 3px;
+  margin: 0 1px;
+  border-radius: 4px;
+  color: #8a5a00;
+  background: #FEF3C7;
+  border-bottom: 1px solid #E9B949;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-user-modify: read-only;
+  transition: background .12s ease, color .12s ease, border-color .12s ease;
+}
+.wikilink:hover,
+.skw-wlink:hover {
+  color: #5f3d00;
+  background: #FDE68A;
+  border-bottom-color: #B7791F;
+}
+
+html[data-theme="dark"] .wikilink,
+html[data-theme="dark"] .skw-wlink {
+  color: #FDE68A;
+  background: rgba(250, 204, 21, .16);
+  border-bottom-color: rgba(250, 204, 21, .5);
+}
+html[data-theme="dark"] .wikilink:hover,
+html[data-theme="dark"] .skw-wlink:hover {
+  color: #FEF3C7;
+  background: rgba(250, 204, 21, .28);
+  border-bottom-color: rgba(250, 204, 21, .8);
+}
+
+html[data-theme="black"] .wikilink,
+html[data-theme="black"] .skw-wlink {
+  color: #FACC15;
+  background: rgba(250, 204, 21, .13);
+  border-bottom-color: rgba(250, 204, 21, .45);
+}
+html[data-theme="black"] .wikilink:hover,
+html[data-theme="black"] .skw-wlink:hover {
+  color: #FEF08A;
+  background: rgba(250, 204, 21, .24);
+  border-bottom-color: rgba(250, 204, 21, .8);
+}
+
+/* Legacy backlink UI: hidden for good (stale cached DOM / search-result "反向链接 N" badges) */
+#bl-panel { display: none !important; }
+.bl-fold, .bl-list, .bl-item { display: none !important; }
+.gs-bl-count { display: none !important; }

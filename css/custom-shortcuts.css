@@ -1,0 +1,88 @@
+/* SpatialX · custom-shortcuts.css — 设置→快捷键 自定义录制 UI（三主题走 var） */
+
+.shortcuts-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.shortcuts-head .settings-sec-intro { padding: 10px 0 2px; }
+.shortcuts-head-actions { display: inline-flex; align-items: center; gap: 4px; padding-top: 8px; }
+
+.sc-icon-btn {
+  width: 24px; height: 24px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; border: none; border-radius: 6px; background: transparent;
+  color: var(--muted, #94A3B8); cursor: pointer; transition: background .12s, color .12s, opacity .12s;
+}
+.sc-icon-btn svg { width: 14px; height: 14px; display: block; }
+.sc-icon-btn:hover { background: var(--accent-soft, #EFF4FF); color: var(--accent, #2563EB); }
+.sc-icon-btn:disabled { opacity: .28; cursor: default; pointer-events: none; }
+.sc-icon-btn:focus-visible { outline: 2px solid var(--accent, #2563EB); outline-offset: 1px; }
+
+.sc-row .sc-right { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+.sc-row .sc-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sc-name[data-no-i18n] { font-weight: 500; }
+.sc-row .sc-keys { align-items: center; min-height: 22px; }
+.sc-row .sc-acts { display: inline-flex; align-items: center; gap: 2px; opacity: .45; transition: opacity .12s; }
+.sc-row:hover .sc-acts,
+.sc-row:focus-within .sc-acts,
+.sc-edit-mode .sc-row .sc-acts { opacity: 1; }
+.sc-edit-mode .sc-row .sc-acts .sc-icon-btn { color: var(--accent, #2563EB); }
+.sc-row.is-recording { background: var(--accent-soft, #EFF4FF) !important; box-shadow: inset 3px 0 0 var(--accent, #2563EB); }
+.sc-rec-hint { font-size: 11px; color: var(--accent, #2563EB); font-weight: 600; white-space: nowrap; }
+.sc-unbound { font-size: 11px; color: var(--muted, #94A3B8); padding: 1px 6px; border: 1px dashed var(--border-strong, var(--border)); border-radius: 5px; }
+
+.shortcuts-custom-title { font-size: 12px; color: var(--muted, #94A3B8); padding: 14px 0 0; }
+.kbd-list-custom { margin-top: 6px; }
+.sc-empty { color: var(--muted, #94A3B8); font-size: 12px; justify-content: flex-start; }
+.sc-custom-row .sc-name { font-weight: 600; }
+
+.shortcuts-add-row { display: flex; align-items: center; gap: 6px; margin-top: 8px; }
+.shortcuts-add-row[hidden] { display: none !important; }
+.sc-name-input {
+  flex: 1 1 auto; min-width: 0; height: 28px; padding: 0 8px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--t-field, #fff); color: var(--text, #0F172A); font: inherit; font-size: 12px; outline: none;
+}
+.sc-name-input:focus { border-color: var(--accent, #2563EB); box-shadow: 0 0 0 2px var(--accent-soft, #EFF4FF); }
+.sc-name-input::placeholder { color: var(--muted, #94A3B8); }
+
+.sc-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 26px; padding: 0 10px; border-radius: 6px;
+  border: 1px solid var(--border); background: var(--t-card, #fff);
+  color: var(--text, #0F172A); font: inherit; font-size: 12px; cursor: pointer;
+  white-space: nowrap; transition: background .12s, border-color .12s, color .12s;
+}
+.sc-btn:hover { border-color: var(--accent, #2563EB); color: var(--accent, #2563EB); }
+.sc-btn.primary { background: var(--accent, #2563EB); border-color: var(--accent, #2563EB); color: #fff; }
+.sc-btn.primary:hover { color: #fff; filter: brightness(1.06); }
+#shortcuts-add-rec.is-recording { border-color: var(--accent, #2563EB); color: var(--accent, #2563EB); background: var(--accent-soft, #EFF4FF); }
+
+.shortcuts-hint { margin-top: 10px; font-size: 11px; color: var(--muted, #94A3B8); line-height: 1.5; }
+
+/* 录制提示条（挂 body，压过设置模态） */
+.sc-rec-bar {
+  position: fixed; left: 50%; bottom: 22px; transform: translateX(-50%);
+  z-index: 9999; display: flex; align-items: center; gap: 10px;
+  max-width: min(92vw, 620px); padding: 8px 12px; border-radius: 10px;
+  border: 1px solid var(--border-strong, var(--border));
+  background: var(--t-card, var(--panel, #fff)); color: var(--text, #0F172A);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, .24), 0 2px 6px rgba(15, 23, 42, .12);
+  font-size: 12.5px; line-height: 1.4;
+}
+.sc-rec-bar[hidden] { display: none !important; }
+.sc-rec-bar.is-conflict { border-color: #ef4444; }
+.sc-rec-bar .sc-bar-text { min-width: 0; word-break: break-word; }
+.sc-rec-dot { flex: 0 0 8px; width: 8px; height: 8px; border-radius: 50%; background: #ef4444; animation: sc-pulse 1s ease-in-out infinite; }
+.sc-rec-dot.warn { background: #f59e0b; animation: none; }
+@keyframes sc-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+
+/* 便捷模式面板头部的「编辑快捷键」图标 */
+.fab-panel-edit {
+  width: var(--fx-panel-x, 22px); height: var(--fx-panel-x, 22px); display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; border: none; border-radius: var(--fx-panel-x-r, 6px); background: transparent;
+  color: var(--muted, #94A3B8); cursor: pointer;
+}
+.fab-panel-edit svg { width: var(--fx-panel-edit-svg, 14px); height: var(--fx-panel-edit-svg, 14px); display: block; }
+.fab-panel-edit:hover { background: var(--accent-soft, #EFF4FF); color: var(--accent, #2563EB); }
+
+/* 三主题微调：纯黑下虚线/输入框保持可辨 */
+html[data-theme="black"] .sc-name-input,
+html[data-theme="black"] .sc-btn { background: var(--t-field, #08080a); }
+html[data-theme="black"] .sc-rec-bar { background: var(--t-card, #0c0c0f); }

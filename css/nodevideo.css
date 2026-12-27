@@ -1,0 +1,179 @@
+/* ===== Flow 节点内视频预览 / 播放（js/nodevideo.js） =====
+   卡片内右上角紧凑首帧缩略图 + 播放按钮；点击后仅在卡片范围内展开小播放器（不占满、不加常驻大面板）。*/
+.node-video {
+  position: absolute;
+  right: 10px;
+  top: 8px;
+  width: 66px;
+  height: 40px;
+  z-index: 7;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #0b1220;
+  border: 1px solid rgba(148, 163, 184, .38);
+  box-shadow: 0 2px 8px rgba(2, 6, 23, .28);
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  font-size: 0;
+  line-height: 0;
+  /* 平时隐藏（不干扰卡片内容），鼠标靠近 / 悬停卡片才出现；播放中保持可见以便暂停/拖动 */
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .14s, border-color .14s;
+}
+.node-card:hover .node-video,
+.node-card.multi .node-video,
+.node-video:hover,
+.node-video.is-open,
+.node-video.is-playing {
+  opacity: 1;
+  pointer-events: auto;
+}
+.node-video.nv-sm { width: 52px; height: 32px; }
+.node-card.shape-document .node-video, .node-card.shape-note .node-video { top: 10px; right: 12px; }
+.node-video.nv-above-ins { top: auto; bottom: 52px; }
+.node-video:hover { border-color: rgba(147, 197, 253, .7); }
+
+.node-video .nv-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  background: #0b1220;
+  pointer-events: none;
+}
+
+.node-video .nv-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, .72);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .55);
+  cursor: pointer;
+  z-index: 2;
+  backdrop-filter: blur(2px);
+}
+.node-video .nv-play:hover { background: rgba(37, 99, 235, .92); border-color: rgba(255, 255, 255, .85); }
+.node-video .nv-play svg { display: block; margin-left: 1px; }
+
+.node-video .nv-count {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  z-index: 3;
+  height: 14px;
+  padding: 0 4px;
+  border: none;
+  border-radius: 4px;
+  background: rgba(15, 23, 42, .78);
+  color: #fff;
+  font-size: 9px;
+  line-height: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.node-video .nv-count:hover { background: rgba(37, 99, 235, .92); }
+
+.node-video .nv-bar { display: none; }
+
+/* ---- 播放态：在卡片范围内展开（页脚之上，保留卡片标题/类型/块数等原位信息）---- */
+.node-video.is-open {
+  left: 6px;
+  right: 6px;
+  top: 6px;
+  bottom: 26px;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  border-color: rgba(148, 163, 184, .45);
+  box-shadow: 0 4px 14px rgba(2, 6, 23, .42);
+  cursor: default;
+}
+.node-video.is-open .nv-media { object-fit: contain; pointer-events: auto; }
+.node-video.is-open .nv-play { display: none; }
+.node-video.is-open .nv-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  background: linear-gradient(rgba(2, 6, 23, 0), rgba(2, 6, 23, .84));
+}
+.node-video .nv-btn {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.node-video .nv-btn:hover { background: rgba(255, 255, 255, .16); }
+.node-video .nv-btn.is-muted { color: rgba(255, 255, 255, .62); }
+.node-video .nv-btn svg { display: block; }
+
+.node-video .nv-seek {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1 1 auto;
+  min-width: 20px;
+  height: 14px;
+  margin: 0 2px;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+}
+.node-video .nv-seek::-webkit-slider-runnable-track {
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #60a5fa var(--nv-p, 0%), rgba(255, 255, 255, .34) var(--nv-p, 0%));
+}
+.node-video .nv-seek::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 9px;
+  height: 9px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(37, 99, 235, .65);
+}
+.node-video .nv-seek::-moz-range-track {
+  height: 3px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .34);
+}
+.node-video .nv-seek::-moz-range-progress {
+  height: 3px;
+  border-radius: 2px;
+  background: #60a5fa;
+}
+.node-video .nv-seek::-moz-range-thumb {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(37, 99, 235, .65);
+}

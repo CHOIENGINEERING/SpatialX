@@ -1,0 +1,123 @@
+/* ================= 3D 细胞核 / 宇宙模式（#graph-view.graph-3d-on） =================
+ * Optional WebGL layer for the cluster graph (js/graph3d.js). The basic 2D SVG graph
+ * stays untouched; these rules only apply while the 3D toggle is on. */
+
+/* 3D / 2D 图标切换：一个小球 SVG，无文字、无框（图标在 index.html 内联） */
+#graph-3d-toggle { display: inline-flex; align-items: center; justify-content: center; }
+#graph-3d-toggle.active { color: #60a5fa; background: transparent; }
+#graph-3d-toggle.active svg { filter: drop-shadow(0 0 5px rgba(96, 165, 250, .75)); }
+
+/* stage: full-bleed black universe behind the toolbar */
+#graph3d-stage { position: absolute; inset: 0; z-index: 1; display: none; overflow: hidden; background: #000; }
+#graph3d-stage::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 62%, rgba(0, 0, 0, .5) 100%);
+}
+#graph-view.graph-3d-on { background: #000; background-image: none; }
+#graph-view.graph-3d-on #graph-svg,
+#graph-view.graph-3d-on #graph-legend { display: none !important; }
+#graph-view.graph-3d-on #graph3d-stage { display: block; }
+
+#graph3d-gl, #graph3d-lbl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+#graph3d-gl { cursor: grab; touch-action: none; }
+#graph3d-gl.dragging { cursor: grabbing; }
+#graph3d-lbl { pointer-events: none; }
+
+/* 提示条只在有文字时出现（常驻「拖拽旋转 · 滚轮缩放…」已移除） */
+#graph3d-hint:empty { display: none; }
+#graph3d-hint {
+  position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 5;
+  max-width: calc(100% - 28px); padding: 6px 14px; border-radius: 999px;
+  font-size: 11.5px; letter-spacing: .02em; color: #a9c0ec;
+  background: rgba(8, 12, 24, .66); border: 1px solid rgba(110, 150, 255, .2);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+
+/* dark glass toolbar / tooltip while the universe is on (theme-independent) */
+/* 标题行已移除：3D 模式下工具栏也只浮在宇宙上方（无底色条、无边框），球体/画布从顶部填满 */
+#graph-view.graph-3d-on .graph-toolbar {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 4; height: 46px;
+  background: transparent; border-bottom: none;
+}
+#graph-view.graph-3d-on .graph-zoom { background: transparent; border-color: transparent; box-shadow: none; }
+#graph-view.graph-3d-on .graph-zoom button { color: #b9cdf5; background: transparent; }
+#graph-view.graph-3d-on .graph-zoom button:hover { background: rgba(96, 165, 250, .16); color: #dbe8ff; }
+#graph-view.graph-3d-on #graph-zoom-label { color: #9db4e0; }
+#graph-view.graph-3d-on .graph-sel { color: #8ea6d8; }
+#graph-view.graph-3d-on .graph-sel select { background: transparent; border-color: transparent; color: transparent; }
+#graph-view.graph-3d-on .graph-exit-btn { background: transparent; border-color: transparent; color: #cfe0ff; }
+#graph-view.graph-3d-on .graph-exit-btn:hover { border-color: transparent; color: #93c5fd; background: rgba(37, 99, 235, .22); }
+#graph-view.graph-3d-on #graph-3d-toggle.active { border-color: transparent; color: #93c5fd; background: transparent; }
+#graph-view.graph-3d-on .graph-tip {
+  background: rgba(8, 12, 24, .93); border-color: rgba(110, 150, 255, .28); color: #c7d6f5;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .6); z-index: 6;
+}
+#graph-view.graph-3d-on .graph-tip .gt-title { color: #f1f6ff; }
+#graph-view.graph-3d-on .graph-tip .gt-row { color: #9db4e0; }
+#graph-view.graph-3d-on .graph-tip .gt-hint { border-top-color: rgba(110, 150, 255, .22); color: #7f97c8; }
+
+/* ================= Graph display / forces · wand · 2D LOD opacity ================= */
+/* 2D SVG: opacity params set by GraphView._applyForcesToSvg (real-time, persisted) */
+#graph-svg { --g-alpha: 1; --g-lalpha: 1; --g-link: 1; }
+#graph-svg .gcl-bg, #graph-svg .gcl-ring, #graph-svg .gcl-glow,
+#graph-svg .gn-dot, #graph-svg .gn-halo { opacity: var(--g-alpha, 1); }
+#graph-svg .gcl-label, #graph-svg .gn-glyph, #graph-svg .gn-title,
+#graph-svg .glink-label { opacity: var(--g-lalpha, 1); }
+#graph-svg .g-ghost { pointer-events: none; }
+
+/* pure icon toolbar buttons (wand / Display-Forces) */
+.graph-icon-btn {
+  width: 28px; min-width: 28px; height: 28px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.graph-icon-btn svg { width: 16px; height: 16px; display: block; }
+.graph-icon-btn.active { background: var(--accent-soft, rgba(37, 99, 235, .12)); color: var(--accent, #2563eb); }
+
+/* floating Display / Forces panel */
+#graph-force-panel {
+  position: absolute; top: 50px; right: 12px; z-index: 34; width: 258px;
+  padding: 10px 12px 9px; border-radius: 12px;
+  display: flex; flex-direction: column; gap: 1px;
+  background: rgba(255, 255, 255, .96); border: 1px solid var(--border, #e2e8f0);
+  box-shadow: 0 10px 28px rgba(15, 23, 42, .16);
+  font-size: 11.5px; color: var(--text-2, #334155);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+#graph-force-panel[hidden] { display: none !important; }
+.gfp-head {
+  display: flex; align-items: center; justify-content: space-between;
+  font-weight: 650; font-size: 12px; color: var(--text, #0f172a); margin-bottom: 4px;
+}
+.gfp-reset {
+  border: none; background: transparent; cursor: pointer; color: var(--muted, #64748b);
+  font-size: 13px; line-height: 1; padding: 3px 5px; border-radius: 6px;
+}
+.gfp-reset:hover { background: rgba(127, 127, 140, .14); color: var(--text); }
+.gfp-row { display: grid; grid-template-columns: 80px 1fr 38px; align-items: center; gap: 8px; height: 25px; }
+.gfp-lbl { white-space: nowrap; color: var(--text-2, #475569); font-family: "Segoe UI", "Microsoft YaHei", sans-serif; }
+.gfp-row input[type="range"] { width: 100%; margin: 0; accent-color: #2563eb; cursor: pointer; }
+.gfp-val { font-variant-numeric: tabular-nums; text-align: right; font-weight: 600; font-size: 11px; color: var(--text, #0f172a); }
+.gfp-hint { margin-top: 4px; font-size: 10.5px; color: var(--faint, #94a3b8); text-align: right; }
+
+html[data-theme="dark"] #graph-force-panel, html[data-theme="black"] #graph-force-panel {
+  background: rgba(17, 21, 30, .96); border-color: rgba(148, 163, 184, .24); color: #a9b8d4;
+}
+html[data-theme="dark"] #graph-force-panel .gfp-head,
+html[data-theme="black"] #graph-force-panel .gfp-head,
+html[data-theme="dark"] #graph-force-panel .gfp-val,
+html[data-theme="black"] #graph-force-panel .gfp-val { color: #e2e8f0; }
+html[data-theme="dark"] #graph-force-panel .gfp-lbl,
+html[data-theme="black"] #graph-force-panel .gfp-lbl { color: #94a3b8; }
+
+#graph-view.graph-3d-on #graph-force-panel {
+  background: rgba(8, 12, 24, .9); border-color: rgba(110, 150, 255, .28); color: #9db4e0;
+}
+#graph-view.graph-3d-on #graph-force-panel .gfp-head,
+#graph-view.graph-3d-on #graph-force-panel .gfp-val { color: #e2ecff; }
+#graph-view.graph-3d-on #graph-force-panel .gfp-lbl { color: #9db4e0; }
+#graph-view.graph-3d-on #graph-force-panel .gfp-hint { color: #6f86b4; }
+#graph-view.graph-3d-on .graph-icon-btn.active {
+  border: 1px solid rgba(96, 165, 250, .45); background: rgba(37, 99, 235, .26); color: #bfdbfe;
+}

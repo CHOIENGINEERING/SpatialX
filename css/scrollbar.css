@@ -1,0 +1,27 @@
+/* SpatialX · scrollbar.css — 原生滚动条回退配色 / 粗细（与 css/smart-scrollbar.css 的悬浮智能滚动条互补）
+ * 属性：html[data-scrollbar-smart="on|off"]、html[data-scrollbar-theme="auto|light|dark|black"]（settings.js applyVisual 写）
+ * 变量：--skw-sb-w（粗细 px）、--skw-sb-thumb / --skw-sb-thumb-hover（settings.js applyScrollbarColors 按主题写）
+ * 只在智能滚动条引擎未接管时（关闭智能滚条 / 触屏粗指针无 html.ssb-on）生效：只改原生 ::-webkit-scrollbar* 伪元素，
+ * 不生成第二套滚动条、不写标准 scrollbar-width/color，避免与原 hidden 规则及 ssb-on 隐藏规则打架。
+ */
+html:not(.ssb-on)[data-scrollbar-smart] ::-webkit-scrollbar {
+  width: var(--skw-sb-w, 8px);
+  height: var(--skw-sb-w, 8px);
+}
+html:not(.ssb-on)[data-scrollbar-smart] ::-webkit-scrollbar-track {
+  background: transparent;
+}
+html:not(.ssb-on)[data-scrollbar-smart] ::-webkit-scrollbar-thumb {
+  background: var(--skw-sb-thumb, rgba(100, 116, 139, .42));
+  border: 0;
+  border-radius: 99px;
+  min-height: 28px;
+}
+html:not(.ssb-on)[data-scrollbar-smart] ::-webkit-scrollbar-thumb:hover {
+  background: var(--skw-sb-thumb-hover, rgba(71, 85, 105, .68));
+}
+html:not(.ssb-on)[data-scrollbar-smart] ::-webkit-scrollbar-corner {
+  background: transparent;
+}
+/* 原页面里显式 hidden 的滚动条（.rt-preset-chips / .tg-q-tabs / .flow-preset-bar / #ws-tabs 滚动区）带自己的
+ * scrollbar-width:none 或 ::-webkit-scrollbar{display:none}，本文件不写 display，不覆盖它们。 */

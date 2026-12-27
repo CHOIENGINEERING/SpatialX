@@ -1,0 +1,181 @@
+# SpatialX v1.0 公开包目录清单
+
+- 导出时间：2026-12-27T19:43:22.083Z
+- 文件总数：160（含本清单 PUBLIC_PACKAGE_MANIFEST.md 与 EXPORT_REPORT.md；下表与明细列出其余 158 个公开文件）
+- 总大小：4.96 MB（5200436 bytes）
+- 说明：本清单由 `export_public.js` 自动生成，列出公开包内全部文件与大小。
+
+## 按顶层目录统计
+
+| 目录 | 文件数 | 大小 |
+|---|---:|---:|
+| (root) | 12 | 274.5 KB |
+| assets/ | 5 | 41.1 KB |
+| css/ | 29 | 408.0 KB |
+| data/ | 1 | 17.8 KB |
+| js/ | 45 | 2.13 MB |
+| vendor/ | 66 | 2.11 MB |
+
+## 文件清单
+
+| 文件 | 大小 |
+|---|---:|
+| assets/icons/apple-touch-icon.png | 3.0 KB (3074 B) |
+| assets/icons/icon-192.png | 3.3 KB (3399 B) |
+| assets/icons/icon-512.png | 17.3 KB (17706 B) |
+| assets/icons/icon-maskable-512.png | 17.1 KB (17487 B) |
+| assets/icons/icon.svg | 450 B (450 B) |
+| CREDITS_REFERENCES.md | 2.3 KB (2313 B) |
+| css/backlinks.css | 1.6 KB (1651 B) |
+| css/canvas-text.css | 7.2 KB (7360 B) |
+| css/canvasshow.css | 22.8 KB (23348 B) |
+| css/color-wheel.css | 5.0 KB (5073 B) |
+| css/custom-shortcuts.css | 5.4 KB (5487 B) |
+| css/density.css | 64.9 KB (66436 B) |
+| css/edge-arrows.css | 6.7 KB (6886 B) |
+| css/fabbox.css | 16.3 KB (16681 B) |
+| css/formula-library.css | 7.8 KB (7983 B) |
+| css/free-shapes.css | 8.9 KB (9079 B) |
+| css/globalsearch.css | 11.3 KB (11591 B) |
+| css/graph3d.css | 7.2 KB (7375 B) |
+| css/history.css | 7.0 KB (7169 B) |
+| css/informula.css | 15.6 KB (15935 B) |
+| css/nodestyle.css | 8.7 KB (8958 B) |
+| css/nodevideo.css | 4.5 KB (4574 B) |
+| css/pockets.css | 8.6 KB (8771 B) |
+| css/polish.css | 43.7 KB (44718 B) |
+| css/richblocks.css | 8.7 KB (8878 B) |
+| css/richtext.css | 23.6 KB (24129 B) |
+| css/scrollbar.css | 1.5 KB (1576 B) |
+| css/settings.css | 11.1 KB (11331 B) |
+| css/smart-scrollbar.css | 6.0 KB (6100 B) |
+| css/style-presets.css | 8.1 KB (8289 B) |
+| css/table.css | 7.1 KB (7258 B) |
+| css/theme.css | 42.6 KB (43609 B) |
+| css/tool-formula-analyze.css | 8.1 KB (8247 B) |
+| css/tool-graph.css | 34.9 KB (35715 B) |
+| css/tooltip.css | 3.5 KB (3548 B) |
+| data/seed.json | 17.8 KB (18240 B) |
+| FEATURES_COMPARE.md | 4.3 KB (4402 B) |
+| index.html | 81.6 KB (83568 B) |
+| js/backlinks.js | 17.5 KB (17933 B) |
+| js/blockdrag.js | 8.5 KB (8718 B) |
+| js/canvas-text.js | 21.9 KB (22416 B) |
+| js/canvas.js | 44.6 KB (45639 B) |
+| js/canvasshow.js | 63.8 KB (65313 B) |
+| js/codelang.js | 12.0 KB (12293 B) |
+| js/color-wheel.js | 17.8 KB (18224 B) |
+| js/custom-shortcuts.js | 34.5 KB (35286 B) |
+| js/document.js | 162.6 KB (166460 B) |
+| js/edge-arrows.js | 30.9 KB (31608 B) |
+| js/embed.js | 19.1 KB (19573 B) |
+| js/fabbox.js | 51.3 KB (52564 B) |
+| js/flowmap.js | 128.5 KB (131552 B) |
+| js/flows.js | 17.8 KB (18208 B) |
+| js/formula-library.js | 50.6 KB (51808 B) |
+| js/free-shapes.js | 69.0 KB (70609 B) |
+| js/globalsearch.js | 39.3 KB (40218 B) |
+| js/graph3d.js | 91.2 KB (93345 B) |
+| js/graphview.js | 75.3 KB (77099 B) |
+| js/history.js | 27.6 KB (28251 B) |
+| js/i18n.js | 150.5 KB (154074 B) |
+| js/informula.js | 59.5 KB (60975 B) |
+| js/main.js | 42.8 KB (43794 B) |
+| js/mathclip.js | 42.0 KB (42990 B) |
+| js/nodemedia.js | 46.2 KB (47351 B) |
+| js/nodestyle.js | 47.8 KB (48982 B) |
+| js/nodevideo.js | 27.7 KB (28318 B) |
+| js/parser.js | 14.9 KB (15218 B) |
+| js/pockets.js | 28.0 KB (28632 B) |
+| js/pwa.js | 6.0 KB (6142 B) |
+| js/richblocks.js | 20.5 KB (20956 B) |
+| js/richtext.js | 159.3 KB (163148 B) |
+| js/settings.js | 41.2 KB (42219 B) |
+| js/shortcut-dispatch.js | 18.4 KB (18825 B) |
+| js/smart-scrollbar.js | 29.6 KB (30358 B) |
+| js/store.js | 24.4 KB (24955 B) |
+| js/tableblock.js | 68.9 KB (70503 B) |
+| js/theme.js | 8.6 KB (8816 B) |
+| js/tool-formula-analyze.js | 102.8 KB (105311 B) |
+| js/tool-graph.js | 180.0 KB (184303 B) |
+| js/tooltip.js | 6.7 KB (6902 B) |
+| js/tree.js | 32.8 KB (33626 B) |
+| js/util.js | 1.7 KB (1702 B) |
+| js/widgets.js | 15.1 KB (15487 B) |
+| js/workspaces.js | 21.3 KB (21819 B) |
+| LICENSE | 1.0 KB (1065 B) |
+| manifest.webmanifest | 956 B (956 B) |
+| package.json | 449 B (449 B) |
+| README.md | 13.2 KB (13508 B) |
+| run.bat | 187 B (187 B) |
+| server.js | 11.1 KB (11387 B) |
+| START.md | 4.4 KB (4533 B) |
+| styles.css | 143.8 KB (147241 B) |
+| sw.js | 11.2 KB (11440 B) |
+| vendor/highlight/github.min.css | 1.3 KB (1309 B) |
+| vendor/highlight/highlight.min.js | 118.9 KB (121727 B) |
+| vendor/katex/fonts/KaTeX_AMS-Regular.ttf | 62.1 KB (63632 B) |
+| vendor/katex/fonts/KaTeX_AMS-Regular.woff | 32.7 KB (33516 B) |
+| vendor/katex/fonts/KaTeX_AMS-Regular.woff2 | 27.4 KB (28076 B) |
+| vendor/katex/fonts/KaTeX_Caligraphic-Bold.ttf | 12.1 KB (12368 B) |
+| vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff | 7.5 KB (7716 B) |
+| vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2 | 6.8 KB (6912 B) |
+| vendor/katex/fonts/KaTeX_Caligraphic-Regular.ttf | 12.1 KB (12344 B) |
+| vendor/katex/fonts/KaTeX_Caligraphic-Regular.woff | 7.5 KB (7656 B) |
+| vendor/katex/fonts/KaTeX_Caligraphic-Regular.woff2 | 6.7 KB (6908 B) |
+| vendor/katex/fonts/KaTeX_Fraktur-Bold.ttf | 19.1 KB (19584 B) |
+| vendor/katex/fonts/KaTeX_Fraktur-Bold.woff | 13.0 KB (13296 B) |
+| vendor/katex/fonts/KaTeX_Fraktur-Bold.woff2 | 11.1 KB (11348 B) |
+| vendor/katex/fonts/KaTeX_Fraktur-Regular.ttf | 19.1 KB (19572 B) |
+| vendor/katex/fonts/KaTeX_Fraktur-Regular.woff | 12.9 KB (13208 B) |
+| vendor/katex/fonts/KaTeX_Fraktur-Regular.woff2 | 11.1 KB (11316 B) |
+| vendor/katex/fonts/KaTeX_Main-Bold.ttf | 50.1 KB (51336 B) |
+| vendor/katex/fonts/KaTeX_Main-Bold.woff | 29.2 KB (29912 B) |
+| vendor/katex/fonts/KaTeX_Main-Bold.woff2 | 24.7 KB (25324 B) |
+| vendor/katex/fonts/KaTeX_Main-BoldItalic.ttf | 32.2 KB (32968 B) |
+| vendor/katex/fonts/KaTeX_Main-BoldItalic.woff | 19.0 KB (19412 B) |
+| vendor/katex/fonts/KaTeX_Main-BoldItalic.woff2 | 16.4 KB (16780 B) |
+| vendor/katex/fonts/KaTeX_Main-Italic.ttf | 32.8 KB (33580 B) |
+| vendor/katex/fonts/KaTeX_Main-Italic.woff | 19.2 KB (19676 B) |
+| vendor/katex/fonts/KaTeX_Main-Italic.woff2 | 16.6 KB (16988 B) |
+| vendor/katex/fonts/KaTeX_Main-Regular.ttf | 52.3 KB (53580 B) |
+| vendor/katex/fonts/KaTeX_Main-Regular.woff | 30.1 KB (30772 B) |
+| vendor/katex/fonts/KaTeX_Main-Regular.woff2 | 25.7 KB (26272 B) |
+| vendor/katex/fonts/KaTeX_Math-BoldItalic.ttf | 30.5 KB (31196 B) |
+| vendor/katex/fonts/KaTeX_Math-BoldItalic.woff | 18.2 KB (18668 B) |
+| vendor/katex/fonts/KaTeX_Math-BoldItalic.woff2 | 16.0 KB (16400 B) |
+| vendor/katex/fonts/KaTeX_Math-Italic.ttf | 30.6 KB (31308 B) |
+| vendor/katex/fonts/KaTeX_Math-Italic.woff | 18.3 KB (18748 B) |
+| vendor/katex/fonts/KaTeX_Math-Italic.woff2 | 16.1 KB (16440 B) |
+| vendor/katex/fonts/KaTeX_SansSerif-Bold.ttf | 23.9 KB (24504 B) |
+| vendor/katex/fonts/KaTeX_SansSerif-Bold.woff | 14.1 KB (14408 B) |
+| vendor/katex/fonts/KaTeX_SansSerif-Bold.woff2 | 11.9 KB (12216 B) |
+| vendor/katex/fonts/KaTeX_SansSerif-Italic.ttf | 21.8 KB (22364 B) |
+| vendor/katex/fonts/KaTeX_SansSerif-Italic.woff | 13.8 KB (14112 B) |
+| vendor/katex/fonts/KaTeX_SansSerif-Italic.woff2 | 11.7 KB (12028 B) |
+| vendor/katex/fonts/KaTeX_SansSerif-Regular.ttf | 19.0 KB (19436 B) |
+| vendor/katex/fonts/KaTeX_SansSerif-Regular.woff | 12.0 KB (12316 B) |
+| vendor/katex/fonts/KaTeX_SansSerif-Regular.woff2 | 10.1 KB (10344 B) |
+| vendor/katex/fonts/KaTeX_Script-Regular.ttf | 16.3 KB (16648 B) |
+| vendor/katex/fonts/KaTeX_Script-Regular.woff | 10.3 KB (10588 B) |
+| vendor/katex/fonts/KaTeX_Script-Regular.woff2 | 9.4 KB (9644 B) |
+| vendor/katex/fonts/KaTeX_Size1-Regular.ttf | 11.9 KB (12228 B) |
+| vendor/katex/fonts/KaTeX_Size1-Regular.woff | 6.3 KB (6496 B) |
+| vendor/katex/fonts/KaTeX_Size1-Regular.woff2 | 5.3 KB (5468 B) |
+| vendor/katex/fonts/KaTeX_Size2-Regular.ttf | 11.2 KB (11508 B) |
+| vendor/katex/fonts/KaTeX_Size2-Regular.woff | 6.0 KB (6188 B) |
+| vendor/katex/fonts/KaTeX_Size2-Regular.woff2 | 5.1 KB (5208 B) |
+| vendor/katex/fonts/KaTeX_Size3-Regular.ttf | 7.4 KB (7588 B) |
+| vendor/katex/fonts/KaTeX_Size3-Regular.woff | 4.3 KB (4420 B) |
+| vendor/katex/fonts/KaTeX_Size3-Regular.woff2 | 3.5 KB (3624 B) |
+| vendor/katex/fonts/KaTeX_Size4-Regular.ttf | 10.1 KB (10364 B) |
+| vendor/katex/fonts/KaTeX_Size4-Regular.woff | 5.8 KB (5980 B) |
+| vendor/katex/fonts/KaTeX_Size4-Regular.woff2 | 4.8 KB (4928 B) |
+| vendor/katex/fonts/KaTeX_Typewriter-Regular.ttf | 26.9 KB (27556 B) |
+| vendor/katex/fonts/KaTeX_Typewriter-Regular.woff | 15.7 KB (16028 B) |
+| vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2 | 13.3 KB (13568 B) |
+| vendor/katex/katex.min.css | 22.7 KB (23196 B) |
+| vendor/katex/katex.min.js | 270.5 KB (277038 B) |
+| vendor/nerdamer/LICENSE.md | 10.2 KB (10442 B) |
+| vendor/nerdamer/nerdamer.min.js | 682.1 KB (698469 B) |
+

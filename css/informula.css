@@ -1,0 +1,228 @@
+/* SpatialX · informula.css — Tool → 输入文 / 公式区 两个可拖动 / 可停靠面板
+   以及顶部停靠区 #top-dock 的「多面板纵向叠放」样式。颜色只用主题 token，三主题自动跟随。 */
+
+/* ================= 顶部停靠：每个面板自带标题行 + 纵向叠放 ================= */
+.top-dock-pane { padding: 0; overflow: visible; }
+#top-dock .top-dock-actions { display: none !important; }
+.top-dock-pane + .top-dock-pane { border-top: 1px solid var(--t-line, var(--border)); }
+.td-pane-head {
+  display: flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px 0 6px;
+  background: var(--panel-2, #FBFBFC); border-bottom: 1px solid var(--t-line, var(--border));
+  font-size: 11.5px; user-select: none;
+}
+.td-grip {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 18px; height: 24px; color: var(--faint, #9CA3AF); font-size: 12px; letter-spacing: -2px;
+  cursor: grab; touch-action: none;
+}
+.td-grip:hover { color: var(--text); }
+.td-grip:active { cursor: grabbing; }
+.td-pane-ico { flex: 0 0 auto; width: 16px; text-align: center; color: var(--accent); font-size: 11px; font-weight: 700; }
+.td-pane-title { flex: 0 0 auto; color: var(--text-2); font-weight: 650; white-space: nowrap; }
+.td-pane-btn {
+  flex: 0 0 auto; width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 0; border: none; border-radius: 6px; background: transparent; color: var(--muted);
+  font-size: 13px; line-height: 1; cursor: pointer;
+}
+.td-pane-fold { margin-left: auto; }
+.td-pane-btn:hover { background: var(--t-hover, rgba(127, 127, 140, .1)); color: var(--text); }
+.td-pane-x:hover { color: var(--danger); background: rgba(220, 38, 38, .1); }
+.td-pane-body { padding: 5px 10px 4px; overflow-x: auto; }
+.td-pane-body.td-if-body { padding: 0; overflow: visible; }
+/* 写作条（rt）已不再停靠到顶部：原 .td-pane-body.td-rt-body 规则随停靠面板一起移除 */
+.top-dock-pane.is-folded .td-pane-body { display: none !important; }
+.top-dock-pane.td-pane-moving { opacity: .68; outline: 1px dashed var(--accent); outline-offset: -2px; }
+html[data-theme="dark"] .td-pane-head, html[data-theme="black"] .td-pane-head { background: var(--t-card); border-bottom-color: var(--t-line); }
+html[data-theme="dark"] .top-dock-pane + .top-dock-pane, html[data-theme="black"] .top-dock-pane + .top-dock-pane { border-top-color: var(--t-line); }
+
+/* 停靠态：输入 / 公式内容瘦身成干净紧凑的顶部条（图标 / 分类 / 搜索） */
+.td-if-body .if-content { height: auto; }
+.td-if-body .if-pal-head { padding: 4px 10px; max-width: 680px; }
+.td-if-body .if-cats { max-height: 122px; padding: 2px 8px 6px; }
+/* 输入文停靠顶部：彻底隐藏「写作条（正在编辑）」与输入大框、目标标签，只留 RichText 工具栏图标 */
+.if-content.is-docked .inp-write-wrap { display: none !important; }
+.if-content.is-docked .inp-target { display: none !important; }
+.td-if-body .inp-rt-host { border-bottom: none; }
+.td-if-body .inp-rt-host .rt-bar.rt-docked { padding: 1px 10px 2px; }
+/* 停靠态输入条：RichText 工具栏两行全功能全部保留（WordCraft 全量），只收紧尺寸；窄时换行、不隐藏、不横向滚动；弹层不被裁切 */
+.td-if-body { overflow: visible; }
+.td-if-body .if-content, .td-if-body .inp-rt-host { overflow: visible; }
+.top-dock-pane.top-dock-pane-input { overflow: visible; }
+.top-dock:has(.rt-pop:not([hidden])) { z-index: 70; } /* 弹层打开时停靠条压过小方块托盘(61) */
+.td-if-body .inp-rt-host .rt-bar.rt-docked .rt-rows { height: auto; overflow: visible; gap: 2px; }
+.td-if-body .inp-rt-host .rt-bar.rt-docked .rt-row { flex-wrap: wrap; row-gap: 2px; }
+/* 输入 / 公式停靠面板的标题行更矮 */
+.top-dock-pane-input .td-pane-head, .top-dock-pane-formula .td-pane-head { height: 24px; padding: 0 8px 0 4px; }
+/* 停靠输入文：去掉标题前的蓝色小图标（■ 圆点感），标题本身就是展开入口（▾/▴） */
+.top-dock-pane-input .td-pane-ico { display: none !important; }
+.top-dock-pane-input .td-pane-title::after { content: " ▾"; font-size: 9px; opacity: .6; margin-left: 2px; }
+.top-dock-pane-input.is-strip-open .td-pane-title::after { content: " ▴"; }
+/* 停靠态公式面板：单行工具条（详见 css/formula-library.css 的 .if-content.is-docked） */
+.td-if-body .if-content.is-docked .if-cats { max-height: none; }
+.td-if-body .if-content.is-docked { padding: 2px 10px 2px 6px; }
+
+/* ================= 浮动面板外壳（复用 .add-drawer） ================= */
+.if-panel {
+  background: var(--panel, #fff); border: 1px solid var(--border-strong, var(--border));
+  min-width: 300px; min-height: 150px;
+  z-index: 70; /* 高于小方块托盘(61)：面板弹层（字体/字号/更多）不被托盘压住 */
+}
+.if-panel-input { width: 480px; height: auto !important; min-height: 0; overflow: visible; }
+/* 输入文浮动面板：高度恒为「标题行 + 工具条」内容高，不留空白块（内联保存高度不再生效）；overflow visible 让弹层完整显示 */
+.if-panel-input .if-body, .if-panel-input .if-content { overflow: visible; }
+/* 输入文浮动面板：高度恒为「标题行 + 工具条」内容高，不留空白块（内联保存高度不再生效） */
+.if-panel-input .if-head { padding: 2px 4px 2px 6px; min-height: 0; }
+.if-panel-input .if-head-tag { display: none; }
+.if-panel-input .if-head .add-head-btn, .if-panel-input .if-head .add-close { width: 22px; height: 22px; font-size: 13px; }
+.if-panel-formula { width: 356px; height: 300px; }
+.if-panel.is-folded { height: auto !important; min-height: 0; }
+.if-panel.is-folded .if-body { display: none; }
+.if-panel .if-head { padding: 6px 6px 6px 8px; background: var(--panel-2, #F8FAFC); border-bottom: 1px solid var(--t-line, #F0F2F5); }
+.if-panel .if-head .add-drawer-title { cursor: move; }
+.if-head-tag {
+  flex: 0 0 auto; margin-left: auto; padding: 1px 7px; border-radius: 20px;
+  font-size: 10.5px; line-height: 1.5; color: var(--muted); background: transparent;
+  border: 1px solid var(--t-line, var(--border));
+  white-space: nowrap;
+}
+.if-head .add-head-btn, .if-head .add-close { color: var(--muted); }
+.if-head .add-head-btn:hover, .if-head .add-close:hover { background: var(--t-hover, #E9EEF6); color: var(--text); }
+.if-body { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+.if-content { flex: 1 1 auto; min-height: 0; }
+
+/* ================= 输入文面板：富文本工具栏 + 写作条 ================= */
+.if-input-content { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.inp-rt-host {
+  flex: 0 0 auto; border-bottom: none;
+  background: var(--panel-2, #FBFBFC); overflow: visible; /* 不裁切字体/字号/更多等弹层 */
+}
+/* 输入文面板工具条：默认收紧成单行（仅第一行图标），高 24 左右，按钮 22，横向可滚不换行 */
+.inp-rt-host .rt-bar.rt-docked { padding: 1px 3px; }
+.inp-rt-host .rt-bar.rt-docked .rt-rows { gap: 2px; }
+/* 两行全功能工具条（WordCraft 全量：剪贴板/字体/字号/B I U S 上下标/颜色/高亮/代码/公式/预设 + 列表/缩进/对齐/行距/段距/边框/底纹/更多）一律保留，只收紧尺寸，窄时换行不隐藏 */
+.inp-rt-host .rt-bar.rt-docked .rt-row { flex-wrap: wrap; gap: 1px; row-gap: 2px; }
+.inp-rt-host .rt-btn { width: 22px; height: 22px; border-radius: 5px; }
+.inp-rt-host .rt-btn.rt-pick-btn { width: auto; padding: 0 4px; }
+.inp-rt-host .rt-pick-btn .rt-pick-lbl { font-size: 11px; }
+.inp-rt-host .rt-font-btn .rt-pick-lbl { min-width: 40px; max-width: 72px; }
+.inp-rt-host .rt-btn svg { width: 13px; height: 13px; }
+.inp-rt-host .rt-btn.rt-caret-btn { width: 13px; margin-left: -3px; }
+.inp-rt-host .rt-btn.rt-caret-btn svg { width: 10px; height: 10px; }
+.inp-rt-host .rt-sel { height: 22px; max-width: 72px; padding: 0 3px; font-size: 11px; border-radius: 5px; }
+.inp-rt-host .rt-sep { height: 13px; margin: 0 1px; }
+.inp-rt-host .rt-glyph { font-size: 11px; }
+.inp-rt-host .rt-glyph.i { font-size: 12px; }
+.inp-rt-host .rt-glyph.rt-dots, .inp-rt-host .rt-glyph.rt-x-ico { font-size: 14px; }
+.inp-rt-host .rt-btn.rt-close-btn { display: none !important; } /* 面板工具条不可关闭（写作区已删，关了面板就空了） */
+/* 写作条（.inp-write / .inp-write-wrap）与底部按钮栏（.inp-bar）已整体移除：输入文面板只剩顶部工具条 */
+.inp-target { display: none !important; }
+
+/* ================= 公式区面板：符号 / 函数 / 模板 / 最近 ================= */
+.if-formula-content { display: flex; flex-direction: column; height: 100%; min-height: 0; }
+.if-pal-head {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 5px; padding: 4px 6px 3px;
+  border-bottom: 1px solid var(--t-line, var(--border));
+}
+.if-search {
+  flex: 1 1 auto; min-width: 0; height: 24px; padding: 0 8px; font-size: 11.5px; font-family: inherit;
+  border: 1px solid var(--border); border-radius: 7px; background: var(--t-field, #fff); color: var(--text); outline: none;
+}
+.if-search::placeholder { color: var(--faint); }
+.if-search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.if-pal-target {
+  flex: 0 1 auto; max-width: 46%; padding: 2px 8px; border-radius: 20px; font-size: 10.5px; line-height: 1.5;
+  color: var(--muted); background: transparent; border: 1px solid var(--t-line, var(--border));
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.if-cats { flex: 1 1 auto; min-height: 0; overflow: auto; padding: 3px 6px 6px; }
+.if-cat { margin: 1px 0 2px; }
+.if-cat-head {
+  display: flex; align-items: center; gap: 4px; padding: 2px 5px; border-radius: 5px;
+  font-size: 10.5px; font-weight: 650; color: var(--muted); cursor: pointer; user-select: none; outline: none;
+}
+.if-cat-head:hover, .if-cat-head:focus-visible { background: var(--t-hover, #F1F5F9); color: var(--text); }
+.if-caret { width: 10px; font-size: 10px; color: var(--faint); }
+.if-cat-name { white-space: nowrap; }
+.if-cat-count { font-size: 10px; font-weight: 500; color: var(--faint); }
+.if-mini {
+  margin-left: auto; height: 18px; padding: 0 6px; border: 1px solid transparent; border-radius: 5px;
+  background: transparent; color: var(--muted); font-size: 10px; font-family: inherit; cursor: pointer;
+}
+.if-mini:hover { color: var(--accent); background: var(--accent-soft, #EFF4FF); }
+.if-cat.is-closed .if-chips { display: none; }
+.if-chips { display: flex; flex-wrap: wrap; gap: 3px; padding: 1px 1px 4px; }
+.if-key {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 24px; height: 22px; padding: 0 5px;
+  border: 1px solid var(--t-line, var(--border)); border-radius: 5px;
+  background: var(--t-card, #fff); color: var(--text-2);
+  font-size: 11px; font-family: inherit; line-height: 1; white-space: nowrap; cursor: pointer;
+  transition: background .12s, border-color .12s, color .12s, transform .08s;
+}
+.if-key:hover { background: var(--accent-soft, #EFF4FF); border-color: rgba(37, 99, 235, .28); color: var(--accent); }
+.if-key:active { transform: translateY(1px); }
+.if-key-tpl { padding: 0 7px; font-size: 11px; }
+.if-recent-wrap { display: inline-flex; align-items: center; gap: 1px; }
+.if-recent-del {
+  width: 16px; height: 16px; padding: 0; border: none; border-radius: 50%; background: transparent;
+  color: var(--faint); font-size: 12px; line-height: 1; cursor: pointer;
+}
+.if-recent-del:hover { color: #fff; background: var(--danger, #DC2626); }
+.if-empty { font-size: 11.5px; color: var(--faint); padding: 2px 4px; }
+.if-empty-search { padding: 14px 6px; text-align: center; }
+
+/* ================= 紧凑版：公式符号小窗（默认收纳为小方块 π，点击弹出小窗，选完自动关闭） ================= */
+.if-panel-formula { width: 356px; height: 300px; min-width: 300px; min-height: 170px; max-width: 440px; max-height: 320px; border-radius: 12px; }
+.if-panel-formula .if-head { padding: 3px 4px 3px 7px; }
+.if-panel-formula .if-head-tag,
+.if-panel-formula .if-dock,
+.if-panel-formula .if-fold { display: none !important; }
+.if-panel-formula .if-pal-head { padding: 3px 5px 2px; }
+.if-panel-formula .if-pal-target { display: none; }
+.if-panel-formula .if-cats.fl-body { padding: 3px 5px 6px; }
+.if-panel-formula .if-key { min-width: 22px; height: 20px; padding: 0 4px; font-size: 10.5px; }
+
+/* ================= 输入文面板：写作区默认收起（点面板标题 / 停靠条「输入文」才展开，不占中间区域） ================= */
+/* 已移除铅笔 ✎ 按钮与 hover 气泡提示：标题本身就是唯一展开入口 */
+/* 写作区已删：浮动输入文面板恒为「标题行 + 单行工具条」，高度自适应，标题不再有 ▾/▴ 展开语义 */
+.if-panel-input .if-body,
+.if-panel-input .if-content { height: auto; flex: 0 0 auto; }
+
+/* 深色 / 纯黑：头部、字段、搜索框用主题 token（防止白底白字） */
+html[data-theme="dark"] .if-panel, html[data-theme="black"] .if-panel { background: var(--t-card); border-color: var(--t-line); }
+html[data-theme="dark"] .if-panel .if-head, html[data-theme="black"] .if-panel .if-head { background: var(--t-card-2); border-bottom-color: var(--t-line); }
+html[data-theme="dark"] .inp-rt-host, html[data-theme="black"] .inp-rt-host { background: var(--t-card-2); border-bottom-color: var(--t-line); }
+html[data-theme="dark"] .if-search, html[data-theme="black"] .if-search { background: var(--t-field); color: var(--text); border-color: var(--t-line); }
+html[data-theme="dark"] .inp-write, html[data-theme="black"] .inp-write { background: var(--t-field); border-color: var(--t-line); }
+html[data-theme="dark"] .if-key, html[data-theme="black"] .if-key { background: var(--t-card-2); border-color: var(--t-line); color: var(--text-2); }
+html[data-theme="dark"] .if-key:hover, html[data-theme="black"] .if-key:hover { background: rgba(96, 165, 250, .14); border-color: rgba(96, 165, 250, .4); color: var(--accent); }
+html[data-theme="dark"] .if-head .add-head-btn:hover, html[data-theme="black"] .if-head .add-head-btn:hover,
+html[data-theme="dark"] .if-head .add-close:hover, html[data-theme="black"] .if-head .add-close:hover { background: var(--t-hover); color: var(--text); }
+
+/* ================= 顶部停靠态输入文：默认紧凑标题行，点「输入文」展开写作条输入框，再点收起 ================= */
+.top-dock-pane-input .td-if-toggle { cursor: pointer; }
+.top-dock-pane-input .td-pane-title.td-if-toggle:hover,
+.top-dock-pane-input .td-pane-ico.td-if-toggle:hover { color: var(--accent); }
+.top-dock-pane-input .td-if-body .if-content.is-docked.is-strip-open {
+  flex-direction: column; align-items: stretch; gap: 4px;
+  padding: 6px 10px 8px !important; height: auto !important; overflow: visible;
+}
+.top-dock-pane-input .td-if-body .if-content.is-docked.is-strip-open .inp-rt-host {
+  border-bottom: 1px solid var(--t-line, var(--border)); flex: 0 0 auto;
+}
+.top-dock-pane-input .td-if-body .if-content.is-docked.is-strip-open .inp-rt-host:empty { display: none; }
+/* 停靠展开 = 仅单行工具条（写作区 .inp-write 已删除） */
+
+/* 简短 hover tooltip（写作图标 / 停靠条「输入文」标题），替代常显说明文字 */
+.if-tip {
+  position: fixed; z-index: 160; pointer-events: none;
+  max-width: 280px; padding: 4px 8px; border-radius: 6px;
+  background: var(--t-card, #fff); color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .18);
+  font-size: 11px; line-height: 1.45; white-space: nowrap;
+}
+.if-tip[hidden] { display: none !important; }
+html[data-theme="dark"] .if-tip, html[data-theme="black"] .if-tip {
+  background: var(--t-card-2); border-color: var(--t-line); box-shadow: 0 8px 22px rgba(0, 0, 0, .5);
+}

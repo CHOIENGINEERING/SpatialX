@@ -1,0 +1,135 @@
+/* SpatialX · formula-library.css — 公式区（Word / WPS 式公式库）标签页 / 模板卡片 / 最近使用 / 顶部停靠紧凑条
+   颜色只走主题 token（--panel / --border / --text / --muted / --faint / --accent / --accent-soft / --t-*），
+   白色 / 深色 / 纯黑三主题自动跟随。加载顺序在 css/informula.css 之后。 */
+
+/* ── 标签栏：符号 / 结构 / 公式库 ── */
+.if-tabs {
+  flex: 0 0 auto; display: flex; align-items: center; gap: 2px;
+  padding: 2px 5px 2px; border-bottom: 1px solid var(--border, #E5E7EB);
+  background: var(--panel-2, #F8FAFC);
+}
+.if-tab {
+  flex: 0 0 auto; height: 20px; padding: 0 7px; border: 1px solid transparent; border-radius: 5px;
+  background: transparent; color: var(--muted); font: inherit; font-size: 11px; font-weight: 650;
+  cursor: pointer; white-space: nowrap;
+}
+.if-tab:hover { background: var(--t-hover, #F1F5F9); color: var(--text); }
+.if-tab.active { background: var(--accent-soft, #EFF4FF); color: var(--accent); border-color: rgba(37, 99, 235, .22); }
+
+/* ── 公式库正文 ── */
+.fl-body { padding: 3px 6px 6px; }
+.fl-sec { margin: 1px 0 5px; }
+.fl-sec-head {
+  display: flex; align-items: baseline; gap: 5px; padding: 1px 2px 2px;
+  font-size: 10px; font-weight: 700; color: var(--text-2); letter-spacing: .02em;
+}
+.fl-gallery-head { font-size: 10.5px; color: var(--text); margin-top: 1px; }
+.fl-sec-count { font-size: 9.5px; font-weight: 500; color: var(--faint); }
+.fl-subsec { margin: 0 0 3px; }
+.fl-subsec-name { font-size: 9.5px; color: var(--muted); padding: 1px 2px 2px; }
+.fl-chips { padding: 0; }
+
+/* 符号小方块 */
+.if-key.fl-sym { min-width: 24px; height: 22px; padding: 0 4px; font-size: 12px; font-family: "Cambria Math", "STIX Two Math", "Times New Roman", serif; }
+.if-key.fl-fn { font-size: 10.5px; min-width: 28px; font-family: inherit; }
+.fl-recent-chip { font-style: italic; }
+
+/* 模板 / 公式卡片：上面 KaTeX 预览，下面名字；默认透明卡片感，不用大灰块 */
+.fl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 3px; }
+.fl-grid-wide { grid-template-columns: repeat(auto-fill, minmax(164px, 1fr)); }
+.fl-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px;
+  min-height: 34px; padding: 3px 3px 2px; border: 1px solid var(--border, #E5E7EB); border-radius: 6px;
+  background: var(--t-card, #fff); color: var(--text); font: inherit; cursor: pointer;
+  overflow: hidden; min-width: 0;
+}
+.fl-tile-wide { min-height: 40px; }
+.fl-tile:hover { border-color: rgba(37, 99, 235, .38); background: var(--accent-soft, #EFF4FF); }
+.fl-tile:active { transform: translateY(1px); }
+.fl-tile-katex {
+  display: flex; align-items: center; justify-content: center; max-width: 100%;
+  min-height: 14px; font-size: 10.5px; overflow: hidden; white-space: nowrap;
+}
+.fl-tile-wide .fl-tile-katex { font-size: 11px; }
+.fl-tile-katex .katex { font-size: 1em; }
+.fl-tile-name {
+  max-width: 100%; font-size: 9px; line-height: 1.15; color: var(--muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* 最近使用条 */
+.fl-recent {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 2px;
+  padding: 1px 0 4px; margin-bottom: 2px; border-bottom: 1px dashed var(--border, #E5E7EB);
+}
+.fl-recent-label { font-size: 10px; font-weight: 650; color: var(--faint); margin-right: 2px; }
+.fl-recent .if-key { height: 20px; min-width: 22px; padding: 0 5px; font-size: 10.5px; }
+.if-mini.fl-recent-clear { margin-left: auto; }
+
+/* ── 顶部停靠态：紧凑单行工具条（搜索 + 分类），点分类/搜索才弹出结果栏 ── */
+.if-content.is-docked {
+  position: relative; display: flex; flex-direction: row; align-items: center; gap: 8px;
+  height: auto !important; flex: 1 1 auto; min-width: 0; padding: 3px 10px 3px 6px; overflow: visible;
+}
+.if-content.is-docked .if-pal-head { padding: 0; max-width: none; flex: 0 1 230px; min-width: 140px; display: flex; align-items: center; }
+.if-content.is-docked .if-pal-target { display: none !important; }
+.if-content.is-docked .if-search { height: 26px; font-size: 12px; }
+.if-content.is-docked .if-tabs {
+  flex: 1 1 auto; border-bottom: none; background: transparent; padding: 0; gap: 4px; min-width: 0; overflow-x: auto;
+}
+.if-content.is-docked .if-cats { display: none !important; }
+.if-content.is-docked.dock-open .if-cats {
+  display: block !important; position: absolute; left: 0; right: auto; top: 100%; z-index: 80;
+  width: min(480px, calc(100vw - 24px)); min-width: 320px; max-width: 520px;
+  max-height: min(268px, 56vh); overflow-y: auto; overflow-x: hidden;
+  background: var(--panel, #fff);
+  border: 1px solid var(--border, #E5E7EB); border-top: none;
+  border-bottom-left-radius: 10px; border-bottom-right-radius: 10px;
+  box-shadow: 0 14px 30px rgba(15, 23, 42, .22); padding: 5px 7px 7px;
+}
+
+/* ── 深色 / 纯黑 ── */
+html[data-theme="dark"] .if-tabs, html[data-theme="black"] .if-tabs {
+  background: var(--t-card-2); border-bottom-color: var(--t-line);
+}
+html[data-theme="dark"] .if-tab, html[data-theme="black"] .if-tab { color: var(--muted); }
+html[data-theme="dark"] .if-tab:hover, html[data-theme="black"] .if-tab:hover { background: var(--t-hover); color: var(--text); }
+html[data-theme="dark"] .if-tab.active, html[data-theme="black"] .if-tab.active {
+  background: var(--accent-soft); color: var(--accent); border-color: rgba(96, 165, 250, .4);
+}
+html[data-theme="dark"] .fl-tile, html[data-theme="black"] .fl-tile {
+  background: var(--t-card-2); border-color: var(--t-line); color: var(--text);
+}
+html[data-theme="dark"] .fl-tile:hover, html[data-theme="black"] .fl-tile:hover {
+  background: rgba(96, 165, 250, .12); border-color: rgba(96, 165, 250, .42);
+}
+html[data-theme="dark"] .fl-tile-name, html[data-theme="black"] .fl-tile-name { color: var(--muted); }
+html[data-theme="dark"] .fl-recent, html[data-theme="black"] .fl-recent { border-bottom-color: var(--t-line); }
+html[data-theme="dark"] .if-content.is-docked.dock-open .if-cats,
+html[data-theme="black"] .if-content.is-docked.dock-open .if-cats {
+  background: var(--t-card); border-color: var(--t-line); box-shadow: 0 18px 38px rgba(0, 0, 0, .55);
+}
+html[data-theme="dark"] .fl-sec-head, html[data-theme="black"] .fl-sec-head { color: var(--text-2); }
+
+/* ── 纯黑：卡片 / 符号描边略提亮，避免和纯黑面板底融成一片 ── */
+html[data-theme="black"] .fl-tile { border-color: rgba(255, 255, 255, .14); background: #0b0b0e; }
+html[data-theme="black"] .fl-tile:hover { border-color: rgba(125, 211, 252, .55); background: rgba(125, 211, 252, .10); }
+html[data-theme="black"] .if-content .if-key { border-color: rgba(255, 255, 255, .13); background: #0b0b0e; }
+html[data-theme="black"] .if-content .if-key:hover { border-color: rgba(125, 211, 252, .52); }
+
+/* ── 公式面板内容区细滚动条：不占宽、按需滚动，三主题跟随（压过全局 ssb-on 隐藏规则） ── */
+.if-content .if-cats {
+  scrollbar-width: thin;
+  scrollbar-color: var(--if-sb-thumb, rgba(100, 116, 139, .45)) transparent;
+  overscroll-behavior: contain;
+}
+.if-content .if-cats::-webkit-scrollbar { width: 6px !important; height: 6px !important; }
+.if-content .if-cats::-webkit-scrollbar-track { background: transparent; }
+.if-content .if-cats::-webkit-scrollbar-thumb {
+  background: var(--if-sb-thumb, rgba(100, 116, 139, .42));
+  border-radius: 99px; border: 0; min-height: 28px;
+}
+.if-content .if-cats::-webkit-scrollbar-thumb:hover { background: var(--if-sb-thumb-hover, rgba(71, 85, 105, .68)); }
+.if-content .if-cats::-webkit-scrollbar-corner { background: transparent; }
+html[data-theme="dark"] .if-content .if-cats { --if-sb-thumb: rgba(148, 163, 184, .42); --if-sb-thumb-hover: rgba(203, 213, 225, .62); }
+html[data-theme="black"] .if-content .if-cats { --if-sb-thumb: rgba(148, 163, 184, .38); --if-sb-thumb-hover: rgba(203, 213, 225, .58); }

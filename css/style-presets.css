@@ -1,0 +1,124 @@
+/* SpatialX · style-presets.css — 风格预设 / 我的预设：纯图标按钮、极简缩略图卡片（悬停显示名字）、保存小输入浮层。
+   独立追加覆盖，不改 canvasshow.css / nodestyle.css 既有规则；白 / 深 / 纯黑主题通用。 */
+
+/* 预设区标题 + 清空我的预设图标 */
+.cs-title-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.cs-title-row .cs-clear-all { margin-left: auto; width: 20px; height: 20px; }
+.cs-clear-all .cs-svg { width: 13px; height: 13px; }
+.cs-clear-all:hover:not(:disabled) { color: var(--danger) !important; background: rgba(220, 38, 38, .1) !important; }
+.cs-clear-all.armed { color: var(--danger) !important; background: rgba(220, 38, 38, .16) !important; }
+
+/* 预设操作行：4 个纯图标（保存 / 全部套用 / 切回原版 / 恢复默认） */
+.cs-save-row { gap: 4px; }
+.cs-save-row .cs-iconbtn { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: 7px; background: var(--panel); }
+.cs-save-row .cs-iconbtn:hover:not(:disabled) { border-color: var(--accent); }
+.cs-save-row .cs-iconbtn.primary { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.cs-save-row .cs-iconbtn.primary:hover:not(:disabled) { background: var(--accent); color: #fff; }
+.cs-save-row .cs-iconbtn .cs-svg { width: 15px; height: 15px; }
+
+/* 预设列表：极简缩略图卡片（不常显名字；名字由 data-tip 悬停浮层显示） */
+#cs-panel:not(.is-docked) .cs-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+#cs-panel:not(.is-docked) .cs-card { padding: 4px; gap: 0; border-radius: 9px; }
+#cs-panel:not(.is-docked) .cs-thumb { height: 46px; border-radius: 6px; }
+#cs-panel:not(.is-docked) .cs-mini { width: 82%; height: 30px; }
+#cs-panel:not(.is-docked) .cs-mini-txt { font-size: 9.5px; }
+#cs-panel .cs-badge { font-size: 8.5px; line-height: 12px; padding: 0 4px; left: 3px; top: 3px; }
+#cs-panel .cs-acts { right: 2px; top: 2px; gap: 2px; }
+#cs-panel .cs-acts .cs-iconbtn { width: 17px; height: 17px; border-radius: 5px; }
+#cs-panel .cs-acts .cs-iconbtn .cs-svg { width: 11px; height: 11px; }
+#cs-panel .cs-card-name { display: none; }
+#cs-panel .cs-rename-input { margin-top: 4px; height: 20px; font-size: 10.5px; }
+@media (hover: none) {
+  #cs-panel .cs-acts { opacity: 1; }
+}
+
+/* 预设独立页（.cs-presetpage）：与「自定义」页分离互斥；内置预设 + 我的预设各成一组 */
+#cs-panel:not(.is-docked) .cs-presetpage { display: flex; flex-direction: column; gap: 12px; }
+#cs-panel:not(.is-docked) .cs-preset-actions { margin-bottom: 0; }
+.cs-subsec { display: flex; flex-direction: column; gap: 6px; }
+.cs-subsec .cs-sec-title { margin-bottom: 0; }
+.cs-subsec + .cs-subsec { padding-top: 10px; border-top: 1px solid var(--border); }
+.cs-subsec .cs-empty { grid-column: 1 / -1; }
+.cs-panel.is-docked .cs-preset-actions { margin: 0; }
+.cs-panel.is-docked .cs-subsec { gap: 2px; }
+.cs-panel.is-docked .cs-subsec .cs-sec-title { display: inline-flex; align-items: center; gap: 4px; }
+
+/* 保存预设的小输入浮层（默认自动编号，回车 / ✓ 保存，Esc 取消） */
+.cs-namepop {
+  position: fixed; z-index: 96; display: flex; align-items: center; gap: 4px;
+  padding: 5px; border-radius: 10px; background: var(--t-card, #fff);
+  border: 1px solid var(--border); box-shadow: var(--shadow-md);
+}
+.cs-namepop[hidden] { display: none !important; }
+.cs-namepop input {
+  width: 164px; height: 24px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--t-field, #FCFCFD); color: var(--text); font-size: 12px; padding: 0 7px; outline: none;
+}
+.cs-namepop input:focus { border-color: var(--accent); }
+.cs-namepop .cs-iconbtn { width: 24px; height: 24px; }
+.cs-namepop .cs-iconbtn .cs-svg { width: 14px; height: 14px; }
+html[data-theme="dark"] .cs-namepop, html[data-theme="black"] .cs-namepop { background: var(--t-card, #1c1f26); }
+
+/* 左侧「方块样式」面板：切回原版 / 恢复默认 纯图标按钮 */
+.ns-iconbtn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 26px; height: 26px; padding: 0; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--panel); color: var(--text-2); cursor: pointer;
+  transition: border-color .12s, color .12s, background .12s;
+}
+.ns-iconbtn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.ns-iconbtn svg { display: block; }
+.ns-lock .ns-iconbtn { align-self: flex-start; margin-top: 2px; color: #B45309; border-color: #FCD34D; background: #FEF3C7; }
+html[data-theme="dark"] .ns-lock .ns-iconbtn, html[data-theme="black"] .ns-lock .ns-iconbtn { color: #FBBF24; border-color: rgba(251, 191, 36, .45); background: rgba(180, 83, 9, .22); }
+.ns-foot { display: flex; justify-content: flex-end; }
+.ns-foot .ns-iconbtn { color: var(--danger); }
+.ns-foot .ns-iconbtn:hover { border-color: var(--danger); color: var(--danger); background: rgba(220, 38, 38, .08); }
+
+/* ---------- 面板头部：左上角极简胶囊切换（我的自定义 / 风格预设）+ 底部左下角 切回原版 / 恢复默认 ---------- */
+.cs-panel .cs-head {
+  display: flex; flex-direction: row; flex-wrap: nowrap;
+  justify-content: flex-start !important; align-items: center; gap: 6px;
+  padding: 6px 10px 6px 8px;
+}
+/* 两枚切换功能球强制贴面板最左上角：排在最前、左侧固定、显式覆盖旧 flex/order/绝对定位 */
+.cs-panel .cs-head .cs-seg {
+  display: inline-flex; flex-direction: row; align-items: center; gap: 2px; padding: 2px;
+  border-radius: 999px; background: var(--panel); border: 1px solid var(--border);
+  flex: 0 0 auto; order: -1; margin: 0 auto 0 0; position: static;
+  inset: auto; transform: none; align-self: flex-start;
+}
+.cs-panel .cs-head .cs-lockico,
+.cs-panel .cs-head #cs-close { flex: 0 0 auto; margin-left: 0; order: 0; position: static; }
+.cs-panel .cs-head .cs-seg .cs-iconbtn { width: 26px; height: 22px; border-radius: 999px; }
+.cs-panel .cs-head .cs-seg .cs-iconbtn .cs-svg { width: 14px; height: 14px; }
+.cs-panel .cs-head .cs-seg .cs-iconbtn:hover:not(.active):not(:disabled) { background: var(--accent-soft); }
+.cs-panel .cs-head .cs-seg .cs-iconbtn.active { background: var(--accent); color: #fff; }
+.cs-panel .cs-head .cs-head-txt { flex: 1 1 auto; min-width: 0; text-align: right; }
+.cs-panel .cs-head .cs-sub { margin-top: 0; max-width: 100%; font-size: 11px; }
+
+.cs-panel .cs-foot { justify-content: flex-start; gap: 4px; padding: 5px 10px; }
+.cs-panel .cs-foot .cs-iconbtn {
+  width: 26px; height: 26px; border: 1px solid var(--border); border-radius: 7px; background: var(--panel);
+}
+.cs-panel .cs-foot .cs-iconbtn .cs-svg { width: 14px; height: 14px; }
+.cs-panel .cs-foot .cs-iconbtn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+
+/* 停靠态：头部只留胶囊切换（贴停靠条左上角，不随面板高度垂直居中），底部按钮紧随其后 */
+#cs-panel.is-docked .cs-head {
+  display: flex !important; flex-direction: row; flex-wrap: nowrap;
+  justify-content: flex-start !important; align-items: flex-start; align-self: flex-start;
+  order: -2; gap: 4px; flex: 0 0 auto;
+  padding: 0 4px 0 0; margin: 0; border-bottom: 0; position: static; inset: auto;
+}
+#cs-panel.is-docked .cs-head-txt,
+#cs-panel.is-docked .cs-head #cs-close { display: none !important; }
+#cs-panel.is-docked .cs-head .cs-seg { border: 0; background: transparent; padding: 0; margin: 0; align-self: flex-start; order: -1; }
+#cs-panel.is-docked .cs-head .cs-seg .cs-iconbtn { width: 24px; height: 22px; }
+#cs-panel.is-docked .cs-foot {
+  padding: 0 8px 0 0; margin: 0 2px 0 0; align-self: flex-start; align-items: flex-start;
+  justify-content: flex-start !important; order: -1;
+}
+#cs-panel.is-docked .cs-foot .cs-iconbtn { width: 22px; height: 22px; border-radius: 6px; }
+/* 紧凑/极小密度：切换球仍固定左上角，只缩尺寸不改变对齐 */
+html:is([data-density-toolbar="compact"],[data-density-toolbar="mini"]) #cs-panel.is-docked .cs-head,
+html:is([data-density-toolbar="compact"],[data-density-toolbar="mini"]) #cs-panel.is-docked .cs-foot { align-self: flex-start; align-items: flex-start; }

@@ -1,0 +1,125 @@
+/* SKW.Tip — 全局统一悬停提示样式。
+ * 随主题（白 / 深 / 纯黑）的半透明底色 + 细边框 + 柔和阴影，小字号并跟随紧凑 / 极小密度，
+ * 文字颜色统一；pointer-events:none 不挡画布操作；fixed 浮层 + 固定最大宽度避免跳大。
+ * 加载在最后，覆盖旧 [data-tip]::after 与 .cs-tip-float / .hist-tip / .if-tip / .graph-tip 皮肤。 */
+:root {
+  --tip-bg: rgba(255, 255, 255, .86);
+  --tip-fg: #111827;
+  --tip-line: rgba(15, 23, 42, .12);
+  --tip-shadow: 0 6px 18px rgba(15, 23, 42, .16);
+  --tip-size: 11.5px;
+  --tip-pad: 5px 8px;
+  --tip-radius: 7px;
+}
+html[data-theme="dark"] {
+  --tip-bg: rgba(26, 29, 36, .90);
+  --tip-fg: #e6e9ef;
+  --tip-line: rgba(255, 255, 255, .10);
+  --tip-shadow: 0 8px 22px rgba(0, 0, 0, .5);
+}
+html[data-theme="black"] {
+  --tip-bg: rgba(8, 8, 10, .92);
+  --tip-fg: #f5f5f5;
+  --tip-line: rgba(255, 255, 255, .12);
+  --tip-shadow: 0 8px 22px rgba(0, 0, 0, .75);
+}
+html[data-density="compact"] {
+  --tip-size: 11px;
+  --tip-pad: 4px 7px;
+}
+html[data-density-toolbar="compact"] {
+  --tip-size: 11px;
+  --tip-pad: 4px 7px;
+}
+html[data-density-toolbar="mini"] {
+  --tip-size: 10.5px;
+  --tip-pad: 3px 6px;
+  --tip-radius: 6px;
+}
+
+/* 关闭所有 CSS 伪元素 tooltip（统一由 SKW.Tip 浮层渲染，杜绝双重提示 / 白框乱弹） */
+[data-tip]::after,
+.cs-panel [data-tip]::after,
+.cs-ctx [data-tip]::after {
+  content: none !important;
+  display: none !important;
+}
+
+.skw-tip {
+  position: fixed;
+  z-index: 2147483000;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: var(--tip-pad, 5px 8px);
+  border-radius: var(--tip-radius, 7px);
+  background: var(--tip-bg);
+  color: var(--tip-fg);
+  border: 1px solid var(--tip-line);
+  box-shadow: var(--tip-shadow);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-family: inherit;
+  font-size: var(--tip-size, 11.5px);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.skw-tip[hidden] {
+  display: none !important;
+}
+
+/* 富内容悬停卡（回收站统计 / 画布展示旧浮层 / 公式区旧浮层）：统一同一套皮肤 */
+.hist-tip,
+.cs-tip-float,
+.if-tip {
+  background: var(--tip-bg) !important;
+  color: var(--tip-fg) !important;
+  border: 1px solid var(--tip-line) !important;
+  box-shadow: var(--tip-shadow) !important;
+  border-radius: var(--tip-radius, 7px) !important;
+  font-size: var(--tip-size, 11.5px) !important;
+  line-height: 1.45 !important;
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.hist-tip .ht-head,
+.hist-tip .ht-row {
+  color: var(--tip-fg) !important;
+}
+.hist-tip .ht-row {
+  opacity: .78;
+}
+
+/* 图谱节点信息卡（2D 图谱）：随主题半透明小卡；3D 宇宙模式保留 graph3d.css 深色玻璃 */
+.graph-tip {
+  background: var(--tip-bg);
+  color: var(--tip-fg);
+  border: 1px solid var(--tip-line);
+  border-radius: 9px;
+  box-shadow: var(--tip-shadow);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  font-size: var(--tip-size, 11.5px);
+  line-height: 1.5;
+}
+.graph-tip .gt-title {
+  color: var(--tip-fg);
+  font-size: calc(var(--tip-size, 11.5px) + .5px);
+}
+.graph-tip .gt-row {
+  color: var(--tip-fg);
+  opacity: .82;
+  font-size: var(--tip-size, 11.5px);
+  line-height: 1.55;
+}
+.graph-tip .gt-hint {
+  color: var(--tip-fg);
+  opacity: .65;
+  font-size: calc(var(--tip-size, 11.5px) - 1px);
+  border-top-color: var(--tip-line);
+}

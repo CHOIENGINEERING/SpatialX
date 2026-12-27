@@ -1,0 +1,272 @@
+/* SpatialX · tool-formula-analyze.css
+ * 公式块右键「公式解析」独立窗口 + 右键菜单。颜色全部走主题 token（light / dark / black 自动跟随）。
+ */
+
+/* ---------- 右键菜单 ---------- */
+.fa-menu {
+  position: fixed;
+  z-index: 96;
+  pointer-events: auto;
+  min-width: 196px;
+  padding: 5px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-md, 0 8px 24px rgba(16, 24, 40, .12));
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 13px;
+  color: var(--text);
+}
+.fa-mi {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 9px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  font-size: 13px;
+  font-family: inherit;
+}
+.fa-mi:hover { background: var(--accent-soft); border-color: var(--border); }
+.fa-mi-ico { width: 16px; text-align: center; color: var(--accent); font-size: 13px; }
+.fa-mi-lbl { flex: 1 1 auto; white-space: nowrap; }
+.fa-mi-sub { font-size: 11px; color: var(--muted); white-space: nowrap; }
+.fa-mi-main { font-weight: 600; }
+
+/* ---------- 遮罩 + 窗口（顶部让出顶栏） ---------- */
+.fa-overlay {
+  position: fixed;
+  left: 0; right: 0; bottom: 0; top: 58px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 16px;
+  background: rgba(15, 23, 42, .26);
+  backdrop-filter: blur(2px);
+}
+html[data-theme="dark"] .fa-overlay,
+html[data-theme="black"] .fa-overlay { background: rgba(2, 4, 8, .58); }
+
+.fa-win {
+  width: min(1180px, 96vw);
+  height: min(748px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  box-shadow: 0 24px 64px rgba(2, 6, 23, .28), var(--shadow-md, 0 8px 24px rgba(16, 24, 40, .08));
+  overflow: hidden;
+}
+
+.fa-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px 9px 14px;
+  background: var(--panel-2);
+  border-bottom: 1px solid var(--border);
+}
+.fa-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fa-logo {
+  width: 22px; height: 22px; border-radius: 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--accent-soft); color: var(--accent);
+  font-size: 14px; font-weight: 700;
+}
+.fa-tname { font-size: 14px; font-weight: 600; }
+.fa-badge {
+  font-size: 11px; color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 1px 8px;
+  white-space: nowrap;
+}
+.fa-hacts { display: flex; align-items: center; gap: 6px; }
+
+.fa-btn {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 12.5px;
+  font-family: inherit;
+  color: var(--text-2);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.fa-btn:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.fa-btn.fa-primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.fa-btn.fa-primary:hover { color: #fff; filter: brightness(1.08); }
+html[data-theme="dark"] .fa-btn.fa-primary,
+html[data-theme="black"] .fa-btn.fa-primary { color: #0b1220; }
+.fa-x {
+  width: 28px; padding: 0;
+  font-size: 16px; line-height: 1;
+}
+
+/* ---------- 主体：左图 / 右解析 ---------- */
+.fa-body { flex: 1 1 auto; min-height: 0; display: flex; }
+.fa-left {
+  flex: 0 0 46%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border-right: 1px solid var(--border);
+}
+.fa-pane-h {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  font-size: 12px;
+  letter-spacing: .02em;
+  color: var(--muted);
+  border-bottom: 1px dashed var(--border);
+}
+.fa-left-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fa-right {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+}
+
+/* 原公式卡片 */
+.fa-orig {
+  flex: 0 0 auto;
+  padding: 10px 16px 12px;
+  border-bottom: 1px solid var(--border);
+  background: var(--panel-2);
+}
+.fa-orig-lbl { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+.fa-kx { color: var(--text); overflow-x: auto; overflow-y: hidden; }
+.fa-kx .katex { font-size: 1.02em; }
+.fa-kx-big .katex { font-size: 1.32em; }
+.fa-kx-big { padding: 2px 0; }
+
+/* 控制条 */
+.fa-ctrl {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+.fa-prog { margin-left: auto; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* 步骤列表 */
+.fa-steps {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 10px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fa-step {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel-2);
+  padding: 8px 10px 9px;
+}
+.fa-step.off { display: none; }
+.fa-step-h { display: flex; align-items: center; gap: 7px; }
+.fa-idx {
+  flex: 0 0 auto;
+  width: 19px; height: 19px;
+  border-radius: 50%;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600;
+  background: var(--accent-soft); color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.fa-st { flex: 1 1 auto; font-size: 12.5px; font-weight: 600; color: var(--text); }
+.fa-cp {
+  flex: 0 0 auto;
+  width: 22px; height: 22px;
+  padding: 0;
+  font-size: 12px; line-height: 1;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  opacity: .55;
+}
+.fa-cp:hover { opacity: 1; color: var(--accent); border-color: var(--border); background: var(--accent-soft); }
+.fa-step-kx { margin: 6px 0 2px; font-size: 13px; }
+.fa-step-d { font-size: 12px; line-height: 1.55; color: var(--muted); white-space: pre-wrap; }
+
+/* ---------- 步骤内容行（符号 / 计算结果 / 说明） ---------- */
+.fa-rows { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+.fa-row { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; font-size: 12.5px; line-height: 1.5; }
+.fa-row-cap {
+  margin-top: 6px; padding-top: 5px;
+  font-size: 11px; font-weight: 600; letter-spacing: .03em;
+  color: var(--muted);
+  border-top: 1px dashed var(--border);
+}
+.fa-row-cap:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.fa-row-txt { color: var(--text-2); font-size: 12px; }
+.fa-row-lbl {
+  flex: 0 0 auto;
+  min-width: 52px;
+  font-size: 11.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.fa-row-kx { min-width: 0; overflow-x: auto; font-size: 13px; color: var(--text); }
+.fa-row-kx .katex { font-size: 1.02em; }
+.fa-row-tx { color: var(--muted); font-size: 12px; }
+.fa-row-res .fa-row-kx { padding: 1px 2px; }
+
+/* ---------- 左侧：函数图 ---------- */
+.fa-plot-wrap {
+  flex: 1 1 auto;
+  min-height: 300px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--bg);
+}
+.fa-plot-cv { display: block; width: 100%; height: 100%; }
+.fa-plot-meta { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--text-2); }
+.fa-plot-line { display: flex; align-items: center; gap: 6px; }
+.fa-pl-root { color: #16a34a; }
+.fa-pl-ext { color: #d97706; }
+.fa-plot-info { color: var(--muted); font-size: 11.5px; line-height: 1.5; }
+
+.fa-body.fa-no-left .fa-right { flex: 1 1 100%; }
+.fa-step.off { display: none; }
+.fa-step-d { font-size: 12px; line-height: 1.55; color: var(--muted); white-space: pre-wrap; margin-top: 6px; }
+
+/* ---------- 窄屏 ---------- */
+@media (max-width: 860px) {
+  .fa-body { flex-direction: column; }
+  .fa-left { flex: 0 0 42%; border-right: 0; border-bottom: 1px solid var(--border); }
+}

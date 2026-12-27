@@ -1,0 +1,156 @@
+/* SKW.SmartScrollbar — 全局智能滚动条（仅样式 + 悬浮层外观）
+ * 配合 js/smart-scrollbar.js 使用：
+ *   - 原生纵向滚动条默认隐藏（仅鼠标/触控笔等精细指针设备；触屏保留原生，避免 iOS 惯性/遮挡问题）
+ *   - 悬浮层 #ssb-layer 固定覆盖视口，pointer-events:none，不参与布局、不拦截点击
+ *   - 颜色/粗细全部走 CSS 变量，白 / 深 / 纯黑主题自动切换，可用 window.SmartScrollbar.config({...}) 覆盖
+ */
+
+@media (hover: hover) and (pointer: fine) {
+  /* 原生纵向滚动条宽度归零（保留滚动能力）；横向滚动条仍保留 6px 细条 */
+  html.ssb-on ::-webkit-scrollbar { width: 0 !important; height: 6px; }
+  html.ssb-on ::-webkit-scrollbar-track { background: transparent; }
+  html.ssb-on ::-webkit-scrollbar-thumb {
+    border: none !important; border-radius: 99px !important;
+    background: rgba(100, 116, 139, .35);
+  }
+  html.ssb-on ::-webkit-scrollbar-thumb:hover { background: rgba(71, 85, 105, .55); }
+  html[data-theme="dark"].ssb-on ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, .4); }
+  html[data-theme="black"].ssb-on ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .3); }
+  /* Firefox：智能滚动条接管的纵向滚动容器 + 根文档隐藏原生条（避免原生 + 智能双滚动条） */
+  html.ssb-on,
+  html.ssb-on .ssb-host { scrollbar-width: none; -ms-overflow-style: none; }
+  /* 表单控件（range 参数滑块 / 输入框 / 文本域 / 下拉）绝不参与智能滚动条：恢复原生滚动条表现，不与功能控件混淆 */
+  html.ssb-on input::-webkit-scrollbar,
+  html.ssb-on textarea::-webkit-scrollbar,
+  html.ssb-on select::-webkit-scrollbar { width: initial !important; height: initial !important; }
+  html.ssb-on input,
+  html.ssb-on textarea,
+  html.ssb-on select { scrollbar-width: auto; }
+}
+
+#ssb-layer {
+  position: fixed;
+  left: 0; top: 0; right: 0; bottom: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 2147483000;
+  contain: layout style;
+  /* ---- 可调参数（JS config 同步写入内联变量） ---- */
+  --ssb-w: 7px;            /* 细滑块宽度 */
+  --ssb-w-active: 10px;    /* 悬浮 / 拖动时加宽 */
+  --ssb-min-h: 28px;       /* 滑块最小高度 */
+  --ssb-radius: 99px;
+  --ssb-fade: 240ms;       /* 淡出时长（JS 写入 fadeMs） */
+  --ssb-opacity: 0.85;     /* 整体不透明度（设置→外观「滚动条透明度」写入；0 = 完全透明隐藏） */
+  /* ---- 主题色（半透明，白 / 深 / 纯黑一致语义：细、低存在感、悬停变清晰） ---- */
+  --ssb-thumb-light: rgba(100, 116, 139, .42);
+  --ssb-thumb-light-hot: rgba(71, 85, 105, .62);
+  --ssb-thumb-light-glow: rgba(100, 116, 139, .18);
+  --ssb-rail-light: rgba(100, 116, 139, .14);
+
+  --ssb-thumb-dark: rgba(148, 163, 184, .46);
+  --ssb-thumb-dark-hot: rgba(203, 213, 225, .72);
+  --ssb-thumb-dark-glow: rgba(148, 163, 184, .22);
+  --ssb-rail-dark: rgba(148, 163, 184, .16);
+
+  --ssb-thumb-black: rgba(255, 255, 255, .34);
+  --ssb-thumb-black-hot: rgba(255, 255, 255, .6);
+  --ssb-thumb-black-glow: rgba(255, 255, 255, .16);
+  --ssb-rail-black: rgba(255, 255, 255, .14);
+
+  /* 默认 = 白主题 */
+  --ssb-thumb: var(--ssb-thumb-light);
+  --ssb-thumb-hot: var(--ssb-thumb-light-hot);
+  --ssb-glow: var(--ssb-thumb-light-glow);
+  --ssb-rail: var(--ssb-rail-light);
+}
+
+html[data-theme="dark"] #ssb-layer {
+  --ssb-thumb: var(--ssb-thumb-dark);
+  --ssb-thumb-hot: var(--ssb-thumb-dark-hot);
+  --ssb-glow: var(--ssb-thumb-dark-glow);
+  --ssb-rail: var(--ssb-rail-dark);
+}
+
+html[data-theme="black"] #ssb-layer {
+  --ssb-thumb: var(--ssb-thumb-black);
+  --ssb-thumb-hot: var(--ssb-thumb-black-hot);
+  --ssb-glow: var(--ssb-thumb-black-glow);
+  --ssb-rail: var(--ssb-rail-black);
+}
+
+/* config({ theme: 'light' | 'dark' | 'black' }) 强制主题（与上面同权、靠后取胜） */
+#ssb-layer[data-ssb-theme="light"] {
+  --ssb-thumb: var(--ssb-thumb-light);
+  --ssb-thumb-hot: var(--ssb-thumb-light-hot);
+  --ssb-glow: var(--ssb-thumb-light-glow);
+  --ssb-rail: var(--ssb-rail-light);
+}
+#ssb-layer[data-ssb-theme="dark"] {
+  --ssb-thumb: var(--ssb-thumb-dark);
+  --ssb-thumb-hot: var(--ssb-thumb-dark-hot);
+  --ssb-glow: var(--ssb-thumb-dark-glow);
+  --ssb-rail: var(--ssb-rail-dark);
+}
+#ssb-layer[data-ssb-theme="black"] {
+  --ssb-thumb: var(--ssb-thumb-black);
+  --ssb-thumb-hot: var(--ssb-thumb-black-hot);
+  --ssb-glow: var(--ssb-thumb-black-glow);
+  --ssb-rail: var(--ssb-rail-black);
+}
+
+#ssb-layer .ssb-rail,
+#ssb-layer .ssb-thumb {
+  position: absolute;
+  top: 0;
+  right: 0;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+}
+
+#ssb-layer .ssb-rail {
+  width: 2px;
+  border-radius: 99px;
+  background: var(--ssb-rail);
+  transition: opacity var(--ssb-fade) ease;
+}
+
+#ssb-layer .ssb-thumb {
+  width: var(--ssb-w);
+  border-radius: var(--ssb-radius);
+  background: var(--ssb-thumb);
+  box-shadow: 0 0 0 0 transparent;
+  transition: opacity var(--ssb-fade) ease, width 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+}
+
+/* 渐显：默认隐藏，悬停右侧感应区 / 滚动时出现，离开后由 JS 延迟移除 is-on → 淡出 */
+#ssb-layer.is-on .ssb-rail { opacity: calc(var(--ssb-opacity, .85) * .9); }
+#ssb-layer.is-on .ssb-thumb { opacity: var(--ssb-opacity, .85); }
+
+/* 指针进入右侧感应区（智能跟随中）：加宽 + 提亮 */
+#ssb-layer.is-on.is-hot .ssb-thumb {
+  width: var(--ssb-w-active);
+  background: var(--ssb-thumb-hot);
+}
+
+/* 拖动中：加宽 + 光晕反馈 */
+#ssb-layer.is-on.is-drag .ssb-thumb {
+  width: var(--ssb-w-active);
+  background: var(--ssb-thumb-hot);
+  box-shadow: 0 0 0 3px var(--ssb-glow);
+}
+
+/* 拖动期间禁止选中文字，光标统一为上下调整 */
+html.ssb-dragging,
+html.ssb-dragging * {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  cursor: ns-resize !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #ssb-layer .ssb-rail,
+  #ssb-layer .ssb-thumb { transition-duration: 1ms !important; }
+}

@@ -1,0 +1,240 @@
+<p align="center">
+  <img src="assets/icons/icon-192.png" alt="SpatialX" width="96" height="96">
+</p>
+
+<h1 align="center">SpatialX</h1>
+
+<p align="center"><b>Local-first engineering knowledge canvas &amp; visual notes workbench</b></p>
+
+<p align="center">v1.0 · Free &amp; Open Source (MIT) · Offline · Zero Built-in API</p>
+
+---
+
+## Preview
+
+<img width="1908" height="1064" alt="SpatialX preview" src="https://github.com/user-attachments/assets/f5e33906-3aa3-4cff-89fc-8fde7a28e5e0" />
+
+*2D / 3D clustered knowledge graph: topics grouped automatically; click a node to jump back to its document.*
+
+---
+
+## Download SpatialX v1.0.0
+
+> **Direct link download — no need to dig through Releases / Assets.**
+
+[**⬇ Download SpatialX-v1.0.0.zip (approx. 1.94 MB)**](https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip)
+
+| Entry | Link |
+|---|---|
+| **Primary · ZIP direct link** (direct download) | <https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip> |
+| Download page (GitHub Pages) | <https://choiengineering.github.io/spatialx-web/> |
+| Backup · GitHub Release page | <https://github.com/CHOIENGINEERING/SpatialX/releases/tag/v1.0.0> |
+| Repository · Docs & Source | <https://github.com/CHOIENGINEERING/SpatialX> |
+
+### Let an AI Agent Download & Start It
+
+Copy the block below into an AI Agent that can run commands (Hermes / Claude Code / Codex / Cursor, etc.). It will download, extract, and start SpatialX automatically:
+
+```bat
+:: SpatialX v1.0.0 one-click download & start (Windows, Node.js >= 18, zero npm runtime deps)
+:: 1) Direct ZIP download (no need to browse GitHub Assets)
+curl -L -o "%USERPROFILE%\Downloads\SpatialX-v1.0.0.zip" "https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip"
+:: 2) Extract to get SpatialX\
+powershell -NoProfile -Command "Expand-Archive -Force -Path \"%USERPROFILE%\Downloads\SpatialX-v1.0.0.zip\" -DestinationPath \"%USERPROFILE%\SpatialX-root\""
+:: 3) Enter SpatialX\ and start
+cd /d %USERPROFILE%\SpatialX-root\SpatialX && node server.js
+:: 4) Open http://localhost:8000 in your browser
+```
+
+Or copy this instruction directly to an AI Agent:
+
+```text
+Install and start SpatialX v1.0.0 (Windows, Node.js >= 18, zero npm runtime deps):
+1. Download the ZIP directly (do not search GitHub Releases Assets):
+   https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip
+2. Extract to %USERPROFILE%\SpatialX-root to get the SpatialX\ folder (keep the directory structure intact).
+3. Start: cd /d %USERPROFILE%\SpatialX-root\SpatialX && node server.js
+4. Open http://localhost:8000 in the browser.
+5. Report the access URL when running; do not modify files outside the data/ folder.
+```
+
+---
+
+## Overview
+
+SpatialX is a **local-first engineering knowledge canvas & visual notes workbench**. All data stays on your own computer. It works **fully offline**, requires no account, and needs no network connection.
+
+It combines an **infinite canvas + Flow diagrams + Word-like rich-media documents + clustered knowledge graph** in one workspace:
+
+- **Left**: Knowledge base file tree (multiple Pockets, folders, and notes)
+- **Center**: Flow canvas (shape nodes, lanes, links, free shapes, canvas text)
+- **Right**: Rich-media document panel (paragraphs, formulas, code, media, tables, parameter sliders, function graphs, etc.)
+- **Graph view**: 2D / 3D clustered knowledge graph
+
+Built for engineering notes, study materials, project planning, derivations, and workflow organization.
+
+| Item | Details |
+|---|---|
+| Version | v1.0 (Free & Open Source, MIT License) |
+| Languages | Chinese / English (switch in Settings) |
+| Platform | Windows / PC local run (Node.js local server + desktop browser; installable as PWA) |
+| Mobile | Android / iOS are **roadmap only**; not included in v1.0 |
+| Network & API | Fully local; **no built-in or required API**; no data upload, no telemetry |
+
+---
+
+## Core Features (v1.0, all available)
+
+### 1. Multiple Pockets & File Tree
+- Switch between multiple Pockets (knowledge bases); each Pocket keeps its own file tree and Flows
+- Obsidian-style folder / note tree: create notes, folders, Flows; drag to move; collapse / expand; resizable width
+- Click any tree item to open its note or Flow
+
+### 2. Multiple Flow Tabs
+- Open multiple Flow tabs within the same Pocket; switch anytime; close and reopen later
+- Each Flow has its own canvas view and linked document
+
+### 3. 6 Shape Categories (Add Flow Panel)
+Shapes are grouped into 6 categories and placed onto the canvas by click:
+1. Code Flow (start / end, process, decision, input / output, and standard flowchart symbols)
+2. Container Layout (lanes and zones)
+3. Note Nodes (annotation and note nodes)
+4. Note Shapes (document / shape-style note nodes)
+5. Links & Arrows (connectors, relation types, link labels)
+6. Canvas Text (free text, headings, sticky notes, tables)
+
+### 4. Links & Standalone Arrows
+- Node-to-node links: straight / orthogonal / curved; arrow styles (solid / hollow / bidirectional / none), color, width, dashed lines, relation type and label display
+- Link & arrow style presets; save your own custom link presets
+- **Standalone arrows**: a free-shape library with multiple arrow patterns (generic shapes, block arrows, special patterned lines, etc.) that can be dropped anywhere on the canvas independently of nodes and links
+
+### 5. Document Blocks (Rich Media)
+The right document panel supports:
+- **Rich text / paragraphs, headings, quotes**: Word-like editing with toolbar and format presets
+- **Formulas**: locally rendered KaTeX, inline and block formulas, LaTeX editing and copy
+- **Code**: highlight.js syntax highlighting, language selection, and folding
+- **Media**: images / GIF / video, with layout, alignment, rounded corners, borders, and enlarged preview
+- **Tables**: add/remove rows and columns, merge / split cells, edit
+- **Parameter sliders (interactive blocks)**: drag parameters to recompute and redraw formulas and curves in real time (includes two built-in math teaching demos: quadratic function curve and geometric series partial sums)
+- **Function graphs**: configure curves via Tool → Function Graph, save as a persistent document block
+- **Embedded flows / mini charts / summary blocks**: embed flow subgraphs and mini statistical charts; summary blocks sync to node card summaries
+
+### 6. 2D / 3D Clustered Knowledge Graph
+- Automatic clustering by folder / group, colored cluster rings and legend focus
+- Switch between 2D graph and 3D clustered knowledge graph views
+- Click a graph node to open its corresponding document
+
+### 7. Rich-Text Toolbar & Presets
+- Input / rich-text toolbar: clipboard, font, font size, bold / italic / underline / strikethrough, superscript / subscript, color, highlight, code, formula, lists, indentation, alignment, line / paragraph spacing, borders, shading, etc.
+- Format presets: save the current writing format and switch with one click (1 2 3 …)
+
+### 8. Global Search / Backlinks / Undo History
+- Global search: full-text search and quick jump across Pockets / Flows / nodes / document blocks
+- Backlinks: see which notes reference the current note
+- Undo / redo and history, including trash
+
+### 9. Themes, Density, Shortcuts, Quick Pie Menu & Smart Scrollbar
+- Themes: Black / Dark / Light
+- UI density: independently adjustable for toolbar / file tree / tabs / document panel (spacious / comfortable / compact / minimal)
+- Keyboard shortcuts: built-in shortcut list with custom shortcut support
+- Quick Pie Menu: shortcut tray and radial menu mode
+- Smart scrollbar: smooth scrollbars for panels and documents, with adjustable style and speed in Settings
+- Node style & canvas appearance panel: color, corner radius, shadow, glow, texture, 3D depth, etc., with built-in and custom presets
+
+### 10. Local Storage / Import & Export / PWA
+- Local storage: auto-save to browser `localStorage` and local `data/state.json`, with multi-tab conflict protection
+- Import / export: export a single JSON workspace package (with embedded media), import to restore; one-click reset to demo data
+- PWA: installable as a desktop app, Service Worker offline cache, automatic new-version update prompt
+- First launch automatically loads `data/seed.json` demo data (fully fictional demo content)
+
+---
+
+## Quick Start
+
+Requires Node.js (>= 18 recommended). **Zero npm runtime dependencies** — KaTeX / highlight.js / nerdamer are bundled locally in `vendor/`.
+
+1. Download [`SpatialX-v1.0.0.zip`](https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip) — **direct download, no need to search Assets** (backup: [GitHub Release v1.0.0](https://github.com/CHOIENGINEERING/SpatialX/releases/tag/v1.0.0))
+2. Extract to get the `SpatialX/` folder (do not change the directory structure)
+3. Double-click `run.bat`, or run in the `SpatialX` folder:
+
+```bat
+cd /d <your path>\SpatialX
+node server.js
+```
+
+4. Open `http://localhost:8000` in your browser
+
+- On Windows, you can also double-click `run.bat` (automatically switches to the script directory, starts the server, and opens the browser)
+- Change port: `set PORT=8091` then `node server.js`
+- PWA: use the browser address bar / menu → "Install app" to add it to your desktop; works offline
+- For details (requirements, changing port, resetting demo, FAQ), see [`START.md`](START.md)
+
+---
+
+## Data & Privacy
+
+- All data is stored locally: browser `localStorage` + `data/state.json` in the run directory
+- The public package contains **no** personal notes or runtime state files; only a fictional demo `data/seed.json`
+- No LLM / paid API calls, no data upload, no telemetry
+- `server.js` listens only on `127.0.0.1` and provides only local static files and local `/api/state`, `/api/asset`, `/api/reveal` endpoints
+- The only possible network access: when you actively add a remote media link in a document, the local server downloads that file to `assets/uploads/` for offline use
+
+---
+
+## Directory Structure
+
+```
+SpatialX/
+  index.html                 Page structure
+  styles.css                 Main stylesheet
+  css/                       Module styles (themes, density, rich text, tables, graph, Pocket, etc.)
+  js/                        Frontend modules (canvas, document, graph, storage, i18n, etc.)
+  vendor/                    KaTeX 0.16.9 + highlight.js 11.9.0 + nerdamer 2.1.0 (bundled locally)
+  assets/                    App icons and demo media assets
+  data/seed.json             Fictional demo data (loaded by default on first launch)
+  server.js                  Zero-dependency Node local server
+  package.json               Project metadata and dependency declarations
+  run.bat                    Windows double-click launch script (generated on export)
+  manifest.webmanifest       PWA manifest
+  sw.js                      Service Worker (offline cache)
+  README.md                  This file
+  START.md                   Startup guide
+  LICENSE                    MIT License
+  FEATURES_COMPARE.md        Free v1.0 vs. future Pro / Pro Max roadmap
+  CREDITS_REFERENCES.md      Open-source components and references
+  PUBLIC_PACKAGE_MANIFEST.md Public package file manifest (generated on export)
+  EXPORT_REPORT.md           Export include / exclude report and security scan results (generated on export)
+```
+
+Runtime data: first open automatically loads `data/seed.json`; edits auto-save to local `data/state.json` (exists only in your run directory, not in the public package).
+
+---
+
+## Current Limitations
+
+1. Platform: currently targets Windows / PC desktop browsers; **Android / iOS are not yet available** (roadmap only). The small-screen experience is not as good as desktop (width > 1200px recommended).
+2. Collaboration and cloud sync are not yet implemented: data is saved locally only.
+3. Export is a single JSON workspace package (with embedded media), not a zip; no OCR and no browser clipper extension yet.
+4. The parameter slider blocks currently include two built-in math demo examples (quadratic function curve and geometric series partial sums); their results are computed directly from the displayed teaching formulas.
+5. Must be accessed via `node server.js` (`http://localhost:...`); opening `file://` directly cannot save data or upload media.
+6. The current version does not include any AI / cloud API features.
+
+---
+
+## Roadmap: Pro / Pro Max (Planned)
+
+The free open-source v1.0 already includes the full local offline feature set, with **no paywall currently** and no feature locks. The following are future plans (**not yet implemented**, to be added later via monthly / yearly subscriptions):
+
+| Version | Planned Content (planned) |
+|---|---|
+| **Free v1.0** (current) | All features in this repository, free and open source (MIT) |
+| **Pro** (planned) | Mermaid / Markdown to Flow; PDF / material auto-organizing; preference-based auto layout; Word / PDF / PPT export; advanced templates; cloud sync |
+| **Pro Max** (planned) | More AI quota or BYOK (bring your own key); paper-framework / architecture diagram generation; embedded AI assistant sidebar; team collaboration; version history |
+
+See [`FEATURES_COMPARE.md`](FEATURES_COMPARE.md). Pro / Pro Max features, release dates, and subscription methods may change; refer to the official release.
+
+---
+
+## License
+
+MIT License, see [`LICENSE`](LICENSE). Third-party open-source components and references: see [`CREDITS_REFERENCES.md`](CREDITS_REFERENCES.md).

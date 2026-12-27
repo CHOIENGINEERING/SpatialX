@@ -1,0 +1,221 @@
+/* SpatialX · free-shapes.css — 自由图形库 + 独立图案线 / 箭头（白 / 深 / 纯黑） */
+
+html {
+  --fs-accent: #2563EB;
+  --fs-hollow: #ffffff;
+  --fs-panel-bg: #ffffff;
+  --fs-panel-head: #F8FAFC;
+  --fs-panel-line: #E2E8F0;
+}
+html[data-theme="dark"] {
+  --fs-accent: #60a5fa;
+  --fs-hollow: #1c1f26;
+  --fs-panel-bg: #1c1f26;
+  --fs-panel-head: #171a20;
+  --fs-panel-line: #2c323d;
+}
+html[data-theme="black"] {
+  --fs-accent: #60a5fa;
+  --fs-hollow: #0c0c0f;
+  --fs-panel-bg: #0c0c0f;
+  --fs-panel-head: #101114;
+  --fs-panel-line: #23262d;
+}
+
+/* 画布自由图形 / 箭头层：在 #world 内，随平移缩放；只有条目可点 */
+#free-shapes-layer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: visible;
+}
+.fs-item { pointer-events: auto; cursor: move; }
+.fs-item .fs-hit { pointer-events: all; }
+.fs-item.selected { filter: drop-shadow(0 0 1px rgba(37, 99, 235, .55)); }
+.fs-sel { pointer-events: none; }
+.fs-sel [data-fs-handle] { pointer-events: all; }
+
+/* 图形 / 箭头库面板（复用 .add-drawer / .add-cat / .add-grid / .dock-item） */
+#fs-panel.fs-panel {
+  left: auto;
+  right: 24px;
+  top: 104px;
+  width: 404px;
+  height: min(660px, calc(100vh - 136px));
+  z-index: 62;
+  background: var(--fs-panel-bg, #fff);
+}
+#fs-panel .add-drawer-head {
+  background: var(--fs-panel-head, #F8FAFC);
+  border-bottom-color: var(--fs-panel-line, #E2E8F0);
+}
+#fs-panel .add-drawer-title { flex: 0 0 auto; }
+#fs-panel .add-search { flex: 1 1 auto; min-width: 0; }
+#fs-panel .add-cat-title {
+  cursor: pointer;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+#fs-panel .add-cat-title::before {
+  content: '▸';
+  font-size: 9px;
+  color: var(--faint);
+  width: 9px;
+  line-height: 1;
+}
+#fs-panel .add-cat.open .add-cat-title::before { content: '▾'; }
+#fs-panel .add-cat.collapsed .add-grid { display: none !important; }
+#fs-panel .add-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px 0;
+}
+#fs-panel .add-grid button {
+  min-height: 60px;
+  padding: 6px 2px 4px;
+  font-size: 11px;
+  border-radius: 8px;
+}
+#fs-panel .add-grid .ab-ico {
+  width: 42px;
+  height: 28px;
+  color: var(--fs-accent, #2563EB);
+}
+.fs-thumb { width: 100%; height: 100%; display: block; overflow: visible; }
+#fs-panel .add-grid button:hover .ab-ico { color: #1D4ED8; }
+html[data-theme="dark"] #fs-panel .add-grid button:hover,
+html[data-theme="black"] #fs-panel .add-grid button:hover { color: #93c5fd; }
+
+/* 选中工具栏：复用 .edge-bar 外观，纯图标线性 SVG + 悬停 tooltip（title），紧凑不挡画布 */
+#fs-bar.fs-bar {
+  z-index: 60;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 6px;
+  padding: 4px 6px;
+  max-width: min(440px, calc(100% - 16px));
+  overflow: visible;
+}
+#fs-bar .fs-g { display: inline-flex; align-items: center; gap: 4px; flex: 0 0 auto; white-space: nowrap; }
+#fs-bar .fs-g3,
+#fs-bar .fs-g4 { padding-left: 4px; border-left: 1px solid var(--border); }
+#fs-bar .fs-g4 { margin-left: 0; }
+#fs-bar .edge-btn-none { display: none; }
+#fs-bar .edge-lbl.fs-ico {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+#fs-bar .fs-ico > svg { width: 15px; height: 15px; flex: 0 0 auto; color: var(--text-2); pointer-events: none; }
+#fs-bar input[type="color"] {
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--t-field, #FCFCFD);
+  cursor: pointer;
+}
+#fs-bar input[type="number"] { width: 42px; height: 22px; padding: 0 3px; font-size: 10.5px; border-radius: 5px; text-align: left; }
+#fs-bar input#fs-sw { width: 44px; }
+#fs-bar input#fs-rot { width: 50px; flex: 0 0 auto; }
+#fs-bar .fs-rot-lbl > svg { color: var(--accent, #2563EB); }
+html[data-theme="dark"] #fs-bar .fs-rot-lbl > svg,
+html[data-theme="black"] #fs-bar .fs-rot-lbl > svg { color: #93c5fd; }
+#fs-bar input[type="checkbox"] {
+  width: 13px;
+  height: 13px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent, #2563EB);
+}
+#fs-bar .fs-check { cursor: pointer; user-select: none; }
+#fs-bar .fs-both-lbl { padding: 1px 4px 1px 3px; border-radius: 5px; }
+#fs-bar .fs-both-lbl:has(input:checked) { background: rgba(37, 99, 235, .12); }
+#fs-bar .fs-both-lbl:has(input:checked) > svg { color: var(--accent, #2563EB); }
+#fs-bar .fs-fill-lbl[hidden],
+#fs-bar .fs-both-lbl[hidden] { display: none !important; }
+#fs-bar button {
+  height: 24px;
+  padding: 0 8px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--text-2);
+  font-size: 11.5px;
+  cursor: pointer;
+}
+#fs-bar button:hover { background: var(--panel); border-color: var(--border-strong); }
+#fs-bar button.fs-ibtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  padding: 0;
+  border-radius: 6px;
+}
+#fs-bar button.fs-ibtn svg { width: 15px; height: 15px; display: block; pointer-events: none; }
+#fs-bar button.fs-ibtn.danger { color: #B91C1C; }
+#fs-bar button.fs-ibtn.danger:hover { background: #FEF2F2; border-color: #FECACA; }
+
+html[data-theme="dark"] #fs-bar,
+html[data-theme="black"] #fs-bar { background: #1c1f26; border-color: #2c323d; }
+html[data-theme="dark"] #fs-bar button,
+html[data-theme="black"] #fs-bar button { background: #232832; color: #e5e7eb; border-color: #2c323d; }
+html[data-theme="dark"] #fs-bar button:hover,
+html[data-theme="black"] #fs-bar button:hover { background: #2a303c; }
+html[data-theme="dark"] #fs-bar button.fs-ibtn.danger,
+html[data-theme="black"] #fs-bar button.fs-ibtn.danger { color: #fca5a5; }
+html[data-theme="dark"] #fs-bar button.fs-ibtn.danger:hover,
+html[data-theme="black"] #fs-bar button.fs-ibtn.danger:hover { background: #3a2328; border-color: #7f1d1d; }
+html[data-theme="dark"] #fs-bar .fs-ico > svg,
+html[data-theme="black"] #fs-bar .fs-ico > svg { color: #e5e7eb; }
+html[data-theme="dark"] #fs-bar input[type="color"],
+html[data-theme="black"] #fs-bar input[type="color"] { border-color: #3a4150; }
+html[data-theme="dark"] #fs-bar .fs-both-lbl:has(input:checked),
+html[data-theme="black"] #fs-bar .fs-both-lbl:has(input:checked) { background: rgba(96, 165, 250, .18); }
+
+/* 极小密度联动：整条工具栏及图标/输入/按钮按档位缩小（不隐藏、不裁切） */
+html:is([data-density-toolbar="compact"],[data-density-toolbar="mini"]) #fs-bar.fs-bar {
+  gap: 2px 4px;
+  padding: 3px 5px;
+  max-width: min(380px, calc(100% - 12px));
+  border-radius: 7px;
+}
+html:is([data-density-toolbar="compact"],[data-density-toolbar="mini"]) #fs-bar .fs-g { gap: 3px; }
+html:is([data-density-toolbar="compact"],[data-density-toolbar="mini"]) #fs-bar .fs-g3,
+html:is([data-density-toolbar="compact"],[data-density-toolbar="mini"]) #fs-bar .fs-g4 { padding-left: 3px; }
+html:is([data-density-toolbar="compact"],[data-density-toolbar="mini"]) #fs-bar .fs-ico > svg { width: 13px; height: 13px; }
+html:is([data-density-toolbar="compact"],[data-density-toolbar="mini"]) #fs-bar input[type="color"] { width: 20px; height: 20px; border-radius: 5px; }
+html:is([data-density-toolbar="compact"],[data-density-toolbar="mini"]) #fs-bar input[type="number"] { width: 34px; height: 20px; font-size: 10px; padding: 0 2px; }
+html:is([data-density-toolbar="compact"],[data-density-toolbar="mini"]) #fs-bar input#fs-sw { width: 36px; }
+html:is([data-density-toolbar="compact"],[data-density-toolbar="mini"]) #fs-bar input#fs-rot { width: 42px; }
+html:is([data-density-toolbar="compact"],[data-density-toolbar="mini"]) #fs-bar input[type="checkbox"] { width: 12px; height: 12px; }
+html:is([data-density-toolbar="compact"],[data-density-toolbar="mini"]) #fs-bar button.fs-ibtn { width: 21px; height: 21px; min-width: 21px; border-radius: 5px; }
+html:is([data-density-toolbar="compact"],[data-density-toolbar="mini"]) #fs-bar button.fs-ibtn svg { width: 13px; height: 13px; }
+html[data-density-toolbar="mini"] #fs-bar.fs-bar {
+  gap: 2px 3px;
+  padding: 2px 4px;
+  max-width: min(330px, calc(100% - 8px));
+}
+html[data-density-toolbar="mini"] #fs-bar .fs-g { gap: 2px; }
+html[data-density-toolbar="mini"] #fs-bar .fs-ico > svg { width: 12px; height: 12px; }
+html[data-density-toolbar="mini"] #fs-bar input[type="color"] { width: 18px; height: 18px; border-radius: 4px; }
+html[data-density-toolbar="mini"] #fs-bar input[type="number"] { width: 30px; height: 18px; font-size: 9.5px; padding: 0 2px; border-radius: 4px; }
+html[data-density-toolbar="mini"] #fs-bar input#fs-sw { width: 32px; }
+html[data-density-toolbar="mini"] #fs-bar input#fs-rot { width: 38px; }
+html[data-density-toolbar="mini"] #fs-bar input[type="checkbox"] { width: 11px; height: 11px; }
+html[data-density-toolbar="mini"] #fs-bar button.fs-ibtn { width: 19px; height: 19px; min-width: 19px; border-radius: 4px; }
+html[data-density-toolbar="mini"] #fs-bar button.fs-ibtn svg { width: 12px; height: 12px; }
+html[data-theme="dark"] #fs-panel .add-cat-title,
+html[data-theme="black"] #fs-panel .add-cat-title { color: var(--muted); }

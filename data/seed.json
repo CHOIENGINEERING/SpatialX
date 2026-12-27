@@ -1,0 +1,745 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "g_mech",
+      "name": "示例 · 交互文档"
+    },
+    {
+      "id": "g_math",
+      "name": "示例 · 数学演示"
+    },
+    {
+      "id": "g_proj",
+      "name": "示例 · 演示项目"
+    },
+    {
+      "id": "g_zone_a",
+      "kind": "zone",
+      "shape": "zone",
+      "name": "演示分区 A · 文档演示（分区示例）",
+      "x": 20,
+      "y": 800,
+      "w": 1790,
+      "h": 470
+    },
+    {
+      "id": "g_lane_b",
+      "kind": "lane",
+      "shape": "lane",
+      "name": "演示分区 B · 流程演示（泳道示例）",
+      "x": 20,
+      "y": 1310,
+      "w": 1790,
+      "h": 470
+    }
+  ],
+  "nodes": [
+    {
+      "id": "demo_quad",
+      "title": "示例：二次函数图像",
+      "map": {
+        "x": 90,
+        "y": 170,
+        "groupId": "g_mech"
+      },
+      "sources": [
+        "一元二次函数基础公式（公开教材内容）",
+        "演示用虚构算例"
+      ],
+      "status": "demo_ready",
+      "doc_blocks": [
+        {
+          "id": "b_quad_p1",
+          "type": "paragraph",
+          "text": "这是一条完全虚构的功能演示笔记：拖动 a、b、c 三个滑块，即可看到抛物线图像、顶点坐标与判别式实时变化。下面的公式、代码与表格都只用于展示交互块和公式块写法，不对应任何真实项目。"
+        },
+        {
+          "id": "b_quad_h1",
+          "type": "heading",
+          "level": 3,
+          "text": "演示公式"
+        },
+        {
+          "id": "b_quad_f1",
+          "type": "formula",
+          "latex": "y = a x^{2} + b x + c, \\qquad x_v = -\\dfrac{b}{2a}, \\qquad \\Delta = b^{2} - 4 a c"
+        },
+        {
+          "id": "b_quad_f2",
+          "type": "formula",
+          "latex": "y_v = \\dfrac{4 a c - b^{2}}{4 a}"
+        },
+        {
+          "id": "b_quad_w1",
+          "type": "widget",
+          "kind": "quadratic_curve",
+          "title": "交互演示：拖动参数查看抛物线变化",
+          "note": "虚构演示参数 · 一元二次函数 · 基础示例",
+          "params": {
+            "a": 1,
+            "b": -2,
+            "c": -3
+          }
+        },
+        {
+          "id": "b_quad_h2",
+          "type": "heading",
+          "level": 3,
+          "text": "示例代码"
+        },
+        {
+          "id": "b_quad_c1",
+          "type": "code",
+          "language": "python",
+          "collapsed": false,
+          "code": "def demo_quadratic(a, b, c):\n    \"\"\"演示用：返回顶点坐标与判别式。\"\"\"\n    disc = b * b - 4 * a * c\n    vx = -b / (2 * a)\n    vy = a * vx * vx + b * vx + c\n    return round(vx, 3), round(vy, 3), round(disc, 3)\n\nprint(demo_quadratic(1, -2, -3))  # 演示算例"
+        },
+        {
+          "id": "b_quad_h3",
+          "type": "heading",
+          "level": 3,
+          "text": "虚构算例表"
+        },
+        {
+          "id": "b_quad_t1",
+          "type": "table",
+          "headers": [
+            "演示算例",
+            "a",
+            "b",
+            "c",
+            "顶点 x_v"
+          ],
+          "rows": [
+            [
+              "算例 1",
+              "1",
+              "-2",
+              "-3",
+              "1.00"
+            ],
+            [
+              "算例 2",
+              "1",
+              "4",
+              "1",
+              "-2.00"
+            ],
+            [
+              "算例 3",
+              "-1",
+              "0",
+              "4",
+              "0.00"
+            ]
+          ]
+        },
+        {
+          "id": "b_quad_q1",
+          "type": "quote",
+          "text": "演示提示：本页公式、数值与表格均为虚构算例，仅用于展示交互滑块、公式块与表格排版，可自由修改或删除。"
+        }
+      ]
+    },
+    {
+      "id": "demo_series",
+      "title": "示例：等比数列与部分和",
+      "map": {
+        "x": 640,
+        "y": 300,
+        "groupId": "g_math"
+      },
+      "sources": [
+        "等比数列求和公式（公开教材内容）",
+        "演示用虚构算例"
+      ],
+      "status": "demo_ready",
+      "doc_blocks": [
+        {
+          "id": "b_ser_p1",
+          "type": "paragraph",
+          "text": "这是一条完全虚构的功能演示笔记：拖动公比 r 与项数 n，即可看到等比数列前 n 项部分和逐项逼近极限值。公式、代码与引用仅用于展示交互块与公式块写法，不对应任何真实项目。"
+        },
+        {
+          "id": "b_ser_h1",
+          "type": "heading",
+          "level": 3,
+          "text": "演示公式"
+        },
+        {
+          "id": "b_ser_f1",
+          "type": "formula",
+          "latex": "S_n = \\sum_{k=0}^{n-1} r^{k} = \\dfrac{1 - r^{n}}{1 - r}, \\qquad |r| < 1"
+        },
+        {
+          "id": "b_ser_f2",
+          "type": "formula",
+          "latex": "S_{\\infty} = \\lim_{n \\to \\infty} S_n = \\dfrac{1}{1 - r}"
+        },
+        {
+          "id": "b_ser_w1",
+          "type": "widget",
+          "kind": "series_sum",
+          "title": "交互演示：拖动参数查看部分和收敛",
+          "note": "虚构演示参数 · 等比数列 · 基础示例",
+          "params": {
+            "r": 0.5,
+            "n": 12
+          }
+        },
+        {
+          "id": "b_ser_h2",
+          "type": "heading",
+          "level": 3,
+          "text": "示例代码"
+        },
+        {
+          "id": "b_ser_c1",
+          "type": "code",
+          "language": "python",
+          "collapsed": false,
+          "code": "def demo_partial_sum(r, n):\n    \"\"\"演示用：等比数列前 n 项部分和（首项为 1）。\"\"\"\n    total = 0.0\n    term = 1.0\n    for _ in range(int(n)):\n        total += term\n        term *= r\n    return total\n\nprint(round(demo_partial_sum(0.5, 12), 5))  # 演示算例"
+        },
+        {
+          "id": "b_ser_h3",
+          "type": "heading",
+          "level": 3,
+          "text": "虚构算例表"
+        },
+        {
+          "id": "b_ser_t1",
+          "type": "table",
+          "headers": [
+            "演示算例",
+            "公比 r",
+            "项数 n",
+            "部分和 S_n"
+          ],
+          "rows": [
+            [
+              "算例 1",
+              "0.50",
+              "12",
+              "1.99976"
+            ],
+            [
+              "算例 2",
+              "0.25",
+              "20",
+              "1.33333"
+            ],
+            [
+              "算例 3",
+              "-0.50",
+              "11",
+              "0.66667"
+            ]
+          ]
+        },
+        {
+          "id": "b_ser_q1",
+          "type": "quote",
+          "text": "演示提示：本页公式、数值与引用均为虚构算例，仅用于展示交互滑块、公式块与排版，可自由修改或删除。"
+        }
+      ]
+    },
+    {
+      "id": "demo_project",
+      "title": "演示：虚构整理计划（Demo）",
+      "status": "project",
+      "map": {
+        "x": 90,
+        "y": 470,
+        "groupId": "g_proj"
+      },
+      "sources": [
+        "演示用虚构数据"
+      ],
+      "doc_blocks": [
+        {
+          "id": "b_proj_h1",
+          "type": "heading",
+          "level": 3,
+          "text": "演示目标"
+        },
+        {
+          "id": "b_proj_p1",
+          "type": "paragraph",
+          "text": "这是一条完全虚构的演示项目笔记，用来展示项目类节点、里程碑表格与引用的排版方式，不对应任何真实项目、计划或工作内容。"
+        },
+        {
+          "id": "b_proj_h2",
+          "type": "heading",
+          "level": 3,
+          "text": "虚构里程碑"
+        },
+        {
+          "id": "b_proj_t1",
+          "type": "table",
+          "headers": [
+            "阶段",
+            "虚构交付物",
+            "状态"
+          ],
+          "rows": [
+            [
+              "D1 示例笔记",
+              "交互文档示例",
+              "已完成（演示）"
+            ],
+            [
+              "D2 示例流程",
+              "两条演示路线",
+              "已完成（演示）"
+            ],
+            [
+              "D3 演示导出",
+              "干净演示包",
+              "进行中（演示）"
+            ],
+            [
+              "D4 虚构收尾",
+              "清理演示数据",
+              "待开始（演示）"
+            ]
+          ]
+        },
+        {
+          "id": "b_proj_h3",
+          "type": "heading",
+          "level": 3,
+          "text": "演示提示"
+        },
+        {
+          "id": "b_proj_q1",
+          "type": "quote",
+          "text": "本页所有名称、阶段与结论均为虚构演示内容，可自由修改或删除。"
+        }
+      ]
+    },
+    {
+      "id": "da_start",
+      "title": "新建一条示例笔记",
+      "summary": "在演示目录里新建笔记节点",
+      "map": {
+        "x": 60,
+        "y": 900,
+        "flowType": "start",
+        "shape": "capsule"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "da_model",
+      "title": "填入虚构演示内容",
+      "summary": "标题、段落与引用均可自由修改",
+      "map": {
+        "x": 420,
+        "y": 896,
+        "flowType": "process"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "da_decision",
+      "title": "需要公式块吗？",
+      "summary": "演示判断节点形状",
+      "map": {
+        "x": 800,
+        "y": 880,
+        "flowType": "decision",
+        "shape": "diamond"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "da_pass",
+      "title": "添加公式与交互块",
+      "summary": "演示公式块与滑块联动",
+      "map": {
+        "x": 1180,
+        "y": 820,
+        "flowType": "process"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "da_resize",
+      "title": "改为纯文本示例",
+      "summary": "演示另一条分支",
+      "map": {
+        "x": 1180,
+        "y": 990,
+        "flowType": "process"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "da_end",
+      "title": "保存到演示文件树",
+      "summary": "演示结束节点",
+      "map": {
+        "x": 1560,
+        "y": 896,
+        "flowType": "end",
+        "shape": "capsule"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "da_note",
+      "title": "所有内容均为虚构演示",
+      "summary": "演示注释节点",
+      "map": {
+        "x": 800,
+        "y": 1120,
+        "flowType": "note",
+        "shape": "note"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "db_start",
+      "title": "新建 Flow 标签页",
+      "summary": "演示流程图入口",
+      "map": {
+        "x": 60,
+        "y": 1400,
+        "flowType": "start",
+        "shape": "capsule"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "db_mesh",
+      "title": "拖入过程节点",
+      "summary": "演示节点形状与配色",
+      "map": {
+        "x": 420,
+        "y": 1396,
+        "flowType": "process",
+        "shape": "round"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "db_decision",
+      "title": "需要分支判断吗？",
+      "summary": "演示判断节点",
+      "map": {
+        "x": 800,
+        "y": 1380,
+        "flowType": "decision",
+        "shape": "diamond"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "db_refine",
+      "title": "补一个判断节点",
+      "summary": "演示分支连线",
+      "map": {
+        "x": 1180,
+        "y": 1490,
+        "flowType": "subprocess",
+        "shape": "document"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "db_end",
+      "title": "打开聚类知识图谱",
+      "summary": "演示流程结束",
+      "map": {
+        "x": 1560,
+        "y": 1396,
+        "flowType": "end",
+        "shape": "capsule"
+      },
+      "doc_blocks": [],
+      "sources": []
+    },
+    {
+      "id": "db_note",
+      "title": "分组只是演示配色",
+      "summary": "演示注释",
+      "map": {
+        "x": 800,
+        "y": 1610,
+        "flowType": "note",
+        "shape": "note"
+      },
+      "doc_blocks": [],
+      "sources": []
+    }
+  ],
+  "links": [
+    {
+      "id": "l_quad_series",
+      "from": "demo_quad",
+      "to": "demo_series",
+      "label": "示例链接：文档 → 模型"
+    },
+    {
+      "id": "da_1",
+      "from": "da_start",
+      "to": "da_model",
+      "label": "",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "da_2",
+      "from": "da_model",
+      "to": "da_decision",
+      "label": "",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "da_3",
+      "from": "da_decision",
+      "to": "da_pass",
+      "label": "是",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "da_4",
+      "from": "da_pass",
+      "to": "da_end",
+      "label": "",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "da_5",
+      "from": "da_decision",
+      "to": "da_resize",
+      "label": "否",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "da_6",
+      "from": "da_resize",
+      "to": "da_model",
+      "label": "修改",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "da_7",
+      "from": "da_decision",
+      "to": "da_note",
+      "label": "",
+      "kind": "assoc",
+      "route": "curve",
+      "arrow": "end"
+    },
+    {
+      "id": "db_1",
+      "from": "db_start",
+      "to": "db_mesh",
+      "label": "",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "db_2",
+      "from": "db_mesh",
+      "to": "db_decision",
+      "label": "",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "db_3",
+      "from": "db_decision",
+      "to": "db_end",
+      "label": "是",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "db_4",
+      "from": "db_decision",
+      "to": "db_refine",
+      "label": "否",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "db_5",
+      "from": "db_refine",
+      "to": "db_mesh",
+      "label": "补节点",
+      "kind": "flow",
+      "route": "ortho",
+      "arrow": "end"
+    },
+    {
+      "id": "db_6",
+      "from": "db_decision",
+      "to": "db_note",
+      "label": "",
+      "kind": "assoc",
+      "route": "curve",
+      "arrow": "end"
+    }
+  ],
+  "assets": {},
+  "vault": {
+    "version": 1,
+    "expanded": {
+      "fld_notes": true,
+      "fld_notes_mech": true,
+      "fld_projects": true,
+      "fld_flows": true
+    },
+    "items": [
+      {
+        "id": "fld_notes",
+        "kind": "folder",
+        "name": "示例笔记",
+        "parentId": null
+      },
+      {
+        "id": "fld_notes_mech",
+        "kind": "folder",
+        "name": "交互演示",
+        "parentId": "fld_notes"
+      },
+      {
+        "id": "it_quad",
+        "kind": "note",
+        "name": "示例：二次函数图像",
+        "parentId": "fld_notes_mech",
+        "nodeId": "demo_quad"
+      },
+      {
+        "id": "it_series",
+        "kind": "note",
+        "name": "示例：等比数列与部分和",
+        "parentId": "fld_notes",
+        "nodeId": "demo_series"
+      },
+      {
+        "id": "fld_projects",
+        "kind": "folder",
+        "name": "演示项目",
+        "parentId": null
+      },
+      {
+        "id": "it_proj",
+        "kind": "project",
+        "name": "演示：虚构整理计划（Demo）",
+        "parentId": "fld_projects",
+        "nodeId": "demo_project"
+      },
+      {
+        "id": "fld_flows",
+        "kind": "folder",
+        "name": "示例流程",
+        "parentId": null
+      },
+      {
+        "id": "it_flow_main",
+        "kind": "flow",
+        "name": "演示：知识库整理主流程",
+        "parentId": "fld_flows",
+        "nodeIds": [
+          "demo_quad",
+          "demo_series",
+          "demo_project"
+        ],
+        "linkIds": [
+          "l_quad_series"
+        ],
+        "summary": "虚构演示主流程：在画布中查看示例文档、数学演示与演示项目节点，并体验一条示例连线。",
+        "mode": "map"
+      },
+      {
+        "id": "flow_scheme_a",
+        "kind": "flow",
+        "parentId": "fld_flows",
+        "name": "演示路线 A（文档演示）",
+        "mode": "flow",
+        "topicId": "topic_demo_a",
+        "topicName": "文档演示路线",
+        "schemeLabel": "A",
+        "nodeIds": [
+          "da_start",
+          "da_model",
+          "da_decision",
+          "da_pass",
+          "da_resize",
+          "da_end",
+          "da_note"
+        ],
+        "linkIds": [
+          "da_1",
+          "da_2",
+          "da_3",
+          "da_4",
+          "da_5",
+          "da_6",
+          "da_7"
+        ],
+        "summary": "虚构演示路线 A：新建示例笔记 → 填入虚构内容 → 判断是否需要公式块 → 分支处理 → 保存到演示文件树。"
+      },
+      {
+        "id": "flow_scheme_b",
+        "kind": "flow",
+        "parentId": "fld_flows",
+        "name": "演示路线 B（流程演示）",
+        "mode": "flow",
+        "topicId": "topic_demo_b",
+        "topicName": "流程演示路线",
+        "schemeLabel": "B",
+        "nodeIds": [
+          "db_start",
+          "db_mesh",
+          "db_decision",
+          "db_refine",
+          "db_end",
+          "db_note"
+        ],
+        "linkIds": [
+          "db_1",
+          "db_2",
+          "db_3",
+          "db_4",
+          "db_5",
+          "db_6"
+        ],
+        "summary": "虚构演示路线 B：新建 Flow 标签页 → 拖入过程节点 → 判断是否需要分支 → 补判断节点 → 打开聚类知识图谱。"
+      }
+    ]
+  },
+  "settings": {
+    "canvasMode": "flow"
+  }
+}
