@@ -6,16 +6,6 @@
 
 <p align="center"><b>Local-first engineering knowledge canvas &amp; visual notes workbench</b></p>
 
-<p align="center">
-  <kbd><b>v1.0.0</b></kbd>
-  &nbsp;
-  <kbd><b>MIT License</b></kbd>
-  &nbsp;
-  <kbd><b>Windows / PC + PWA</b></kbd>
-  &nbsp;
-  <kbd><b>Zero npm deps</b></kbd>
-  &nbsp;
-  <kbd><b>Offline · No Cloud API</b></kbd>
 </p>
 [![Download](https://img.shields.io/badge/Download-SpatialX--v1.0.0.zip-2ea44f?style=for-the-badge&logo=github)](https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip)
 [![Download Page](https://img.shields.io/badge/Download_Page-GitHub_Pages-0969da?style=for-the-badge&logo=googlechrome)](https://choiengineering.github.io/spatialx-web/)
