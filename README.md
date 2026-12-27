@@ -19,15 +19,19 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip"><b>⬇ Download SpatialX-v1.0.0.zip</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://choiengineering.github.io/spatialx-web/"><b>🌐 Download Page</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://github.com/CHOIENGINEERING"><b>🐙 Follow on GitHub</b></a>
-  &nbsp;·&nbsp;
-  <a href="https://www.youtube.com/@YOUR_YOUTUBE_HANDLE"><b>▶️ YouTube</b></a>
+  <a href="https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip">
+    <img src="https://img.shields.io/badge/Download-SpatialX--v1.0.0.zip-2ea44f?style=for-the-badge&logo=github&logoColor=white" alt="Download">
+  </a>
+  <a href="https://choiengineering.github.io/spatialx-web/">
+    <img src="https://img.shields.io/badge/Download_Page-GitHub_Pages-0969da?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Download Page">
+  </a>
+  <a href="https://github.com/CHOIENGINEERING">
+    <img src="https://img.shields.io/badge/Follow-CHOIENGINEERING-181717?style=for-the-badge&logo=github&logoColor=white" alt="Follow on GitHub">
+  </a>
+  <a href="https://www.youtube.com/@YOUR_YOUTUBE_HANDLE">
+    <img src="https://img.shields.io/badge/YouTube-Subscribe-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube">
+  </a>
 </p>
-
 ---
 
 ## Preview
