@@ -1,40 +1,25 @@
-<p align="center">
-  <img src="assets/icons/icon-192.png" alt="SpatialX" width="96" height="96">
-</p>
+<div align="center">
 
-<h1 align="center">SpatialX</h1>
+<img src="assets/icons/icon-192.png" alt="SpatialX" width="120">
 
-<p align="center"><b>Local-first engineering knowledge canvas &amp; visual notes workbench</b></p>
+# SpatialX
 
-<p align="center">
-  <kbd><b>v1.0.0</b></kbd>
-  &nbsp;
-  <kbd><b>MIT License</b></kbd>
-  &nbsp;
-  <kbd><b>Windows / PC + PWA</b></kbd>
-  &nbsp;
-  <kbd><b>Zero npm deps</b></kbd>
-  &nbsp;
-  <kbd><b>Offline · No Cloud API</b></kbd>
-</p>
+**Local-first engineering knowledge canvas & visual notes workbench**
 
-<p align="center">
-  <a href="https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip">
-    <img alt="Download" height="40" src="https://img.shields.io/badge/Download-v1.0.0-2ea44f?style=for-the-badge&logo=github&logoColor=white">
-  </a>
-  &nbsp;
-  <a href="https://choiengineering.github.io/spatialx-web/">
-    <img alt="Download Page" height="40" src="https://img.shields.io/badge/Website-GitHub_Pages-0969da?style=for-the-badge&logo=github&logoColor=white">
-  </a>
-  &nbsp;
-  <a href="https://github.com/CHOIENGINEERING">
-    <img alt="Follow on GitHub" height="40" src="https://img.shields.io/badge/Follow-CHOIENGINEERING-181717?style=for-the-badge&logo=github&logoColor=white">
-  </a>
-  &nbsp;
-  <a href="https://www.youtube.com/@choieng123">
-    <img alt="YouTube" height="40" src="https://img.shields.io/badge/YouTube-Subscribe-FF0000?style=for-the-badge&logo=youtube&logoColor=white">
-  </a>
-</p>
+v1.0 · Free & Open Source (MIT) · Offline · Zero Built-in API
+
+<a href="https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip"><img alt="Download SpatialX" src="https://img.shields.io/badge/Download%20SpatialX-2ea44f?style=for-the-badge&logo=github&logoColor=white" height="40"></a>
+<a href="https://choiengineering.github.io/spatialx-web/"><img alt="Download Page" src="https://img.shields.io/badge/Download%20Page-0969da?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
+<a href="https://github.com/CHOIENGINEERING"><img alt="Follow on GitHub" src="https://img.shields.io/badge/Follow%20on%20GitHub-181717?style=for-the-badge&logo=github&logoColor=white" height="40"></a>
+<a href="https://www.youtube.com/@choieng123"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" height="40"></a>
+
+<br />
+
+<img src="https://github.com/user-attachments/assets/f5e33906-3aa3-4cff-89fc-8fde7a28e5e0" alt="SpatialX preview" width="1000" />
+
+<sub>Infinite canvas · Flow diagrams · Word-like docs · KaTeX math · Parameter sliders · Function graphs · 2D/3D knowledge graph · Local-first PWA</sub>
+
+</div>
 ## Preview
 
 <p align="center">
