@@ -14,13 +14,6 @@ v1.0 · Free & Open Source (MIT) · Offline · Zero Built-in API
 
 </div>
 
-<br />
-
-<img src="https://github.com/user-attachments/assets/f5e33906-3aa3-4cff-89fc-8fde7a28e5e0" alt="SpatialX preview" width="1000" />
-
-<sub>Infinite canvas · Flow diagrams · Word-like docs · KaTeX math · Parameter sliders · Function graphs · 2D/3D knowledge graph · Local-first PWA</sub>
-
-</div>
 ## Preview
 
 <p align="center">
