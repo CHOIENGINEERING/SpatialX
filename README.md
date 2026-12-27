@@ -16,7 +16,7 @@ v1.0 · Free & Open Source (MIT) · Offline · Zero Built-in API
 
 ## Promo Video
 
-▶ **[Watch the 90-second SpatialX promo](https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/spatialx_promo_v2_en_90s.mp4)**
+https://github.com/user-attachments/assets/3b5d535a-9c01-43aa-9bc2-b71133863c33
 
 *90-second English overview: infinite canvas, Flow diagrams, Word-like documents, KaTeX math, parameter sliders, function graphs, 2D/3D knowledge graph, and local-first PWA.*
 
