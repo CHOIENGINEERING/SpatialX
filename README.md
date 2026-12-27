@@ -6,12 +6,35 @@
 
 <p align="center"><b>Local-first engineering knowledge canvas &amp; visual notes workbench</b></p>
 
+<p align="center">
+  <kbd><b>v1.0.0</b></kbd>
+  &nbsp;
+  <kbd><b>MIT License</b></kbd>
+  &nbsp;
+  <kbd><b>Windows / PC + PWA</b></kbd>
+  &nbsp;
+  <kbd><b>Zero npm deps</b></kbd>
+  &nbsp;
+  <kbd><b>Offline · No Cloud API</b></kbd>
 </p>
-[![Download](https://img.shields.io/badge/Download-SpatialX--v1.0.0.zip-2ea44f?style=for-the-badge&logo=github)](https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip)
-[![Download Page](https://img.shields.io/badge/Download_Page-GitHub_Pages-0969da?style=for-the-badge&logo=googlechrome)](https://choiengineering.github.io/spatialx-web/)
-[![Follow on GitHub](https://img.shields.io/badge/Follow-CHOIENGINEERING-181717?style=for-the-badge&logo=github)](https://github.com/CHOIENGINEERING)
-[![YouTube](https://img.shields.io/badge/YouTube-Subscribe-FF0000?style=for-the-badge&logo=youtube)](https://www.youtube.com/@choing1223)
 
+<p align="center">
+  <a href="https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip">
+    <img alt="Download" height="40" src="https://img.shields.io/badge/Download-v1.0.0-2ea44f?style=for-the-badge&logo=github&logoColor=white">
+  </a>
+  &nbsp;
+  <a href="https://choiengineering.github.io/spatialx-web/">
+    <img alt="Download Page" height="40" src="https://img.shields.io/badge/Website-GitHub_Pages-0969da?style=for-the-badge&logo=github&logoColor=white">
+  </a>
+  &nbsp;
+  <a href="https://github.com/CHOIENGINEERING">
+    <img alt="Follow on GitHub" height="40" src="https://img.shields.io/badge/Follow-CHOIENGINEERING-181717?style=for-the-badge&logo=github&logoColor=white">
+  </a>
+  &nbsp;
+  <a href="https://www.youtube.com/@choieng123">
+    <img alt="YouTube" height="40" src="https://img.shields.io/badge/YouTube-Subscribe-FF0000?style=for-the-badge&logo=youtube&logoColor=white">
+  </a>
+</p>
 ## Preview
 
 <p align="center">
