@@ -28,7 +28,7 @@
   <a href="https://github.com/CHOIENGINEERING">
     <img src="https://img.shields.io/badge/Follow-CHOIENGINEERING-181717?style=for-the-badge&logo=github&logoColor=white" alt="Follow on GitHub">
   </a>
-  <a href="https://www.youtube.com/@YOUR_YOUTUBE_HANDLE">
+  <a href="https://www.youtube.com/@choing1223">
     <img src="https://img.shields.io/badge/YouTube-Subscribe-FF0000?style=for-the-badge&logo=youtube&logoColor=white" alt="YouTube">
   </a>
 </p>
