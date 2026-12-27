@@ -8,10 +8,11 @@
 
 v1.0 · Free & Open Source (MIT) · Offline · Zero Built-in API
 
-<a href="https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip"><img alt="Download SpatialX" src="https://img.shields.io/badge/Download%20SpatialX-2ea44f?style=for-the-badge&logo=github&logoColor=white" height="40"></a>
-<a href="https://choiengineering.github.io/spatialx-web/"><img alt="Download Page" src="https://img.shields.io/badge/Download%20Page-0969da?style=for-the-badge&logo=googlechrome&logoColor=white" height="40"></a>
+<a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-f4c430?style=for-the-badge" height="40"></a>
 <a href="https://github.com/CHOIENGINEERING"><img alt="Follow on GitHub" src="https://img.shields.io/badge/Follow%20on%20GitHub-181717?style=for-the-badge&logo=github&logoColor=white" height="40"></a>
-<a href="https://www.youtube.com/@choieng123"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" height="40"></a>
+<a href="https://www.youtube.com/@choing1223"><img alt="YouTube" src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&logo=youtube&logoColor=white" height="40"></a>
+
+</div>
 
 <br />
 
