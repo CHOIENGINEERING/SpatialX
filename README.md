@@ -20,6 +20,10 @@
 
 *SpatialX in English: rich notes + KaTeX formulas + formula library + quick pie menu. Local-first, offline, no cloud API.*
 
+<img width="1908" height="895" alt="image" src="https://github.com/user-attachments/assets/57230711-90c9-43f5-adbc-d3517e23a69c" />
+
+*Flow canvas preview: a custom colored flowchart with varied node shapes, labeled links (solid / dashed / curved), and the quick pie menu — fully customizable, or keep the default style.*
+
 ---
 
 ## Download SpatialX v1.0.0
