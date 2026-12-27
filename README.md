@@ -8,6 +8,36 @@
 
 <p align="center">v1.0 · Free &amp; Open Source (MIT) · Offline · Zero Built-in API</p>
 
+<p align="center">
+  <img src="assets/icons/icon-192.png" alt="SpatialX" width="96" height="96">
+</p>
+
+<h1 align="center">SpatialX</h1>
+
+<p align="center"><b>Local-first engineering knowledge canvas &amp; visual notes workbench</b></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/version-v1.0.0-blue?style=for-the-badge" alt="Version">
+  <img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" alt="License">
+  <img src="https://img.shields.io/badge/platform-Windows%20%2F%20PC%20%2B%20PWA-lightgrey?style=for-the-badge" alt="Platform">
+  <img src="https://img.shields.io/badge/runtime-Zero%20npm%20deps-brightgreen?style=for-the-badge" alt="Zero npm deps">
+  <img src="https://img.shields.io/badge/network-Offline%20%2F%20No%20API-orange?style=for-the-badge" alt="Offline">
+</p>
+
+<p align="center">
+  <a href="https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip">
+    <img src="https://img.shields.io/badge/⬇_Download-v1.0.0.zip-2ea44f?style=for-the-badge&logo=github" alt="Download">
+  </a>
+  <a href="https://choiengineering.github.io/spatialx-web/">
+    <img src="https://img.shields.io/badge/Website-Download_Page-blue?style=for-the-badge" alt="Website">
+  </a>
+  <a href="https://github.com/CHOIENGINEERING">
+    <img src="https://img.shields.io/badge/GitHub-Follow_CHOIENGINEERING-181717?style=for-the-badge&logo=github" alt="Follow on GitHub">
+  </a>
+  <a href="https://www.youtube.com/@YOUR_YOUTUBE_HANDLE">
+    <img src="https://img.shields.io/badge/YouTube-Subscribe-FF0000?style=for-the-badge&logo=youtube" alt="YouTube">
+  </a>
+</p>
 ---
 
 ## Preview
