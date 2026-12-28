@@ -46,7 +46,9 @@ https://github.com/user-attachments/assets/3b5d535a-9c01-43aa-9bc2-b71133863c33
 |---|---|
 | **Primary · Windows desktop installer (.exe)** | <https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-Setup-1.0.1.exe> |
 | Windows portable (single .exe, no installation) | <https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-Portable-1.0.1.exe> |
-| macOS installer (.dmg, Intel + Apple Silicon) | **Build in progress** — must be built/signed on a Mac or with GitHub Actions; not published yet |
+| **macOS desktop installer — Apple Silicon (arm64) `.dmg`** | <https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-1.0.1-mac-arm64.dmg> |
+| **macOS desktop installer — Intel (x64) `.dmg`** | <https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-1.0.1-mac-x64.dmg> |
+| macOS ZIP backup (arm64 / x64, unsigned) | <https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-1.0.1-mac-arm64.zip> · <https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-1.0.1-mac-x64.zip> |
 | Backup · Source ZIP (manual `node server.js` / `run.bat`) | <https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-v1.0.1.zip> |
 | Download page (GitHub Pages) | <https://choiengineering.github.io/spatialx-web/> |
 | GitHub Release page | <https://github.com/CHOIENGINEERING/SpatialX/releases/tag/v1.0.1> |
@@ -59,7 +61,11 @@ https://github.com/user-attachments/assets/3b5d535a-9c01-43aa-9bc2-b71133863c33
 3. Data is stored in `%APPDATA%\SpatialX`: first launch loads the clean demo seed, and your edits are saved to `data\state.json` there.
 
 Portable alternative: `SpatialX-Portable-1.0.1.exe` — a single executable, no installation needed.
-macOS: the `.dmg` build config is ready (Electron Builder + macOS CI workflow), but the package has not been produced yet and requires macOS or GitHub Actions to build/sign.
+### macOS desktop install (Apple Silicon + Intel)
+
+1. Pick the build for your Mac: `SpatialX-1.0.1-mac-arm64.dmg` (Apple Silicon: M1/M2/M3/M4) or `SpatialX-1.0.1-mac-x64.dmg` (Intel). Open the `.dmg` and drag **SpatialX** into **Applications**.
+2. **The macOS build is NOT code-signed and NOT notarized** (no Apple Developer ID). On first launch macOS Gatekeeper will block it: right-click (or Control-click) **SpatialX.app → Open → Open**, or go to **System Settings → Privacy & Security → Open Anyway**. You only need to do this once.
+3. Data is stored in `~/Library/Application Support/SpatialX` (`data/state.json`); the bundled app contains only the clean public demo seed.
 
 ### Let an AI Agent Download & Start It
 
@@ -111,7 +117,7 @@ Built for engineering notes, study materials, project planning, derivations, and
 |---|---|
 | Version | v1.0.1 (Free & Open Source, MIT License) |
 | Languages | Chinese / English (switch in Settings) |
-| Platform | Windows desktop installer / portable `.exe` (recommended); macOS `.dmg` build in progress; source ZIP + `node server.js` / PWA as backup |
+| Platform | Windows desktop installer / portable `.exe` (recommended); macOS `.dmg` (Apple Silicon + Intel, unsigned — right-click → Open on first launch); source ZIP + `node server.js` / PWA as backup |
 | Mobile | Android / iOS are **roadmap only**; not included in v1.0 |
 | Network & API | Fully local; **no built-in or required API**; no data upload, no telemetry |
 

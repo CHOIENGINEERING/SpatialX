@@ -1,0 +1,98 @@
+{
+  "name": "spatialx-desktop",
+  "productName": "SpatialX",
+  "version": "1.0.1",
+  "description": "SpatialX desktop app (Electron shell around the local SpatialX server)",
+  "main": "main.js",
+  "author": "SpatialX",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "export-app": "node scripts/export-app.js",
+    "dist:win": "node scripts/export-app.js && electron-builder --win nsis portable",
+    "dist:mac": "node scripts/export-app.js && node scripts/verify-runtime.js && electron-builder --mac dmg zip",
+    "verify-runtime": "node scripts/verify-runtime.js"
+  },
+  "devDependencies": {
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.spatialx.app",
+    "productName": "SpatialX",
+    "asar": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "runtime/**/*",
+      "!runtime/EXPORT_REPORT.md",
+      "!runtime/PUBLIC_PACKAGE_MANIFEST.md",
+      "!runtime/run.bat",
+      "!runtime/data/state.json",
+      "!runtime/assets/uploads/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "SpatialX",
+      "uninstallDisplayName": "SpatialX",
+      "artifactName": "SpatialX-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "SpatialX-Portable-${version}.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.png",
+      "artifactName": "SpatialX-${version}-mac-${arch}.${ext}",
+      "hardenedRuntime": true,
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist"
+    },
+    "dmg": {
+      "artifactName": "SpatialX-${version}-mac-${arch}.${ext}"
+    }
+  }
+}
