@@ -11,7 +11,7 @@
     "start": "electron .",
     "export-app": "node scripts/export-app.js",
     "dist:win": "node scripts/export-app.js && electron-builder --win nsis portable",
-    "dist:mac": "node scripts/export-app.js && node scripts/verify-runtime.js && electron-builder --mac dmg zip",
+    "dist:mac": "node scripts/export-app.js && node scripts/verify-runtime.js && electron-builder --mac dmg zip --x64 --arm64",
     "verify-runtime": "node scripts/verify-runtime.js"
   },
   "devDependencies": {
