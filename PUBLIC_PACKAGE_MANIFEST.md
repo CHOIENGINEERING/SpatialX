@@ -1,15 +1,15 @@
 # SpatialX v1.0 公开包目录清单
 
-- 导出时间：2026-12-27T19:49:09.666Z
+- 导出时间：2026-12-28T07:43:08.656Z
 - 文件总数：160（含本清单 PUBLIC_PACKAGE_MANIFEST.md 与 EXPORT_REPORT.md；下表与明细列出其余 158 个公开文件）
-- 总大小：4.96 MB（5200938 bytes）
+- 总大小：4.97 MB（5206769 bytes）
 - 说明：本清单由 `export_public.js` 自动生成，列出公开包内全部文件与大小。
 
 ## 按顶层目录统计
 
 | 目录 | 文件数 | 大小 |
 |---|---:|---:|
-| (root) | 12 | 275.0 KB |
+| (root) | 12 | 280.6 KB |
 | assets/ | 5 | 41.1 KB |
 | css/ | 29 | 408.0 KB |
 | data/ | 1 | 17.8 KB |
@@ -106,10 +106,10 @@
 | LICENSE | 1.0 KB (1065 B) |
 | manifest.webmanifest | 956 B (956 B) |
 | package.json | 449 B (449 B) |
-| README.md | 13.7 KB (14010 B) |
+| README.md | 17.3 KB (17726 B) |
 | run.bat | 187 B (187 B) |
 | server.js | 11.1 KB (11387 B) |
-| START.md | 4.4 KB (4533 B) |
+| START.md | 6.5 KB (6648 B) |
 | styles.css | 143.8 KB (147241 B) |
 | sw.js | 11.2 KB (11440 B) |
 | vendor/highlight/github.min.css | 1.3 KB (1309 B) |

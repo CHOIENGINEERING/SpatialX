@@ -36,44 +36,60 @@ https://github.com/user-attachments/assets/3b5d535a-9c01-43aa-9bc2-b71133863c33
 
 ---
 
-## Download SpatialX v1.0.0
+## Download SpatialX v1.0.1
 
-> **Direct link download — no need to dig through Releases / Assets.**
+> **Windows desktop installer — download, double-click, done. No Node.js, no run.bat, no terminal.**
 
-[**⬇ Download SpatialX-v1.0.0.zip (approx. 1.94 MB)**](https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip)
+[**⬇ Download SpatialX-Setup-1.0.1.exe (Windows installer, approx. 80 MB)**](https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-Setup-1.0.1.exe)
 
 | Entry | Link |
 |---|---|
-| **Primary · ZIP direct link** (direct download) | <https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip> |
+| **Primary · Windows desktop installer (.exe)** | <https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-Setup-1.0.1.exe> |
+| Windows portable (single .exe, no installation) | <https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-Portable-1.0.1.exe> |
+| macOS installer (.dmg, Intel + Apple Silicon) | **Build in progress** — must be built/signed on a Mac or with GitHub Actions; not published yet |
+| Backup · Source ZIP (manual `node server.js` / `run.bat`) | <https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-v1.0.1.zip> |
 | Download page (GitHub Pages) | <https://choiengineering.github.io/spatialx-web/> |
-| Backup · GitHub Release page | <https://github.com/CHOIENGINEERING/SpatialX/releases/tag/v1.0.0> |
+| GitHub Release page | <https://github.com/CHOIENGINEERING/SpatialX/releases/tag/v1.0.1> |
 | Repository · Docs & Source | <https://github.com/CHOIENGINEERING/SpatialX> |
+
+### Windows desktop install (recommended)
+
+1. Download `SpatialX-Setup-1.0.1.exe` and double-click it. Pick an install folder (default per-user install, shortcuts created).
+2. Launch SpatialX from the Start Menu / desktop. The app starts its own local server on `127.0.0.1` (random free port) and opens the SpatialX window directly. Closing the window stops the server automatically.
+3. Data is stored in `%APPDATA%\SpatialX`: first launch loads the clean demo seed, and your edits are saved to `data\state.json` there.
+
+Portable alternative: `SpatialX-Portable-1.0.1.exe` — a single executable, no installation needed.
+macOS: the `.dmg` build config is ready (Electron Builder + macOS CI workflow), but the package has not been produced yet and requires macOS or GitHub Actions to build/sign.
 
 ### Let an AI Agent Download & Start It
 
-Copy the block below into an AI Agent that can run commands (Hermes / Claude Code / Codex / Cursor, etc.). It will download, extract, and start SpatialX automatically:
+Copy the block below into an AI Agent that can run commands (Hermes / Claude Code / Codex / Cursor, etc.). It will download and start SpatialX automatically — the desktop installer is the default, or choose the source ZIP if Node.js is available:
 
 ```bat
-:: SpatialX v1.0.0 one-click download & start (Windows, Node.js >= 18, zero npm runtime deps)
-:: 1) Direct ZIP download (no need to browse GitHub Assets)
-curl -L -o "%USERPROFILE%\Downloads\SpatialX-v1.0.0.zip" "https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip"
-:: 2) Extract to get SpatialX\
-powershell -NoProfile -Command "Expand-Archive -Force -Path \"%USERPROFILE%\Downloads\SpatialX-v1.0.0.zip\" -DestinationPath \"%USERPROFILE%\SpatialX-root\""
-:: 3) Enter SpatialX\ and start
-cd /d %USERPROFILE%\SpatialX-root\SpatialX && node server.js
-:: 4) Open http://localhost:8000 in your browser
+:: SpatialX v1.0.1 — Option A (default): Windows desktop installer, no Node.js / no terminal needed
+curl -L -o "%USERPROFILE%\Downloads\SpatialX-Setup-1.0.1.exe" "https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-Setup-1.0.1.exe"
+%USERPROFILE%\Downloads\SpatialX-Setup-1.0.1.exe
+:: Option B (backup): source ZIP manual mode (Windows, Node.js >= 18, zero npm runtime deps)
+:: curl -L -o "%USERPROFILE%\Downloads\SpatialX-v1.0.1.zip" "https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-v1.0.1.zip"
+:: powershell -NoProfile -Command "Expand-Archive -Force -Path \"%USERPROFILE%\Downloads\SpatialX-v1.0.1.zip\" -DestinationPath \"%USERPROFILE%\SpatialX-root\""
+:: cd /d %USERPROFILE%\SpatialX-root\SpatialX && node server.js
+:: then open http://localhost:8000
 ```
 
 Or copy this instruction directly to an AI Agent:
 
 ```text
-Install and start SpatialX v1.0.0 (Windows, Node.js >= 18, zero npm runtime deps):
-1. Download the ZIP directly (do not search GitHub Releases Assets):
-   https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip
-2. Extract to %USERPROFILE%\SpatialX-root to get the SpatialX\ folder (keep the directory structure intact).
-3. Start: cd /d %USERPROFILE%\SpatialX-root\SpatialX && node server.js
-4. Open http://localhost:8000 in the browser.
-5. Report the access URL when running; do not modify files outside the data/ folder.
+Install and start SpatialX v1.0.1 on Windows. Choose one option:
+A) Desktop installer (default, no Node.js and no terminal needed):
+   1. Download https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-Setup-1.0.1.exe
+   2. Run the installer, then launch SpatialX from the Start Menu / desktop.
+   3. Data is saved in %APPDATA%\SpatialX (first launch uses the clean demo seed).
+B) Source ZIP (backup, requires Node.js >= 18, zero npm runtime deps):
+   1. Download https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-v1.0.1.zip
+   2. Extract to %USERPROFILE%\SpatialX-root to get the SpatialX\ folder (keep the directory structure intact).
+   3. Start: cd /d %USERPROFILE%\SpatialX-root\SpatialX && node server.js
+   4. Open http://localhost:8000 in the browser.
+5. Report which option was used and whether SpatialX started; do not modify files outside the app's data folder.
 ```
 
 ---
@@ -93,9 +109,9 @@ Built for engineering notes, study materials, project planning, derivations, and
 
 | Item | Details |
 |---|---|
-| Version | v1.0 (Free & Open Source, MIT License) |
+| Version | v1.0.1 (Free & Open Source, MIT License) |
 | Languages | Chinese / English (switch in Settings) |
-| Platform | Windows / PC local run (Node.js local server + desktop browser; installable as PWA) |
+| Platform | Windows desktop installer / portable `.exe` (recommended); macOS `.dmg` build in progress; source ZIP + `node server.js` / PWA as backup |
 | Mobile | Android / iOS are **roadmap only**; not included in v1.0 |
 | Network & API | Fully local; **no built-in or required API**; no data upload, no telemetry |
 
@@ -169,9 +185,17 @@ The right document panel supports:
 
 ## Quick Start
 
+### Option A — Desktop app (recommended, no Node.js / no terminal)
+
+1. Download [`SpatialX-Setup-1.0.1.exe`](https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-Setup-1.0.1.exe) and double-click to install (or use `SpatialX-Portable-1.0.1.exe` for a no-install single file)
+2. Launch SpatialX from the Start Menu / desktop — the window opens directly, no server command needed
+3. Data is stored in `%APPDATA%\SpatialX` (`data\state.json`)
+
+### Option B — Source ZIP / manual mode (backup)
+
 Requires Node.js (>= 18 recommended). **Zero npm runtime dependencies** — KaTeX / highlight.js / nerdamer are bundled locally in `vendor/`.
 
-1. Download [`SpatialX-v1.0.0.zip`](https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.0/SpatialX-v1.0.0.zip) — **direct download, no need to search Assets** (backup: [GitHub Release v1.0.0](https://github.com/CHOIENGINEERING/SpatialX/releases/tag/v1.0.0))
+1. Download [`SpatialX-v1.0.1.zip`](https://github.com/CHOIENGINEERING/SpatialX/releases/download/v1.0.1/SpatialX-v1.0.1.zip) — **direct download, no need to search Assets** (backup: [GitHub Release v1.0.1](https://github.com/CHOIENGINEERING/SpatialX/releases/tag/v1.0.1))
 2. Extract to get the `SpatialX/` folder (do not change the directory structure)
 3. Double-click `run.bat`, or run in the `SpatialX` folder:
 
@@ -184,7 +208,7 @@ node server.js
 
 - On Windows, you can also double-click `run.bat` (automatically switches to the script directory, starts the server, and opens the browser)
 - Change port: `set PORT=8091` then `node server.js`
-- PWA: use the browser address bar / menu → "Install app" to add it to your desktop; works offline
+- PWA (optional, browser-based): after opening the local server in Chrome / Edge, use the address bar / menu → "Install app" to add it to your desktop; works offline. The desktop installer is the recommended way — PWA is only a fallback.
 - For details (requirements, changing port, resetting demo, FAQ), see [`START.md`](START.md)
 
 ---

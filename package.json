@@ -1,6 +1,6 @@
 {
   "name": "spatialx",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "SpatialX v1.0 — 本地离线的空间知识工作台：无限画布/Flow + 类 Word 富媒体文档 + 参数滑块微仿真（无 API）",
   "license": "MIT",
   "private": false,
